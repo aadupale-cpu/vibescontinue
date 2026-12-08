@@ -1,0 +1,6443 @@
+{
+  "version": "axie-origins-v1",
+  "generatedAt": "2026-12-08T14:47:26.067Z",
+  "totalBytes": 549388639,
+  "fileCount": 1287,
+  "files": [
+    {
+      "url": "/assets/axie-class-icon/aquatic.png",
+      "bytes": 4295,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/beast.png",
+      "bytes": 4061,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/bird.png",
+      "bytes": 4505,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/bug.png",
+      "bytes": 4451,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/hidden_1.png",
+      "bytes": 4402,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/hidden_2.png",
+      "bytes": 5209,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/hidden_3.png",
+      "bytes": 4779,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-aquatic.png",
+      "bytes": 1553,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-beast.png",
+      "bytes": 2013,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-bird.png",
+      "bytes": 1620,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-bug.png",
+      "bytes": 1788,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-hidden_1.png",
+      "bytes": 1759,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-hidden_2.png",
+      "bytes": 2528,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-hidden_3.png",
+      "bytes": 1966,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-plant.png",
+      "bytes": 1620,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/mini-reptile.png",
+      "bytes": 1867,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/plant.png",
+      "bytes": 3972,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-class-icon/reptile.png",
+      "bytes": 4789,
+      "category": "class-icons"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff_line.png",
+      "bytes": 2113931,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff_splat0.png",
+      "bytes": 1113309,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff_splat1.png",
+      "bytes": 212192,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff.json",
+      "bytes": 14167,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff.png",
+      "bytes": 9467059,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-stuff.txt",
+      "bytes": 100924,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-swap-tex-flipped.png",
+      "bytes": 1634,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/atlas-single/axie-2d-v3-swap-tex.png",
+      "bytes": 1008,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/mixer-data/axie-2d-v3-stuff-animations_lite.json",
+      "bytes": 628672,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/mixer-data/axie-2d-v3-stuff-animations.json",
+      "bytes": 2725493,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/mixer-data/axie-2d-v3-stuff-genes.json",
+      "bytes": 41999,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/mixer-data/axie-2d-v3-stuff-samples.json",
+      "bytes": 1909994,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-mixer/mixer-data/axie-2d-v3-stuff-variant.json",
+      "bytes": 7030,
+      "category": "axie-mixer"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-02.png",
+      "bytes": 33873,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-04.png",
+      "bytes": 26735,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-06.png",
+      "bytes": 15204,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-08.png",
+      "bytes": 13632,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-10.png",
+      "bytes": 25017,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-back-12.png",
+      "bytes": 19534,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-02.png",
+      "bytes": 20536,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-04.png",
+      "bytes": 25066,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-06.png",
+      "bytes": 20826,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-08.png",
+      "bytes": 24656,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-10.png",
+      "bytes": 24898,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-horn-12.png",
+      "bytes": 14234,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-mouth-02.png",
+      "bytes": 24331,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-mouth-04.png",
+      "bytes": 24151,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-mouth-08.png",
+      "bytes": 22188,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-mouth-10.png",
+      "bytes": 15750,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-02.png",
+      "bytes": 16995,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-04.png",
+      "bytes": 29212,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-06.png",
+      "bytes": 17156,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-08.png",
+      "bytes": 25934,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-10.png",
+      "bytes": 19462,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/aquatic-tail-12.png",
+      "bytes": 21301,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-02.png",
+      "bytes": 30974,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-04.png",
+      "bytes": 17783,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-06.png",
+      "bytes": 24638,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-08.png",
+      "bytes": 22656,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-10.png",
+      "bytes": 22105,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-back-12.png",
+      "bytes": 17446,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-02.png",
+      "bytes": 22285,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-04.png",
+      "bytes": 26891,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-06.png",
+      "bytes": 33037,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-08.png",
+      "bytes": 19851,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-10.png",
+      "bytes": 34230,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-horn-12.png",
+      "bytes": 26676,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-mouth-02.png",
+      "bytes": 29953,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-mouth-04.png",
+      "bytes": 23179,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-mouth-08.png",
+      "bytes": 21524,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-mouth-10.png",
+      "bytes": 19163,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-02.png",
+      "bytes": 24241,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-04.png",
+      "bytes": 21684,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-06.png",
+      "bytes": 25380,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-08.png",
+      "bytes": 17274,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-10.png",
+      "bytes": 13900,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/beast-tail-12.png",
+      "bytes": 18893,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-02.png",
+      "bytes": 37778,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-04.png",
+      "bytes": 15182,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-06.png",
+      "bytes": 21597,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-08.png",
+      "bytes": 16784,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-10.png",
+      "bytes": 25934,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-back-12.png",
+      "bytes": 17634,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-02.png",
+      "bytes": 29893,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-04.png",
+      "bytes": 15727,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-06.png",
+      "bytes": 18290,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-08.png",
+      "bytes": 13557,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-10.png",
+      "bytes": 24788,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-horn-12.png",
+      "bytes": 18095,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-mouth-02.png",
+      "bytes": 16864,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-mouth-04.png",
+      "bytes": 16390,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-mouth-08.png",
+      "bytes": 23977,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-mouth-10.png",
+      "bytes": 25732,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-02.png",
+      "bytes": 23176,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-04.png",
+      "bytes": 15507,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-06.png",
+      "bytes": 9625,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-08.png",
+      "bytes": 11283,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-10.png",
+      "bytes": 15525,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bird-tail-12.png",
+      "bytes": 14918,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-02.png",
+      "bytes": 23411,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-04.png",
+      "bytes": 17420,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-06.png",
+      "bytes": 15587,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-08.png",
+      "bytes": 11954,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-10.png",
+      "bytes": 21147,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-back-12.png",
+      "bytes": 27954,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-02.png",
+      "bytes": 18156,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-04.png",
+      "bytes": 25651,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-06.png",
+      "bytes": 16907,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-08.png",
+      "bytes": 24526,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-10.png",
+      "bytes": 26004,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-horn-12.png",
+      "bytes": 26431,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-mouth-02.png",
+      "bytes": 22843,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-mouth-04.png",
+      "bytes": 26992,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-mouth-08.png",
+      "bytes": 14090,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-mouth-10.png",
+      "bytes": 27363,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-02.png",
+      "bytes": 21168,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-04.png",
+      "bytes": 19234,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-06.png",
+      "bytes": 13343,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-08.png",
+      "bytes": 13639,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-10.png",
+      "bytes": 25759,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/bug-tail-12.png",
+      "bytes": 14592,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-02.png",
+      "bytes": 14546,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-04.png",
+      "bytes": 21037,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-06.png",
+      "bytes": 17021,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-08.png",
+      "bytes": 19398,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-10.png",
+      "bytes": 17021,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-back-12.png",
+      "bytes": 20529,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-02.png",
+      "bytes": 19766,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-04.png",
+      "bytes": 19117,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-06.png",
+      "bytes": 22839,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-08.png",
+      "bytes": 20008,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-10.png",
+      "bytes": 26916,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-horn-12.png",
+      "bytes": 18623,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-mouth-02.png",
+      "bytes": 33060,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-mouth-04.png",
+      "bytes": 32677,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-mouth-08.png",
+      "bytes": 34259,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-mouth-10.png",
+      "bytes": 23172,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-02.png",
+      "bytes": 18226,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-04.png",
+      "bytes": 10224,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-06.png",
+      "bytes": 18509,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-08.png",
+      "bytes": 15192,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-10.png",
+      "bytes": 16595,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/plant-tail-12.png",
+      "bytes": 18744,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-02.png",
+      "bytes": 19016,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-04.png",
+      "bytes": 16966,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-06.png",
+      "bytes": 20148,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-08.png",
+      "bytes": 24782,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-10.png",
+      "bytes": 27569,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-back-12.png",
+      "bytes": 24336,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-02.png",
+      "bytes": 15574,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-04.png",
+      "bytes": 18677,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-06.png",
+      "bytes": 25473,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-08.png",
+      "bytes": 16413,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-10.png",
+      "bytes": 23999,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-horn-12.png",
+      "bytes": 20822,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-mouth-02.png",
+      "bytes": 17406,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-mouth-04.png",
+      "bytes": 28037,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-mouth-08.png",
+      "bytes": 32592,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-mouth-10.png",
+      "bytes": 27073,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-02.png",
+      "bytes": 18918,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-04.png",
+      "bytes": 23387,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-06.png",
+      "bytes": 25608,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-08.png",
+      "bytes": 22398,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-10.png",
+      "bytes": 15580,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-cards/reptile-tail-12.png",
+      "bytes": 19390,
+      "category": "card-art"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-back.png",
+      "bytes": 21225,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-ears.png",
+      "bytes": 19459,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-eyes.png",
+      "bytes": 19202,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-horn.png",
+      "bytes": 20465,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-mouth.png",
+      "bytes": 19985,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/aquatic-tail.png",
+      "bytes": 21132,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-back.png",
+      "bytes": 21581,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-ears.png",
+      "bytes": 19195,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-eyes.png",
+      "bytes": 18339,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-horn.png",
+      "bytes": 20031,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-mouth.png",
+      "bytes": 20569,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/beast-tail.png",
+      "bytes": 21539,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-back.png",
+      "bytes": 22219,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-ears.png",
+      "bytes": 20051,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-eyes.png",
+      "bytes": 19689,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-horn.png",
+      "bytes": 20966,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-mouth.png",
+      "bytes": 21192,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bird-tail.png",
+      "bytes": 22152,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-back.png",
+      "bytes": 20835,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-ears.png",
+      "bytes": 18229,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-eyes.png",
+      "bytes": 17204,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-horn.png",
+      "bytes": 19531,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-mouth.png",
+      "bytes": 19515,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/bug-tail.png",
+      "bytes": 19845,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-back.png",
+      "bytes": 21423,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-ears.png",
+      "bytes": 19188,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-eyes.png",
+      "bytes": 19025,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-horn.png",
+      "bytes": 20094,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-mouth.png",
+      "bytes": 21000,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/plant-tail.png",
+      "bytes": 21671,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-back.png",
+      "bytes": 22230,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-ears.png",
+      "bytes": 19971,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-eyes.png",
+      "bytes": 19777,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-horn.png",
+      "bytes": 21039,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-mouth.png",
+      "bytes": 21556,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/axie-part-icon/reptile-tail.png",
+      "bytes": 22300,
+      "category": "part-icons"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg_gauntlet.png",
+      "bytes": 2102526,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg_metamorph.png",
+      "bytes": 1334504,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg_metamorph2.png",
+      "bytes": 1209697,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg_shop.png",
+      "bytes": 3472753,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-aquatic.jpg",
+      "bytes": 123052,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-beast.jpg",
+      "bytes": 93367,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-bird.jpg",
+      "bytes": 50416,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-bug.jpg",
+      "bytes": 146573,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-dawn.jpg",
+      "bytes": 119256,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-dusk.jpg",
+      "bytes": 117077,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-mech.jpg",
+      "bytes": 87037,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-plant.jpg",
+      "bytes": 97347,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-reptile-2.png",
+      "bytes": 992250,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/class/bg-reptile.jpg",
+      "bytes": 86009,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_BACK.png",
+      "bytes": 309270,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_BG.png",
+      "bytes": 661,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_CLOUD-FAR.png",
+      "bytes": 49610,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_CLOUD-NEAR.png",
+      "bytes": 96041,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_FRONT-LEFT.png",
+      "bytes": 158490,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_FRONT-RIGHT.png",
+      "bytes": 153716,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_GROUND.png",
+      "bytes": 123088,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_STATUE.png",
+      "bytes": 259213,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_WEAPON-LEFT.png",
+      "bytes": 21059,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/arena/layers/13_WEAPON-RIGHT.png",
+      "bytes": 38739,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn24/autumn24_bg.png",
+      "bytes": 1009099,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn24/autumn24_fg.png",
+      "bytes": 528334,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn24/layers/autumn24_bg.png",
+      "bytes": 1009099,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn24/layers/autumn24_fg.png",
+      "bytes": 488976,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn25/autumn25_bg.png",
+      "bytes": 2685562,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn25/autumn25_fg.png",
+      "bytes": 215991,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn25/layers/autumn25_bg.png",
+      "bytes": 2685562,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/autumn25/layers/autumn25_fg.png",
+      "bytes": 215841,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/halloween24/halloween24_bg.png",
+      "bytes": 917383,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/halloween24/halloween24_fg.png",
+      "bytes": 198097,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/halloween24/layers/halloween24_bg.png",
+      "bytes": 917383,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/halloween24/layers/halloween24_fg.png",
+      "bytes": 198026,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/12_FRONT-TOP.png",
+      "bytes": 23681,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/bg_b.png",
+      "bytes": 421777,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/BG_BattleScene_back.png",
+      "bytes": 806520,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/BG_BattleScene_front.png",
+      "bytes": 85711,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/bg_f.png",
+      "bytes": 202487,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/bg_m.png",
+      "bytes": 459635,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/layers/12_FRONT-TOP.png",
+      "bytes": 23615,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/layers/bg_b.png",
+      "bytes": 421777,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/layers/bg_f.png",
+      "bytes": 198728,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/layers/bg_m.png",
+      "bytes": 422763,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/Lion_L.png",
+      "bytes": 365151,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/lunar/Lion_R.png",
+      "bytes": 378688,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/ragnarok/layers/ragnarok_bg.png",
+      "bytes": 1560947,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/ragnarok/layers/ragnarok_front_left.png",
+      "bytes": 33956,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/ragnarok/layers/ragnarok_front_right.png",
+      "bytes": 37967,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/layers/s23_bg_b.png",
+      "bytes": 875610,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/layers/s23_bg_f.png",
+      "bytes": 422356,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/layers/s23_bg_m.png",
+      "bytes": 2332806,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/s23_bg_b.png",
+      "bytes": 790963,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/s23_bg_f.png",
+      "bytes": 470080,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer23/s23_bg_m.png",
+      "bytes": 2437525,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-arcade/arcade-bg.png",
+      "bytes": 1401703,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-arcade/arcade-fg.png",
+      "bytes": 55847,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-arcade/layers/arcade-bg.png",
+      "bytes": 1401703,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-arcade/layers/arcade-fg.png",
+      "bytes": 51578,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-gauntlet/gauntlet-bg.png",
+      "bytes": 1213320,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-gauntlet/gauntlet-fg.png",
+      "bytes": 32337,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-gauntlet/layers/gauntlet-bg.png",
+      "bytes": 1213320,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-gauntlet/layers/gauntlet-fg.png",
+      "bytes": 30516,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-rank/layers/rank-bg.png",
+      "bytes": 1414128,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-rank/layers/rank-fg.png",
+      "bytes": 51728,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-rank/rank-bg.png",
+      "bytes": 1414128,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/summer24-rank/rank-fg.png",
+      "bytes": 54146,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/valentine/Valentine_PVP_back.png",
+      "bytes": 2699664,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/valentine/Valentine_PVP_mid.png",
+      "bytes": 890836,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/winter24/layers/winter24_bg.png",
+      "bytes": 1107972,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/winter24/layers/winter24_fg.png",
+      "bytes": 133340,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/winter24/winter24_bg.png",
+      "bytes": 1107972,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/winter24/winter24_fg.png",
+      "bytes": 152072,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/layers/xmas24_bg.png",
+      "bytes": 969276,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/layers/xmas24_fg1.png",
+      "bytes": 82593,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/layers/xmas24_fg2.png",
+      "bytes": 62781,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/xmas24_bg.png",
+      "bytes": 969276,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/xmas24_fg1.png",
+      "bytes": 90218,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/events/xmas24/xmas24_fg2.png",
+      "bytes": 67608,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/10_FOG-3.png",
+      "bytes": 59436,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/10_RIVER.png",
+      "bytes": 53028,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/10_ROCK.png",
+      "bytes": 150193,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/10_TREE1.png",
+      "bytes": 167138,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/10_TREE2.png",
+      "bytes": 553121,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/layers/10_FOG-3.png",
+      "bytes": 53158,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/layers/10_RIVER.png",
+      "bytes": 29731,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/layers/10_ROCK.png",
+      "bytes": 87096,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/layers/10_TREE1.png",
+      "bytes": 154203,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/10-rocky-mountain-2/layers/10_TREE2.png",
+      "bytes": 278074,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_BG.png",
+      "bytes": 197349,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_BUSH - BLUR.png",
+      "bytes": 121217,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_FOREST1.png",
+      "bytes": 364089,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_FOREST3.png",
+      "bytes": 104070,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_Ground.png",
+      "bytes": 327710,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/4_TREES.png",
+      "bytes": 515174,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_BG.png",
+      "bytes": 85740,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_BUSH - BLUR.png",
+      "bytes": 76613,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_FOREST1.png",
+      "bytes": 178915,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_FOREST3.png",
+      "bytes": 98418,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_Ground.png",
+      "bytes": 147456,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/4-entrance/layers/4_TREES.png",
+      "bytes": 263314,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_FOREST2.png",
+      "bytes": 99305,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_FRONT.png",
+      "bytes": 98845,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_Ground.png",
+      "bytes": 352361,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_TREE1.png",
+      "bytes": 196369,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_TREE2.png",
+      "bytes": 234128,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/5_TREE3.png",
+      "bytes": 191022,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_FOREST2.png",
+      "bytes": 83262,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_FRONT.png",
+      "bytes": 91988,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_Ground.png",
+      "bytes": 157310,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_TREE1.png",
+      "bytes": 158882,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_TREE2.png",
+      "bytes": 125014,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/5-crossroad/layers/5_TREE3.png",
+      "bytes": 82059,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/6_Ground.png",
+      "bytes": 349168,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/6_TREES.png",
+      "bytes": 539265,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/6_WATER.png",
+      "bytes": 104354,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/layers/6_Ground.png",
+      "bytes": 153994,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/layers/6_TREES.png",
+      "bytes": 275614,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/6-river/layers/6_WATER.png",
+      "bytes": 70955,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_BG-FOREST.png",
+      "bytes": 777871,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_FRONT-BOT.png",
+      "bytes": 77868,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_FRONT-TOP.png",
+      "bytes": 139822,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_Ground.png",
+      "bytes": 381977,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_MANY-TREES.png",
+      "bytes": 551342,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/7_ROCK.png",
+      "bytes": 90651,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_BG-FOREST.png",
+      "bytes": 230294,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_FRONT-BOT.png",
+      "bytes": 76309,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_FRONT-TOP.png",
+      "bytes": 93700,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_Ground.png",
+      "bytes": 186503,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_MANY-TREES.png",
+      "bytes": 277390,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/7-deep-forest/layers/7_ROCK.png",
+      "bytes": 50050,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/8_Ground.png",
+      "bytes": 386241,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/8_ROCK.png",
+      "bytes": 89168,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/8_TEMPLE.png",
+      "bytes": 658313,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/layers/8_Ground.png",
+      "bytes": 188809,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/layers/8_ROCK.png",
+      "bytes": 48874,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/8-temple/layers/8_TEMPLE.png",
+      "bytes": 330618,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_BG.png",
+      "bytes": 158429,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_CLOUD-1.png",
+      "bytes": 381884,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_CLOUD-2.png",
+      "bytes": 78382,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_CLOUD-3.png",
+      "bytes": 115908,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_FOG.png",
+      "bytes": 156867,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_FRONT-1.png",
+      "bytes": 134851,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_FRONT-2.png",
+      "bytes": 90244,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_Ground.png",
+      "bytes": 304987,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_MOUNTAIN.png",
+      "bytes": 223480,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/9_ROCK.png",
+      "bytes": 575594,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_BG.png",
+      "bytes": 56651,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_CLOUD-1.png",
+      "bytes": 212627,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_CLOUD-2.png",
+      "bytes": 76041,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_CLOUD-3.png",
+      "bytes": 106647,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_FOG.png",
+      "bytes": 103982,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_FRONT-1.png",
+      "bytes": 130166,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_FRONT-2.png",
+      "bytes": 84219,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_Ground.png",
+      "bytes": 144703,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_MOUNTAIN.png",
+      "bytes": 107881,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/story/9-rocky-mountain-1/layers/9_ROCK.png",
+      "bytes": 335040,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/battle-ui/defeated/defeated.atlas.txt",
+      "bytes": 1112,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/defeated/defeated.png",
+      "bytes": 169024,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/defeated/defeated.skel.bytes",
+      "bytes": 36793,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/draw/draw.atlas.txt",
+      "bytes": 364,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/draw/draw.png",
+      "bytes": 165846,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/draw/draw.skel.bytes",
+      "bytes": 19694,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/flag_pvp/flag_PVP.atlas.txt",
+      "bytes": 577,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/flag_pvp/flag_PVP.png",
+      "bytes": 531349,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/flag_pvp/flag_PVP.skel.bytes",
+      "bytes": 5712,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/flag_pvp/flag_PVP2.png",
+      "bytes": 321017,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/victory/victory.atlas.txt",
+      "bytes": 1004,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/victory/victory.png",
+      "bytes": 186284,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/battle-ui/victory/victory.skel.bytes",
+      "bytes": 105450,
+      "category": "battle-ui"
+    },
+    {
+      "url": "/assets/catalogs/activation.json",
+      "bytes": 194094,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/card-attribute-vfx.json",
+      "bytes": 1456,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/cards.json",
+      "bytes": 412575,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/mixer-animations.json",
+      "bytes": 10812,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/pve-cards.json",
+      "bytes": 36892,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/pve-chimeras.json",
+      "bytes": 80618,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/pve-intents.json",
+      "bytes": 2527,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/pve-starters.json",
+      "bytes": 73857,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/sfx.json",
+      "bytes": 16774,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/skill-vfx.json",
+      "bytes": 84586,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/statuses.json",
+      "bytes": 247641,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/summoners.json",
+      "bytes": 1142,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/vfx-clips.json",
+      "bytes": 80473,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/vfx-index.json",
+      "bytes": 8218,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/vfx-prefabs.json",
+      "bytes": 4884941,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/catalogs/vfx-textures.json",
+      "bytes": 12113,
+      "category": "catalogs"
+    },
+    {
+      "url": "/assets/music/boss.wav",
+      "bytes": 3926060,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/halloween_2023.wav",
+      "bytes": 25920044,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/halloween_battle_2023.wav",
+      "bytes": 12043052,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/halloween.wav",
+      "bytes": 15952940,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/home.wav",
+      "bytes": 10761854,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/lunar_battle.wav",
+      "bytes": 22892588,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/lunar_bloodmoon.wav",
+      "bytes": 9961704,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/lunar_menu.wav",
+      "bytes": 19828268,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/pve_1.wav",
+      "bytes": 3677228,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/pve_2.wav",
+      "bytes": 3343148,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/pve_3.wav",
+      "bytes": 3510188,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/pvp.wav",
+      "bytes": 6947756,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/summer23.wav",
+      "bytes": 14510636,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/xmas_battle.wav",
+      "bytes": 25482284,
+      "category": "music"
+    },
+    {
+      "url": "/assets/music/xmas_menu.wav",
+      "bytes": 28274732,
+      "category": "music"
+    },
+    {
+      "url": "/assets/pve/chimeras/alpha-wolf/alpha-wolf.atlas",
+      "bytes": 3726,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/alpha-wolf/alpha-wolf.png",
+      "bytes": 287947,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/alpha-wolf/alpha-wolf.skel",
+      "bytes": 205308,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-alpha-wolf/aqua-alpha-wolf.atlas",
+      "bytes": 7477,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-alpha-wolf/aqua-alpha-wolf.png",
+      "bytes": 244806,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-alpha-wolf/aqua-alpha-wolf.skel",
+      "bytes": 766916,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-atk/aqua-slime-atk.atlas",
+      "bytes": 1816,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-atk/aqua-slime-atk.png",
+      "bytes": 91361,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-atk/aqua-slime-atk.skel",
+      "bytes": 101176,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-boss/aqua-slime-boss.atlas",
+      "bytes": 1619,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-boss/aqua-slime-boss.png",
+      "bytes": 184617,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-boss/aqua-slime-boss.skel",
+      "bytes": 13002,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-def/aqua-slime-def.atlas",
+      "bytes": 1629,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-def/aqua-slime-def.png",
+      "bytes": 151003,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-def/aqua-slime-def.skel",
+      "bytes": 56227,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-sup/aqua-slime-sup.atlas",
+      "bytes": 2060,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-sup/aqua-slime-sup.png",
+      "bytes": 97565,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-slime-sup/aqua-slime-sup.skel",
+      "bytes": 102765,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-wolf/aqua-wolf.atlas",
+      "bytes": 2904,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-wolf/aqua-wolf.png",
+      "bytes": 129533,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/aqua-wolf/aqua-wolf.skel",
+      "bytes": 241513,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/daddy-bear/daddy-bear.atlas",
+      "bytes": 5264,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/daddy-bear/daddy-bear.png",
+      "bytes": 288331,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/daddy-bear/daddy-bear.skel",
+      "bytes": 242016,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-fighter/dryad-fighter.atlas",
+      "bytes": 4160,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-fighter/dryad-fighter.png",
+      "bytes": 233691,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-fighter/dryad-fighter.skel",
+      "bytes": 256482,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-mage/dryad-mage.atlas",
+      "bytes": 9142,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-mage/dryad-mage.png",
+      "bytes": 651407,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-mage/dryad-mage.skel",
+      "bytes": 243790,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-ranger/dryad-ranger.atlas",
+      "bytes": 4313,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-ranger/dryad-ranger.png",
+      "bytes": 241131,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/dryad-ranger/dryad-ranger.skel",
+      "bytes": 187563,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/flowering-treant/flowering-treant.atlas",
+      "bytes": 858,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/flowering-treant/flowering-treant.png",
+      "bytes": 112426,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/flowering-treant/flowering-treant.skel",
+      "bytes": 15058,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-fighter/forest-slime-fighter.atlas",
+      "bytes": 1196,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-fighter/forest-slime-fighter.png",
+      "bytes": 293981,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-fighter/forest-slime-fighter.skel",
+      "bytes": 9444,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-flower/forest-slime-flower.atlas",
+      "bytes": 1827,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-flower/forest-slime-flower.png",
+      "bytes": 149696,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/forest-slime-flower/forest-slime-flower.skel",
+      "bytes": 20687,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/gray-wolf/gray-wolf.atlas",
+      "bytes": 2666,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/gray-wolf/gray-wolf.png",
+      "bytes": 262038,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/gray-wolf/gray-wolf.skel",
+      "bytes": 48162,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/mommy-bear/mommy-bear.atlas",
+      "bytes": 3822,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/mommy-bear/mommy-bear.png",
+      "bytes": 270163,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/mommy-bear/mommy-bear.skel",
+      "bytes": 190773,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/slime/slime.atlas",
+      "bytes": 1522,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/slime/slime.png",
+      "bytes": 135100,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/slime/slime.skel",
+      "bytes": 17467,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant-fighter/treant-fighter.atlas",
+      "bytes": 2348,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant-fighter/treant-fighter.png",
+      "bytes": 297533,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant-fighter/treant-fighter.skel",
+      "bytes": 64582,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant/treant.atlas",
+      "bytes": 555,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant/treant.png",
+      "bytes": 75485,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/treant/treant.skel",
+      "bytes": 11469,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/werewolf/werewolf.atlas",
+      "bytes": 6981,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/werewolf/werewolf.png",
+      "bytes": 322615,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/chimeras/werewolf/werewolf.skel",
+      "bytes": 323225,
+      "category": "pve-chimeras"
+    },
+    {
+      "url": "/assets/pve/intents/AttackAndBuff.png",
+      "bytes": 6515,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/AttackAndDebuff.png",
+      "bytes": 6897,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/AttackAndDefend.png",
+      "bytes": 6165,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/AttackMelee.png",
+      "bytes": 846,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/AttackRanged.png",
+      "bytes": 842,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/Buff.png",
+      "bytes": 2735,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/DangerousAction.png",
+      "bytes": 1560,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/Debuff.png",
+      "bytes": 3128,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/DefendAndBuff.png",
+      "bytes": 6116,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/DefendAndDebuff.png",
+      "bytes": 6078,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/ModerateAttack.png",
+      "bytes": 3305,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/ModerateDefend.png",
+      "bytes": 2429,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/SecretAction.png",
+      "bytes": 1501,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/StrongAttack.png",
+      "bytes": 2782,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/StrongDefend.png",
+      "bytes": 2010,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/WeakAttack.png",
+      "bytes": 3558,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/intents/WeakDefend.png",
+      "bytes": 2377,
+      "category": "pve-intents"
+    },
+    {
+      "url": "/assets/pve/portraits/alpha-wolf.png",
+      "bytes": 17301,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-alpha-wolf.png",
+      "bytes": 16854,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-slime-atk.png",
+      "bytes": 16427,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-slime-boss.png",
+      "bytes": 21107,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-slime-def.png",
+      "bytes": 16737,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-slime-sup.png",
+      "bytes": 15486,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/aqua-wolf.png",
+      "bytes": 17062,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/daddy-bear.png",
+      "bytes": 14614,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/dryad-fighter.png",
+      "bytes": 16324,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/dryad-mage.png",
+      "bytes": 15689,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/dryad-ranger.png",
+      "bytes": 15817,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/flowering-treant.png",
+      "bytes": 17187,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/forest-slime-fighter.png",
+      "bytes": 16903,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/forest-slime-flower.png",
+      "bytes": 17936,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/gray-wolf.png",
+      "bytes": 18287,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/machito.png",
+      "bytes": 28363,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/mommy-bear.png",
+      "bytes": 15586,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/shilin.png",
+      "bytes": 26160,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/slime.png",
+      "bytes": 13037,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/treant-fighter.png",
+      "bytes": 16465,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/treant.png",
+      "bytes": 17000,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/portraits/werewolf.png",
+      "bytes": 16434,
+      "category": "pve-portraits"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/10_FOG-3.png",
+      "bytes": 59436,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/10_RIVER.png",
+      "bytes": 53028,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/10_ROCK.png",
+      "bytes": 150193,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/10_TREE1.png",
+      "bytes": 167138,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/10_TREE2.png",
+      "bytes": 553121,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/layers/10_FOG-3.png",
+      "bytes": 53158,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/layers/10_RIVER.png",
+      "bytes": 29731,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/layers/10_ROCK.png",
+      "bytes": 87096,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/layers/10_TREE1.png",
+      "bytes": 154203,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/10-rocky-mountain-2/layers/10_TREE2.png",
+      "bytes": 278074,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_BG.png",
+      "bytes": 197349,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_BUSH - BLUR.png",
+      "bytes": 121217,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_FOREST1.png",
+      "bytes": 364089,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_FOREST3.png",
+      "bytes": 104070,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_Ground.png",
+      "bytes": 327710,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/4_TREES.png",
+      "bytes": 515174,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_BG.png",
+      "bytes": 85740,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_BUSH - BLUR.png",
+      "bytes": 76613,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_FOREST1.png",
+      "bytes": 178915,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_FOREST3.png",
+      "bytes": 98418,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_Ground.png",
+      "bytes": 147456,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/4-entrance/layers/4_TREES.png",
+      "bytes": 263314,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_FOREST2.png",
+      "bytes": 99305,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_FRONT.png",
+      "bytes": 98845,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_Ground.png",
+      "bytes": 352361,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_TREE1.png",
+      "bytes": 196369,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_TREE2.png",
+      "bytes": 234128,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/5_TREE3.png",
+      "bytes": 191022,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_FOREST2.png",
+      "bytes": 83262,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_FRONT.png",
+      "bytes": 91988,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_Ground.png",
+      "bytes": 157310,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_TREE1.png",
+      "bytes": 158882,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_TREE2.png",
+      "bytes": 125014,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/5-crossroad/layers/5_TREE3.png",
+      "bytes": 82059,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/6_Ground.png",
+      "bytes": 349168,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/6_TREES.png",
+      "bytes": 539265,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/6_WATER.png",
+      "bytes": 104354,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/layers/6_Ground.png",
+      "bytes": 153994,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/layers/6_TREES.png",
+      "bytes": 275614,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/6-river/layers/6_WATER.png",
+      "bytes": 70955,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_BG-FOREST.png",
+      "bytes": 777871,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_FRONT-BOT.png",
+      "bytes": 77868,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_FRONT-TOP.png",
+      "bytes": 139822,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_Ground.png",
+      "bytes": 381977,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_MANY-TREES.png",
+      "bytes": 551342,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/7_ROCK.png",
+      "bytes": 90651,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_BG-FOREST.png",
+      "bytes": 230294,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_FRONT-BOT.png",
+      "bytes": 76309,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_FRONT-TOP.png",
+      "bytes": 93700,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_Ground.png",
+      "bytes": 186503,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_MANY-TREES.png",
+      "bytes": 277390,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/7-deep-forest/layers/7_ROCK.png",
+      "bytes": 50050,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/8_Ground.png",
+      "bytes": 386241,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/8_ROCK.png",
+      "bytes": 89168,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/8_TEMPLE.png",
+      "bytes": 658313,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/layers/8_Ground.png",
+      "bytes": 188809,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/layers/8_ROCK.png",
+      "bytes": 48874,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/8-temple/layers/8_TEMPLE.png",
+      "bytes": 330618,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_BG.png",
+      "bytes": 158429,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_CLOUD-1.png",
+      "bytes": 381884,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_CLOUD-2.png",
+      "bytes": 78382,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_CLOUD-3.png",
+      "bytes": 115908,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_FOG.png",
+      "bytes": 156867,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_FRONT-1.png",
+      "bytes": 134851,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_FRONT-2.png",
+      "bytes": 90244,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_Ground.png",
+      "bytes": 304987,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_MOUNTAIN.png",
+      "bytes": 223480,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/9_ROCK.png",
+      "bytes": 575594,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_BG.png",
+      "bytes": 56651,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_CLOUD-1.png",
+      "bytes": 212627,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_CLOUD-2.png",
+      "bytes": 76041,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_CLOUD-3.png",
+      "bytes": 106647,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_FOG.png",
+      "bytes": 103982,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_FRONT-1.png",
+      "bytes": 130166,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_FRONT-2.png",
+      "bytes": 84219,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_Ground.png",
+      "bytes": 144703,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_MOUNTAIN.png",
+      "bytes": 107881,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/story/9-rocky-mountain-1/layers/9_ROCK.png",
+      "bytes": 335040,
+      "category": "pve-story"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/chimera_riddler_icon.png",
+      "bytes": 4342,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/dryad_mage.png",
+      "bytes": 190193,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_riddle_1.png",
+      "bytes": 6008,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_riddle_2.png",
+      "bytes": 3916,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_riddle_3.png",
+      "bytes": 6948,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_stage_boss.png",
+      "bytes": 40443,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_stage_elite.png",
+      "bytes": 27402,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/icon_stage_normal.png",
+      "bytes": 18022,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/map_chapter_1.png",
+      "bytes": 2057460,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/map_chapter_2.png",
+      "bytes": 2012222,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_aquatic.png",
+      "bytes": 41901,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_beast.png",
+      "bytes": 41736,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_bird.png",
+      "bytes": 43187,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_bug.png",
+      "bytes": 42009,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_dawn.png",
+      "bytes": 46218,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_dusk.png",
+      "bytes": 45345,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_merch.png",
+      "bytes": 41663,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_plant.png",
+      "bytes": 40928,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_question.png",
+      "bytes": 59813,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_card_reptile.png",
+      "bytes": 42738,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_dryadmage.png",
+      "bytes": 180072,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddle_locked_bg.png",
+      "bytes": 973,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Chapter/riddler_3.png",
+      "bytes": 22462,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/bg_wood_behind.png",
+      "bytes": 1841525,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/bg_wood_ground.png",
+      "bytes": 1420287,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/frame_back.png",
+      "bytes": 75081,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/frame_border.png",
+      "bytes": 65883,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/pve_loading_fg.png",
+      "bytes": 191707,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/slider-bg.png",
+      "bytes": 63648,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/slider-fill.png",
+      "bytes": 59591,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Frames/star.png",
+      "bytes": 18330,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/frame-hp-class.png",
+      "bytes": 311,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/icon-shield-broken-bot.png",
+      "bytes": 625,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/icon-shield-broken-top.png",
+      "bytes": 677,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/icon-shield-down.png",
+      "bytes": 921,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/icon-shield-hp.png",
+      "bytes": 812,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/icon-shield-up.png",
+      "bytes": 4291,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/shield-border.png",
+      "bytes": 5409,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/slice9-hp-bar.png",
+      "bytes": 159,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/slice9-hp-frame.png",
+      "bytes": 240,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar/slice9-hp-white.png",
+      "bytes": 1431,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar2/hp-bar-big.png",
+      "bytes": 9597,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar2/hp-bar-small.png",
+      "bytes": 3436,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar2/hp-big.png",
+      "bytes": 3626,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/HpBar2/hp-small.png",
+      "bytes": 2615,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Icons/icon_ticket_pve.png",
+      "bytes": 12426,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/avatar_enemy.png",
+      "bytes": 50595,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/avatar_frame.png",
+      "bytes": 49505,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/avatar_player.png",
+      "bytes": 57328,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/banish.png",
+      "bytes": 59864,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/bg_log_blue.png",
+      "bytes": 41455,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/bg_log_green_big.png",
+      "bytes": 115862,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/bg_log_red.png",
+      "bytes": 44970,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/big_wheel.png",
+      "bytes": 26876,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/bottom_part.png",
+      "bytes": 77051,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/card wheel.png",
+      "bytes": 281800,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/card.png",
+      "bytes": 13743,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/countdown_glow.png",
+      "bytes": 29823,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/discarded_card.png",
+      "bytes": 16741,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/enemy/enemy_banish.png",
+      "bytes": 14884,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/enemy/enemy_deck.png",
+      "bytes": 9278,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/enemy/enemy_discard_pile.png",
+      "bytes": 11092,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/enemy/enemy_energy.png",
+      "bytes": 17988,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_jar_empty.png",
+      "bytes": 181436,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_jar.png",
+      "bytes": 177820,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_remnant_base.png",
+      "bytes": 9918,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_remnant_progress_base.png",
+      "bytes": 7184,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_remnant_progress.png",
+      "bytes": 8052,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/energy_your.png",
+      "bytes": 27480,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/flag_location.png",
+      "bytes": 78770,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/hp_bar.png",
+      "bytes": 5841,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/hp_fill.png",
+      "bytes": 2989,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/icon_shield.png",
+      "bytes": 10000,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/machine.png",
+      "bytes": 28917,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/name_panel.png",
+      "bytes": 95604,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/rope_high.png",
+      "bytes": 8574,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/rope_low.png",
+      "bytes": 8538,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/small_wheel.png",
+      "bytes": 5314,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/top_part.png",
+      "bytes": 34141,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/wide-hp-bar/hp_divider.png",
+      "bytes": 142,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/InBattle/wide-hp-bar/hp_fill_big.png",
+      "bytes": 2989,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_axie_lv_1.png",
+      "bytes": 1848593,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_axie_lv_2.png",
+      "bytes": 1976361,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_axie_lv_3.png",
+      "bytes": 2038495,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_chimera_lv_1.png",
+      "bytes": 1094324,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_chimera_lv_2.png",
+      "bytes": 1630022,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/bg_pve_lobby_chimera_lv_3.png",
+      "bytes": 1689869,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Lobby/rougelike_bg_seperator.png",
+      "bytes": 176076,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_current.png",
+      "bytes": 10024,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_default.png",
+      "bytes": 7798,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_draw.png",
+      "bytes": 8606,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_lose_none.png",
+      "bytes": 7554,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_lose.png",
+      "bytes": 8013,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/pve/ui/Nodes/node_win.png",
+      "bytes": 8725,
+      "category": "pve-ui"
+    },
+    {
+      "url": "/assets/sfx/aquatic_bite_attack.wav",
+      "bytes": 196320,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_cast_attack.wav",
+      "bytes": 273202,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_cast_hit.wav",
+      "bytes": 195002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_gore_attack.wav",
+      "bytes": 166622,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_projectile_attack.wav",
+      "bytes": 242776,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_projectile_hit.wav",
+      "bytes": 238012,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_slash_attack.wav",
+      "bytes": 261812,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_smash_attack.wav",
+      "bytes": 241612,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_throw_attack.wav",
+      "bytes": 335502,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_throw_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_throw_hit.wav",
+      "bytes": 287580,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_bite_attack.wav",
+      "bytes": 151422,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_cast_attack.wav",
+      "bytes": 310696,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_cast_hit.wav",
+      "bytes": 316806,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_gore_attack.wav",
+      "bytes": 133376,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_projectile_attack.wav",
+      "bytes": 183162,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_projectile_fly.wav",
+      "bytes": 210636,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_projectile_hit.wav",
+      "bytes": 116048,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_slash_attack.wav",
+      "bytes": 169060,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_smash_attack.wav",
+      "bytes": 158226,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_throw_attack.wav",
+      "bytes": 126120,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_throw_fly.wav",
+      "bytes": 210636,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_throw_hit.wav",
+      "bytes": 197634,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_bite_attack.wav",
+      "bytes": 203912,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_cast_attack.wav",
+      "bytes": 200258,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_cast_hit.wav",
+      "bytes": 224102,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_gore_attack.wav",
+      "bytes": 154484,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_projectile_attack.wav",
+      "bytes": 282168,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_projectile_fly.wav",
+      "bytes": 272974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_projectile_hit.wav",
+      "bytes": 205742,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_slash_attack.wav",
+      "bytes": 190418,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_smash_attack.wav",
+      "bytes": 212002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_throw_attack.wav",
+      "bytes": 256004,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_throw_fly.wav",
+      "bytes": 272974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_throw_hit.wav",
+      "bytes": 212672,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bubble_bomb.wav",
+      "bytes": 276044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bubble.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_bite_attack.wav",
+      "bytes": 177898,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_cast_attack.wav",
+      "bytes": 78426,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_cast_hit.wav",
+      "bytes": 126878,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_gore_attack.wav",
+      "bytes": 150828,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_projectile_attack.wav",
+      "bytes": 115962,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_projectile_fly.wav",
+      "bytes": 93974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_projectile_hit.wav",
+      "bytes": 167006,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_slash_attack.wav",
+      "bytes": 125480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_smash_attack.wav",
+      "bytes": 203894,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_throw_attack.wav",
+      "bytes": 221070,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_throw_fly.wav",
+      "bytes": 93974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_throw_hit.wav",
+      "bytes": 178174,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/cleanse.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/cleanser.wav",
+      "bytes": 288044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/cure.wav",
+      "bytes": 432044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_bite_attack.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_cast_attack.wav",
+      "bytes": 219176,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_cast_hit.wav",
+      "bytes": 133088,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_gore_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_projectile_attack.wav",
+      "bytes": 211350,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_projectile_fly.wav",
+      "bytes": 210634,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_projectile_hit.wav",
+      "bytes": 152654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_slash_attack.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_smash_attack.wav",
+      "bytes": 191784,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_throw_attack.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_throw_fly.wav",
+      "bytes": 210634,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_throw_hit.wav",
+      "bytes": 191784,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dispel.wav",
+      "bytes": 258044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/doubt.wav",
+      "bytes": 156044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/drain.wav",
+      "bytes": 384044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_bite_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_cast_attack.wav",
+      "bytes": 197654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_cast_hit.wav",
+      "bytes": 242654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_gore_attack.wav",
+      "bytes": 250480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_projectile_attack.wav",
+      "bytes": 324834,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_projectile_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_slash_attack.wav",
+      "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_smash_attack.wav",
+      "bytes": 231178,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_throw_attack.wav",
+      "bytes": 225592,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_throw_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_throw_hit.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/fear.wav",
+      "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/feather.wav",
+      "bytes": 336044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/heal_block.wav",
+      "bytes": 372044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/heal.wav",
+      "bytes": 384044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/hex.wav",
+      "bytes": 396044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/leaf.wav",
+      "bytes": 288044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_bite_attack.wav",
+      "bytes": 148740,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_cast_attack.wav",
+      "bytes": 258306,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_cast_hit.wav",
+      "bytes": 137002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_gore_attack.wav",
+      "bytes": 160480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_projectile_attack.wav",
+      "bytes": 273958,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_projectile_fly.wav",
+      "bytes": 143952,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_projectile_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_slash_attack.wav",
+      "bytes": 152654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_smash_attack.wav",
+      "bytes": 168306,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_throw_attack.wav",
+      "bytes": 199356,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_throw_fly.wav",
+      "bytes": 143952,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_throw_hit.wav",
+      "bytes": 168306,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_bite_attack.wav",
+      "bytes": 182002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_cast_attack.wav",
+      "bytes": 142872,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_cast_hit.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_gore_attack.wav",
+      "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_projectile_attack.wav",
+      "bytes": 191784,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_projectile_hit.wav",
+      "bytes": 150698,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_slash_attack.wav",
+      "bytes": 203524,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_smash_attack.wav",
+      "bytes": 146784,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_throw_attack.wav",
+      "bytes": 187872,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_throw_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_throw_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/power_awaken.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/power_gain.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reflect_damage.wav",
+      "bytes": 264044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_bite_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_cast_attack.wav",
+      "bytes": 225044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_cast_hit.wav",
+      "bytes": 195266,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_gore_attack.wav",
+      "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_projectile_attack.wav",
+      "bytes": 219176,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_projectile_hit.wav",
+      "bytes": 180104,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_slash_attack.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_smash_attack.wav",
+      "bytes": 197654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_throw_attack.wav",
+      "bytes": 324834,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_throw_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_throw_hit.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/shield.wav",
+      "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/sleep.wav",
+      "bytes": 438044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/stunned.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/taunt.wav",
+      "bytes": 396044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/weak.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/starters/1-1/1-1.atlas",
+      "bytes": 2678,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/1-1/1-1.json",
+      "bytes": 225885,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/1-1/1-1.png",
+      "bytes": 289329,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/1/1.atlas",
+      "bytes": 2680,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/1/1.json",
+      "bytes": 225885,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/1/1.png",
+      "bytes": 275859,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11-1/11-1.atlas",
+      "bytes": 2711,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11-1/11-1.png",
+      "bytes": 310404,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11-1/11-1.skel",
+      "bytes": 74200,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11/11.atlas",
+      "bytes": 2695,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11/11.png",
+      "bytes": 365673,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/11/11.skel",
+      "bytes": 74024,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12-1/12-1.atlas",
+      "bytes": 2676,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12-1/12-1.png",
+      "bytes": 282671,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12-1/12-1.skel",
+      "bytes": 75853,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12/12.atlas",
+      "bytes": 2677,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12/12.json",
+      "bytes": 231335,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/12/12.png",
+      "bytes": 276979,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14-1/14-1.atlas",
+      "bytes": 8934,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14-1/14-1.png",
+      "bytes": 396930,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14-1/14-1.skel",
+      "bytes": 234050,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14/14.atlas",
+      "bytes": 8932,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14/14.png",
+      "bytes": 396930,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/14/14.skel",
+      "bytes": 234550,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15-1/15-1.atlas",
+      "bytes": 4002,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15-1/15-1.png",
+      "bytes": 194026,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15-1/15-1.skel",
+      "bytes": 89435,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15/15.atlas",
+      "bytes": 3235,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15/15.png",
+      "bytes": 198136,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/15/15.skel",
+      "bytes": 86487,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16-1/16-1.atlas",
+      "bytes": 2674,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16-1/16-1.json",
+      "bytes": 225864,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16-1/16-1.png",
+      "bytes": 234866,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16/16.atlas",
+      "bytes": 2677,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16/16.json",
+      "bytes": 225865,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/16/16.png",
+      "bytes": 222774,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17-1/17-1.atlas",
+      "bytes": 2686,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17-1/17-1.png",
+      "bytes": 281300,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17-1/17-1.skel",
+      "bytes": 74024,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17/17.atlas",
+      "bytes": 2686,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17/17.json",
+      "bytes": 225871,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/17/17.png",
+      "bytes": 257963,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18-1/18-1.atlas",
+      "bytes": 2877,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18-1/18-1.png",
+      "bytes": 280174,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18-1/18-1.skel",
+      "bytes": 74162,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18/18.atlas",
+      "bytes": 2876,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18/18.png",
+      "bytes": 266247,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/18/18.skel",
+      "bytes": 74162,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19-1/19-1.atlas",
+      "bytes": 3685,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19-1/19-1.png",
+      "bytes": 303082,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19-1/19-1.skel",
+      "bytes": 90836,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19/19.atlas",
+      "bytes": 2687,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19/19.png",
+      "bytes": 315273,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/19/19.skel",
+      "bytes": 74024,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2-1/2-1.atlas",
+      "bytes": 2700,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2-1/2-1.json",
+      "bytes": 239722,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2-1/2-1.png",
+      "bytes": 381468,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2/2.atlas",
+      "bytes": 2708,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2/2.json",
+      "bytes": 239722,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/2/2.png",
+      "bytes": 375609,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20-1/20-1.atlas",
+      "bytes": 2808,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20-1/20-1.png",
+      "bytes": 352222,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20-1/20-1.skel",
+      "bytes": 158563,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20/20.atlas",
+      "bytes": 2789,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20/20.png",
+      "bytes": 318366,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/20/20.skel",
+      "bytes": 158560,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21-1/21-1.atlas",
+      "bytes": 2758,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21-1/21-1.png",
+      "bytes": 342548,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21-1/21-1.skel",
+      "bytes": 88107,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21/21.atlas",
+      "bytes": 2751,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21/21.png",
+      "bytes": 355618,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/21/21.skel",
+      "bytes": 88107,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22-1/22-1.atlas",
+      "bytes": 3172,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22-1/22-1.png",
+      "bytes": 382073,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22-1/22-1.skel",
+      "bytes": 86193,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22/22.atlas",
+      "bytes": 3166,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22/22.png",
+      "bytes": 362663,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/22/22.skel",
+      "bytes": 86193,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23-1/23-1.atlas",
+      "bytes": 3891,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23-1/23-1.png",
+      "bytes": 322659,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23-1/23-1.skel",
+      "bytes": 114906,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23/23.atlas",
+      "bytes": 3889,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23/23.png",
+      "bytes": 322659,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/23/23.skel",
+      "bytes": 112419,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24-1/24-1.atlas",
+      "bytes": 3507,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24-1/24-1.png",
+      "bytes": 343213,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24-1/24-1.skel",
+      "bytes": 132533,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24/24.atlas",
+      "bytes": 2865,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24/24.png",
+      "bytes": 322033,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/24/24.skel",
+      "bytes": 129604,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25-1/25-1.atlas",
+      "bytes": 4168,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25-1/25-1.png",
+      "bytes": 430258,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25-1/25-1.skel",
+      "bytes": 159693,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25/25.atlas",
+      "bytes": 4097,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25/25.png",
+      "bytes": 449086,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/25/25.skel",
+      "bytes": 156341,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3-1/3-1.atlas",
+      "bytes": 2687,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3-1/3-1.json",
+      "bytes": 225879,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3-1/3-1.png",
+      "bytes": 232266,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3/3.atlas",
+      "bytes": 2682,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3/3.json",
+      "bytes": 225886,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/3/3.png",
+      "bytes": 230051,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5-1/5-1.atlas",
+      "bytes": 3059,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5-1/5-1.json",
+      "bytes": 356549,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5-1/5-1.png",
+      "bytes": 248226,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5/5.atlas",
+      "bytes": 2665,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5/5.png",
+      "bytes": 242458,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/5/5.skel",
+      "bytes": 74024,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7-1/7-1.atlas",
+      "bytes": 2687,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7-1/7-1.png",
+      "bytes": 309174,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7-1/7-1.skel",
+      "bytes": 74024,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7/7.atlas",
+      "bytes": 2677,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7/7.json",
+      "bytes": 225885,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/starters/7/7.png",
+      "bytes": 303249,
+      "category": "starters"
+    },
+    {
+      "url": "/assets/status-icons/big_rocket.png",
+      "bytes": 4640,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/bleed_taunt.png",
+      "bytes": 4484,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/bloodmoon.png",
+      "bytes": 6572,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/bombshell.png",
+      "bytes": 4069,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_alert.png",
+      "bytes": 3155,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_beachball.png",
+      "bytes": 4519,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_bloodspike.png",
+      "bytes": 1836,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_bubble_bomb.png",
+      "bytes": 4616,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_bubble_maker.png",
+      "bytes": 4370,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_bubble.png",
+      "bytes": 3918,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_bulwark.png",
+      "bytes": 6328,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_cleanser.png",
+      "bytes": 5468,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_cocoon.png",
+      "bytes": 4226,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_coolrain.png",
+      "bytes": 4092,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_cuckoo.png",
+      "bytes": 4493,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_cunning.png",
+      "bytes": 3493,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_dmg_boost.png",
+      "bytes": 4841,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_eggshell.png",
+      "bytes": 3327,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_feather.png",
+      "bytes": 5659,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_fury.png",
+      "bytes": 5491,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_healing_boost.png",
+      "bytes": 5160,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_leaf.png",
+      "bytes": 4267,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_meditate.png",
+      "bytes": 3490,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_mushroom.png",
+      "bytes": 3119,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_power_awaken.png",
+      "bytes": 5267,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_rage.png",
+      "bytes": 3052,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_requiem.png",
+      "bytes": 3642,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_robin.png",
+      "bytes": 3540,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_shield_boost.png",
+      "bytes": 6807,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_spike.png",
+      "bytes": 2453,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_stealth.png",
+      "bytes": 4576,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_summerbreeze.png",
+      "bytes": 3506,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_vengeance.png",
+      "bytes": 5211,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/buff_wall_gecko.png",
+      "bytes": 4098,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/burn.png",
+      "bytes": 3211,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/card_foxy.png",
+      "bytes": 4311,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/card_mystery_seed.png",
+      "bytes": 3451,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_alien_intervention.png",
+      "bytes": 5454,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_ancient_dryad.png",
+      "bytes": 4400,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_bear_angry.png",
+      "bytes": 8466,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_bear_calm.png",
+      "bytes": 6355,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_explode.png",
+      "bytes": 6909,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_fragile_being.png",
+      "bytes": 8747,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_goo_explosion.png",
+      "bytes": 5100,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_greasy_scoundrel.png",
+      "bytes": 8462,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_healing_spore.png",
+      "bytes": 6300,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_master_of_the_pond.png",
+      "bytes": 6319,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_nature_protection.png",
+      "bytes": 5777,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_ravenous_predator.png",
+      "bytes": 8158,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_riddle_1.png",
+      "bytes": 5246,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_riddle_2.png",
+      "bytes": 3180,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_riddle_3.png",
+      "bytes": 7981,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_riddler.png",
+      "bytes": 5273,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_sleep_spore.png",
+      "bytes": 4529,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_slimey_scoundrel.png",
+      "bytes": 8818,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_sloppy_scoundrel.png",
+      "bytes": 8821,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_unstable_experiment.png",
+      "bytes": 9459,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_werewolf_confuse.png",
+      "bytes": 8843,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_werewolf_furious.png",
+      "bytes": 10098,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_passive_werewolf_scare.png",
+      "bytes": 8576,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/chimera_power_overgrow.png",
+      "bytes": 8456,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/counter_feather_dmg.png",
+      "bytes": 6728,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_bad_luck.png",
+      "bytes": 2240,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_bleed.png",
+      "bytes": 3267,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_death_mark.png",
+      "bytes": 6481,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_disarmed.png",
+      "bytes": 2475,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_doubt.png",
+      "bytes": 4924,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_fear.png",
+      "bytes": 3756,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_fragile.png",
+      "bytes": 5934,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_grievous_wound.png",
+      "bytes": 7204,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_heal_block.png",
+      "bytes": 5676,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_heatwave.png",
+      "bytes": 4658,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_hex.png",
+      "bytes": 4012,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_poison.png",
+      "bytes": 3901,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_silence.png",
+      "bytes": 2576,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_sleep.png",
+      "bytes": 3954,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_stunned.png",
+      "bytes": 4968,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_vulnerable.png",
+      "bytes": 5891,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/debuff_weak.png",
+      "bytes": 3801,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/goo_revival.png",
+      "bytes": 6954,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/ignore_secret.png",
+      "bytes": 5873,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/nature_protection.png",
+      "bytes": 4559,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/neutral_taunt.png",
+      "bytes": 3298,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/poison_resistance.png",
+      "bytes": 4896,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_advance_shielding.png",
+      "bytes": 6820,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_aquatic_baby.png",
+      "bytes": 4417,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_brimstone.png",
+      "bytes": 4851,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_bubble_shield.png",
+      "bytes": 6173,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_bumpy.png",
+      "bytes": 2169,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_concentrate.png",
+      "bytes": 5887,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_cursed_doll.png",
+      "bytes": 4781,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_energy_master_awaken.png",
+      "bytes": 5220,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_energy_master.png",
+      "bytes": 4279,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_ladybug.png",
+      "bytes": 2948,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_phantom.png",
+      "bytes": 3687,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_poison_candy.png",
+      "bytes": 4282,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_sakura.png",
+      "bytes": 2287,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/power_tetrix.png",
+      "bytes": 1930,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/regrow.png",
+      "bytes": 5422,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rocket.png",
+      "bytes": 4182,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_mech_defensive_1.png",
+      "bytes": 19717,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_neutral_defensive_2.png",
+      "bytes": 15512,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_neutral_hybrid_1.png",
+      "bytes": 18895,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_neutral_hybrid_2.png",
+      "bytes": 19051,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_neutral_offensive_2.png",
+      "bytes": 18158,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/rune_neutral_utility_1.png",
+      "bytes": 18052,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/second_target.png",
+      "bytes": 3728,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_block_attack.png",
+      "bytes": 6804,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_buff.png",
+      "bytes": 4561,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_card.png",
+      "bytes": 3497,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_curse.png",
+      "bytes": 3441,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_debuff.png",
+      "bytes": 4860,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_guard.png",
+      "bytes": 6719,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_reflect.png",
+      "bytes": 5454,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret_sleep.png",
+      "bytes": 8333,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/secret.png",
+      "bytes": 4965,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/self_destruction.png",
+      "bytes": 3950,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/shield_goo.png",
+      "bytes": 7011,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/snake_jar.png",
+      "bytes": 3550,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/summon_timber.png",
+      "bytes": 3746,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/swap_hp.png",
+      "bytes": 6481,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/thorn.png",
+      "bytes": 4620,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/turnip_rocket.png",
+      "bytes": 4333,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/weak_spell.png",
+      "bytes": 3430,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/wolf_pack.png",
+      "bytes": 4462,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_burn.png",
+      "bytes": 3191,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_second_target.png",
+      "bytes": 3918,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_snake_jar.png",
+      "bytes": 3653,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_summon_timber.png",
+      "bytes": 3682,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_thorn.png",
+      "bytes": 4672,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/status-icons/z_weak_spell.png",
+      "bytes": 3484,
+      "category": "status-icons"
+    },
+    {
+      "url": "/assets/summoners/clover/Clover.atlas",
+      "bytes": 1263,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/clover/Clover.png",
+      "bytes": 154552,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/clover/Clover.skel",
+      "bytes": 26629,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/fruitsloth/FruitSloth.atlas",
+      "bytes": 1154,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/fruitsloth/FruitSloth.png",
+      "bytes": 80707,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/fruitsloth/FruitSloth.skel",
+      "bytes": 21362,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/littlerobin/LittleRobin.atlas",
+      "bytes": 1346,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/littlerobin/LittleRobin.png",
+      "bytes": 87407,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/littlerobin/LittleRobin.skel",
+      "bytes": 9871,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mavis/Mavis.atlas",
+      "bytes": 1440,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mavis/Mavis.png",
+      "bytes": 88335,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mavis/Mavis.skel",
+      "bytes": 9983,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mushroom/Mushroom.atlas",
+      "bytes": 462,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mushroom/Mushroom.png",
+      "bytes": 57284,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/mushroom/Mushroom.skel",
+      "bytes": 6423,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/sparrow/Sparrow.atlas",
+      "bytes": 1340,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/sparrow/Sparrow.png",
+      "bytes": 90099,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/sparrow/Sparrow.skel",
+      "bytes": 15285,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/truefanhermitcrab/TrueFanHermitCrab.atlas",
+      "bytes": 1459,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/truefanhermitcrab/TrueFanHermitCrab.png",
+      "bytes": 107632,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/truefanhermitcrab/TrueFanHermitCrab.skel",
+      "bytes": 7684,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/trunk/Trunk.atlas",
+      "bytes": 557,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/trunk/Trunk.png",
+      "bytes": 79993,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/summoners/trunk/Trunk.skel",
+      "bytes": 6797,
+      "category": "summoners"
+    },
+    {
+      "url": "/assets/vfx/aquatic_bite/atlas.png",
+      "bytes": 776914,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_bite/clip.json",
+      "bytes": 1900,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_cast/atlas.png",
+      "bytes": 710410,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_cast/clip.json",
+      "bytes": 2075,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_gore/atlas.png",
+      "bytes": 708490,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_gore/clip.json",
+      "bytes": 1912,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_projectile/atlas.png",
+      "bytes": 1076443,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_projectile/clip.json",
+      "bytes": 2000,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_slash/atlas.png",
+      "bytes": 482506,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_slash/clip.json",
+      "bytes": 1885,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_smash/atlas.png",
+      "bytes": 2175541,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_smash/clip.json",
+      "bytes": 1913,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_throw/atlas.png",
+      "bytes": 923960,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/aquatic_throw/clip.json",
+      "bytes": 2025,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_bite/atlas.png",
+      "bytes": 205893,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_bite/clip.json",
+      "bytes": 1881,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_cast/atlas.png",
+      "bytes": 1993595,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_cast/clip.json",
+      "bytes": 2084,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_gore/atlas.png",
+      "bytes": 352738,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_gore/clip.json",
+      "bytes": 1926,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_projectile/atlas.png",
+      "bytes": 742889,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_projectile/clip.json",
+      "bytes": 2048,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_slash/atlas.png",
+      "bytes": 769069,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_slash/clip.json",
+      "bytes": 1885,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_smash 1/atlas.png",
+      "bytes": 3030865,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_smash 1/clip.json",
+      "bytes": 1230,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_smash/atlas.png",
+      "bytes": 1501422,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_smash/clip.json",
+      "bytes": 1882,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_throw/atlas.png",
+      "bytes": 1079250,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/beast_throw/clip.json",
+      "bytes": 2070,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_bite/atlas.png",
+      "bytes": 526545,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_bite/clip.json",
+      "bytes": 1929,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_cast/atlas.png",
+      "bytes": 1138275,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_cast/clip.json",
+      "bytes": 2068,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_gore/atlas.png",
+      "bytes": 835701,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_gore/clip.json",
+      "bytes": 1863,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_projectile/atlas.png",
+      "bytes": 1782655,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_projectile/clip.json",
+      "bytes": 2042,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_slash/atlas.png",
+      "bytes": 718676,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_slash/clip.json",
+      "bytes": 1881,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_smash/atlas.png",
+      "bytes": 1063824,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_smash/clip.json",
+      "bytes": 1901,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_throw/atlas.png",
+      "bytes": 687758,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bird_throw/clip.json",
+      "bytes": 2026,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bleed_apply/atlas.png",
+      "bytes": 1258238,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bleed_apply/clip.json",
+      "bytes": 1180,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bubble_bomb/atlas.png",
+      "bytes": 6007060,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bubble_bomb/clip.json",
+      "bytes": 1190,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bubble/atlas.png",
+      "bytes": 2655406,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bubble/clip.json",
+      "bytes": 1161,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/buff_apply/atlas.png",
+      "bytes": 2025448,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/buff_apply/clip.json",
+      "bytes": 1150,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_bite/atlas.png",
+      "bytes": 711451,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_bite/clip.json",
+      "bytes": 1872,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_cast/atlas.png",
+      "bytes": 1339727,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_cast/clip.json",
+      "bytes": 2068,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_gore/atlas.png",
+      "bytes": 1202296,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_gore/clip.json",
+      "bytes": 1893,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_projectile/atlas.png",
+      "bytes": 624130,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_projectile/clip.json",
+      "bytes": 2073,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_slash/atlas.png",
+      "bytes": 728728,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_slash/clip.json",
+      "bytes": 1894,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_smash/atlas.png",
+      "bytes": 1457367,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_smash/clip.json",
+      "bytes": 1895,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_throw/atlas.png",
+      "bytes": 519092,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/bug_throw/clip.json",
+      "bytes": 2028,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cleanse/atlas.png",
+      "bytes": 1627571,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cleanse/clip.json",
+      "bytes": 1148,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cleanser/atlas.png",
+      "bytes": 987903,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cleanser/clip.json",
+      "bytes": 1193,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cure/atlas.png",
+      "bytes": 2991801,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/cure/clip.json",
+      "bytes": 1158,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_bite/atlas.png",
+      "bytes": 717696,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_bite/clip.json",
+      "bytes": 1925,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_cast/atlas.png",
+      "bytes": 1472106,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_cast/clip.json",
+      "bytes": 2069,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_gore/atlas.png",
+      "bytes": 886446,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_gore/clip.json",
+      "bytes": 1899,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_projectile/atlas.png",
+      "bytes": 430743,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_projectile/clip.json",
+      "bytes": 2046,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_slash/atlas.png",
+      "bytes": 695582,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_slash/clip.json",
+      "bytes": 1895,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_smash/atlas.png",
+      "bytes": 1028596,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_smash/clip.json",
+      "bytes": 1896,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_throw/atlas.png",
+      "bytes": 240881,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dawn_throw/clip.json",
+      "bytes": 2042,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/death_mark_apply/atlas.png",
+      "bytes": 2563548,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/death_mark_apply/clip.json",
+      "bytes": 1156,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/debuff_apply/atlas.png",
+      "bytes": 1743980,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/debuff_apply/clip.json",
+      "bytes": 1165,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/disarmed/atlas.png",
+      "bytes": 258380,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/disarmed/clip.json",
+      "bytes": 1178,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dispel/atlas.png",
+      "bytes": 1245639,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dispel/clip.json",
+      "bytes": 1190,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dmg_boost/atlas.png",
+      "bytes": 1011326,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dmg_boost/clip.json",
+      "bytes": 1194,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/doubt/atlas.png",
+      "bytes": 975965,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/doubt/clip.json",
+      "bytes": 1174,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/drain/atlas.png",
+      "bytes": 1569943,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/drain/clip.json",
+      "bytes": 1172,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_bite/atlas.png",
+      "bytes": 754148,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_bite/clip.json",
+      "bytes": 1912,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_cast/atlas.png",
+      "bytes": 1496516,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_cast/clip.json",
+      "bytes": 2069,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_gore/atlas.png",
+      "bytes": 742662,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_gore/clip.json",
+      "bytes": 1897,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_projectile/atlas.png",
+      "bytes": 385411,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_projectile/clip.json",
+      "bytes": 2063,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_slash/atlas.png",
+      "bytes": 856286,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_slash/clip.json",
+      "bytes": 1897,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_smash/atlas.png",
+      "bytes": 1351851,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_smash/clip.json",
+      "bytes": 1881,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_throw/atlas.png",
+      "bytes": 258912,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/dusk_throw/clip.json",
+      "bytes": 2043,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fear/atlas.png",
+      "bytes": 3400518,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fear/clip.json",
+      "bytes": 1173,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/feather/atlas.png",
+      "bytes": 1365642,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/feather/clip.json",
+      "bytes": 1162,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fragile/atlas.png",
+      "bytes": 1878431,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fragile/clip.json",
+      "bytes": 1161,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fury_form/atlas.png",
+      "bytes": 3797817,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fury_form/clip.json",
+      "bytes": 1147,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fury_on_transfrom/atlas.png",
+      "bytes": 4577845,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/fury_on_transfrom/clip.json",
+      "bytes": 1202,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/heal_block/atlas.png",
+      "bytes": 1690180,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/heal_block/clip.json",
+      "bytes": 1179,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/heal/atlas.png",
+      "bytes": 2817968,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/heal/clip.json",
+      "bytes": 1186,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/healing_boost/atlas.png",
+      "bytes": 1891181,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/healing_boost/clip.json",
+      "bytes": 1194,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/hex/atlas.png",
+      "bytes": 2034816,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/hex/clip.json",
+      "bytes": 1142,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/index.json",
+      "bytes": 25442,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/leaf/atlas.png",
+      "bytes": 1833457,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/leaf/clip.json",
+      "bytes": 1159,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_bite/atlas.png",
+      "bytes": 807780,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_bite/clip.json",
+      "bytes": 1897,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_cast/atlas.png",
+      "bytes": 715625,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_cast/clip.json",
+      "bytes": 2040,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_gore/atlas.png",
+      "bytes": 1129074,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_gore/clip.json",
+      "bytes": 1924,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_projectile/atlas.png",
+      "bytes": 2051129,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_projectile/clip.json",
+      "bytes": 2042,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_slash/atlas.png",
+      "bytes": 573916,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_slash/clip.json",
+      "bytes": 1913,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_smash/atlas.png",
+      "bytes": 1251573,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_smash/clip.json",
+      "bytes": 1865,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_throw/atlas.png",
+      "bytes": 1126437,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/mech_throw/clip.json",
+      "bytes": 2024,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_bite/atlas.png",
+      "bytes": 415634,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_bite/clip.json",
+      "bytes": 1913,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_cast/atlas.png",
+      "bytes": 1541596,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_cast/clip.json",
+      "bytes": 2040,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_gore/atlas.png",
+      "bytes": 588324,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_gore/clip.json",
+      "bytes": 1928,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_projectile/atlas.png",
+      "bytes": 452802,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_projectile/clip.json",
+      "bytes": 2076,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_slash/atlas.png",
+      "bytes": 744292,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_slash/clip.json",
+      "bytes": 1885,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_smash/atlas.png",
+      "bytes": 1471690,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_smash/clip.json",
+      "bytes": 1898,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_throw/atlas.png",
+      "bytes": 80579,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/plant_throw/clip.json",
+      "bytes": 2056,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/poison_apply/atlas.png",
+      "bytes": 2973837,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/poison_apply/clip.json",
+      "bytes": 1150,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/power_awaken/atlas.png",
+      "bytes": 2937485,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/power_awaken/clip.json",
+      "bytes": 1196,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/power_gain/atlas.png",
+      "bytes": 750459,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/power_gain/clip.json",
+      "bytes": 1194,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/rage/atlas.png",
+      "bytes": 4214096,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/rage/clip.json",
+      "bytes": 1153,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reflect_damage/atlas.png",
+      "bytes": 2730103,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reflect_damage/clip.json",
+      "bytes": 1196,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_bite/atlas.png",
+      "bytes": 732269,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_bite/clip.json",
+      "bytes": 1930,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_cast/atlas.png",
+      "bytes": 1549182,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_cast/clip.json",
+      "bytes": 2069,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_gore/atlas.png",
+      "bytes": 1047028,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_gore/clip.json",
+      "bytes": 1902,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_projectile/atlas.png",
+      "bytes": 433644,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_projectile/clip.json",
+      "bytes": 2080,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_slash/atlas.png",
+      "bytes": 1572378,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_slash/clip.json",
+      "bytes": 1930,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_smash/atlas.png",
+      "bytes": 1941189,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_smash/clip.json",
+      "bytes": 1899,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_throw/atlas.png",
+      "bytes": 398991,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/reptile_throw/clip.json",
+      "bytes": 2072,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/secret_apply/atlas.png",
+      "bytes": 1472834,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/secret_apply/clip.json",
+      "bytes": 1181,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_boost/atlas.png",
+      "bytes": 2458664,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_boost/clip.json",
+      "bytes": 1165,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_break-origin/atlas.png",
+      "bytes": 1259276,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_break-origin/clip.json",
+      "bytes": 1218,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_break/atlas.png",
+      "bytes": 1080806,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield_break/clip.json",
+      "bytes": 1194,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield/atlas.png",
+      "bytes": 1253703,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/shield/clip.json",
+      "bytes": 1193,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/silence/atlas.png",
+      "bytes": 3628483,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/silence/clip.json",
+      "bytes": 1176,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/sleep/atlas.png",
+      "bytes": 1666579,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/sleep/clip.json",
+      "bytes": 1173,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/stealth/atlas.png",
+      "bytes": 1454461,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/stealth/clip.json",
+      "bytes": 1143,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/stunned/atlas.png",
+      "bytes": 2325743,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/stunned/clip.json",
+      "bytes": 1148,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/summon_on_cast/atlas.png",
+      "bytes": 2975348,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/summon_on_cast/clip.json",
+      "bytes": 1183,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/summon_on_death/atlas.png",
+      "bytes": 2270084,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/summon_on_death/clip.json",
+      "bytes": 1167,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/taunt/atlas.png",
+      "bytes": 144990,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/taunt/clip.json",
+      "bytes": 1164,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/vulnerable/atlas.png",
+      "bytes": 144990,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/vulnerable/clip.json",
+      "bytes": 1184,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/weak/atlas.png",
+      "bytes": 2248206,
+      "category": "vfx"
+    },
+    {
+      "url": "/assets/vfx/weak/clip.json",
+      "bytes": 1171,
+      "category": "vfx"
+    }
+  ]
+}
