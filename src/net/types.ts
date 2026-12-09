@@ -10,6 +10,8 @@ export type NetMessage =
   | { type: 'HELLO'; role: LanRole }
   | { type: 'INIT_MATCH'; seed: number; ruleset?: BattleRuleset }
   | { type: 'PLAY_CARD'; side: TeamSide; cardUid: string; targetId?: string }
+  | { type: 'KEEP_CARD'; side: TeamSide; cardUid: string }
+  | { type: 'RESOLVE_CHOICE'; selectedUids: string[] }
   | { type: 'END_TURN'; side: TeamSide; stateHash: string }
   | { type: 'REMATCH'; seed: number; ruleset?: BattleRuleset }
 

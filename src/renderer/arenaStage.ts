@@ -1,11 +1,22 @@
 import { Application, Container, Graphics, Sprite, Text, TextStyle, Texture } from 'pixi.js'
 import type { Spine } from 'pixi-spine'
 import { assetUrl } from '../loader/AssetLoader'
-import type { AxieUnit, PveIntent, StatusId, SummonSlot, SummonUnit, TeamSide } from '../engine'
+import type {
+  AxieUnit,
+  GridPosIndex,
+  HitStepOutcome,
+  PoisonTickEvent,
+  PveIntent,
+  StatusId,
+  SummonSlot,
+  SummonUnit,
+  TeamSide,
+} from '../engine'
 import {
   AdditiveAtlas,
   playOnCanvas,
   playOnPixi,
+  playToxicBubbleBurstOnPixi,
   type Anchors,
   type PlayHandle,
 } from './additiveVfx'
@@ -43,10 +54,73 @@ const STATUS_ICON_FILES: Record<StatusId | 'shield', string> = {
   poison: 'debuff_poison.png',
   leaf: 'buff_leaf.png',
   bubble: 'buff_bubble.png',
+  bubble_bomb: 'buff_bubble_bomb.png',
+  orange_feather: 'counter_feather_dmg.png',
+  spike: 'buff_spike.png',
+  bloodspike: 'buff_bloodspike.png',
+  bulwark: 'buff_bulwark.png',
+  meditate: 'buff_meditate.png',
+  silence_whisper: 'buff_cleanser.png',
+  cuckoo: 'buff_feather.png',
+  good_luck: 'buff_cleanser.png',
+  turnip_rocket: 'turnip_rocket.png',
   taunt: 'neutral_taunt.png',
+  stealth: 'buff_stealth.png',
   fragile: 'debuff_fragile.png',
   weak: 'debuff_weak.png',
+  vulnerable: 'debuff_vulnerable.png',
+  heal_block: 'debuff_heal_block.png',
+  sleep: 'debuff_sleep.png',
+  fear: 'debuff_fear.png',
+  cocoon: 'buff_cocoon.png',
+  cunning: 'buff_cunning.png',
+  stunned: 'debuff_stunned.png',
+  hex: 'debuff_hex.png',
+  cleanser: 'buff_cleanser.png',
+  alert: 'buff_alert.png',
+  dmg_boost: 'buff_dmg_boost.png',
+  healing_boost: 'buff_healing_boost.png',
+  shield_boost: 'buff_shield_boost.png',
+  death_mark: 'debuff_death_mark.png',
+  doubt: 'debuff_doubt.png',
+  disarmed: 'debuff_disarmed.png',
+  silence: 'debuff_silence.png',
   shield: 'buff_shield_boost.png',
+}
+
+/** True persistent looping buff/status VFX auras (only continuous states loop; apply buffs play once!) */
+export const STATUS_LOOP_VFX_MAP: Partial<Record<StatusId, string>> = {
+  fury: 'fury_form',
+  stunned: 'stunned',
+  sleep: 'sleep',
+}
+
+/** One-shot apply burst VFX played ONCE whenever stacks are gained (never looped!) */
+export const STATUS_ONESHOT_VFX_MAP: Partial<Record<StatusId, string>> = {
+  rage: 'rage',
+  leaf: 'leaf',
+  feather: 'feather',
+  bubble: 'bubble',
+  bubble_bomb: 'bubble',
+  cleanser: 'cleanser',
+  stealth: 'stealth',
+  taunt: 'taunt',
+  poison: 'poison_apply',
+  bleed: 'bleed_apply',
+  cocoon: 'shield_boost',
+  fear: 'fear',
+  hex: 'hex',
+  weak: 'weak',
+  vulnerable: 'vulnerable',
+  fragile: 'fragile',
+  heal_block: 'heal_block',
+  dmg_boost: 'dmg_boost',
+  healing_boost: 'healing_boost',
+  shield_boost: 'shield_boost',
+  death_mark: 'death_mark_apply',
+  doubt: 'doubt',
+  disarmed: 'disarmed',
+  silence: 'silence',
 }
 
 const statusIconTexCache = new Map<string, Texture>()
@@ -72,6 +146,7 @@ type UnitVisual = {
   intentText: Text
   statusIconsLayer: Container
   statusText: Text
+  powerText: Text
   ring: Graphics
 }
 
@@ -102,6 +177,15 @@ const BADGE_STYLE = new TextStyle({
   fontSize: 10,
   fontWeight: '700',
   fill: '#e2e8f0',
+  stroke: '#020617',
+  strokeThickness: 2.5,
+})
+
+const POWER_BADGE_STYLE = new TextStyle({
+  fontFamily: 'Inter, system-ui, sans-serif',
+  fontSize: 9.5,
+  fontWeight: '800',
+  fill: '#facc15',
   stroke: '#020617',
   strokeThickness: 2.5,
 })
@@ -148,8 +232,18 @@ export class ArenaStage {
 
   private clipCache = new Map<string, AdditiveAtlas>()
   private skillVfxMap = new Map<string, SkillVfxEntry>()
+  private statusAuraLayer = new Container()
+  private statusLoopHandles = new Map<string, Map<string, PlayHandle>>()
+  private statusLoopLoading = new Set<string>()
+  private prevStatusStacks = new Map<string, Map<StatusId, number>>()
+  private prevFuryUnitIds = new Set<string>()
+  private unitHitCleanup = new Map<string, () => void>()
+  private activeVfxHandles = new Set<PlayHandle>()
+  private lastPoisonApplyAt = new Map<string, number>()
   private playing?: PlayHandle
   private resizeObserver?: ResizeObserver
+  private resizeDebounceTimer: ReturnType<typeof setTimeout> | null = null
+  private boundViewportChange?: () => void
 
   onEvent?: (evt: ClipEvent & { time: number }) => void
   onStatus?: (msg: string) => void
@@ -166,10 +260,24 @@ export class ArenaStage {
       autoDensity: true,
     })
     host.appendChild(this.app.view as HTMLCanvasElement)
+    this.app.stage.sortableChildren = true
+    this.shadowLayer.zIndex = -30
+    this.ringLayer.zIndex = -20
+    this.summonSlotLayer.zIndex = -10
+    this.castGlowLayer.zIndex = -5
+    this.statusAuraLayer.zIndex = 2000
+    this.hudLayer.zIndex = 2500
+    this.hudLayer.eventMode = 'none'
+    this.hudLayer.interactiveChildren = false
+    this.vfxRoot.zIndex = 3000
+    this.floatLayer.zIndex = 3500
+    this.floatLayer.eventMode = 'none'
+    this.floatLayer.interactiveChildren = false
     this.app.stage.addChild(this.shadowLayer)
     this.app.stage.addChild(this.ringLayer)
     this.app.stage.addChild(this.summonSlotLayer)
     this.app.stage.addChild(this.castGlowLayer)
+    this.app.stage.addChild(this.statusAuraLayer)
     this.app.stage.addChild(this.hudLayer)
     this.app.stage.addChild(this.vfxRoot)
     this.app.stage.addChild(this.floatLayer)
@@ -180,10 +288,51 @@ export class ArenaStage {
       this.syncOverlay()
     })
     this.resizeObserver = new ResizeObserver(() => {
-      this.layout()
-      this.syncOverlay()
+      this.syncBattleLayout()
     })
     this.resizeObserver.observe(host)
+    this.boundViewportChange = () => {
+      if (this.resizeDebounceTimer !== null) clearTimeout(this.resizeDebounceTimer)
+      this.resizeDebounceTimer = setTimeout(() => {
+        this.resizeDebounceTimer = null
+        this.syncBattleLayout()
+      }, 80)
+    }
+    window.addEventListener('resize', this.boundViewportChange)
+    window.addEventListener('orientationchange', this.boundViewportChange)
+    window.visualViewport?.addEventListener('resize', this.boundViewportChange)
+  }
+
+  private isPortraitViewport(w: number, h: number): boolean {
+    if (typeof document !== 'undefined') {
+      const attr = document.documentElement.dataset.orientation
+      if (attr === 'portrait') return true
+      if (attr === 'landscape') return false
+    }
+    if (typeof window !== 'undefined') {
+      const vw = window.visualViewport?.width ?? window.innerWidth
+      const vh = window.visualViewport?.height ?? window.innerHeight
+      return vh > vw
+    }
+    return h > w
+  }
+
+  /**
+   * Single unified resize/relayout entrypoint: resizes PixiJS renderer + additive VFX overlay canvas,
+   * recomputes 6-slot anchors, Spine/summon scales, y-depth zIndex, and hitboxes in place.
+   */
+  syncBattleLayout() {
+    const w = this.host.clientWidth || window.innerWidth
+    const h = this.host.clientHeight || window.innerHeight
+    if (w > 0 && h > 0) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      if (this.app.renderer.resolution !== dpr) {
+        this.app.renderer.resolution = dpr
+      }
+      this.app.renderer.resize(w, h)
+    }
+    this.layout()
+    this.syncOverlay()
   }
 
   private syncOverlay() {
@@ -231,14 +380,34 @@ export class ArenaStage {
           : u.starterAxieId
             ? createStarterDisplay(u.starterAxieId, !!u.awakened)
             : u.combo
-              ? createAxieSpineFromCombo(u.combo)
+              ? createAxieSpineFromCombo(u.combo, {
+                  partStages: u.partStages,
+                  partVariants: u.partVariants,
+                })
               : createAxieSpine(u.genes)
-        return p.catch(() => createAxieSpineFromCombo(u.combo ?? fallbackCombo, { preferLocalFast: true }))
+        return p.catch(() =>
+          createAxieSpineFromCombo(u.combo ?? fallbackCombo, {
+            preferLocalFast: true,
+            partStages: u.partStages,
+            partVariants: u.partVariants,
+          }),
+        )
       }),
     )
 
+    for (const unitId of Array.from(this.statusLoopHandles.keys())) {
+      this.stopAllStatusLoopsForUnit(unitId)
+    }
+    for (const h of this.activeVfxHandles) h.stop()
+    this.activeVfxHandles.clear()
+    this.lastPoisonApplyAt.clear()
+    for (const cancel of this.unitHitCleanup.values()) cancel()
+    this.unitHitCleanup.clear()
+    this.prevFuryUnitIds.clear()
+    this.prevStatusStacks.clear()
+
     for (const v of this.visuals.values()) {
-      v.spine.destroy()
+      v.spine.destroy({ children: true, texture: false, baseTexture: false })
       v.hud.destroy({ children: true })
       v.ring.destroy()
     }
@@ -260,13 +429,13 @@ export class ArenaStage {
       hpText.anchor.set(0.5, 0.5)
 
       const shieldIcon = new Sprite(getStatusIconTexture('shield'))
-      shieldIcon.anchor.set(1, 1)
-      shieldIcon.width = 14
-      shieldIcon.height = 14
+      shieldIcon.anchor.set(0, 0.5)
+      shieldIcon.width = 13
+      shieldIcon.height = 13
       shieldIcon.visible = false
 
       const shieldText = new Text('', BADGE_STYLE)
-      shieldText.anchor.set(0, 1)
+      shieldText.anchor.set(0, 0.5)
 
       const intentIcon = new Sprite(Texture.EMPTY)
       intentIcon.anchor.set(1, 1)
@@ -282,9 +451,26 @@ export class ArenaStage {
       const statusText = new Text('', BADGE_STYLE)
       statusText.anchor.set(0.5, 0)
 
-      const ring = new Graphics()
-      hud.addChild(hpBg, hpFill, hpText, shieldIcon, shieldText, intentIcon, intentText, statusIconsLayer, statusText)
+      const powerText = new Text('', POWER_BADGE_STYLE)
+      powerText.anchor.set(0.5, 0)
 
+      const ring = new Graphics()
+      hud.addChild(
+        hpBg,
+        hpFill,
+        hpText,
+        shieldIcon,
+        shieldText,
+        intentIcon,
+        intentText,
+        statusIconsLayer,
+        statusText,
+        powerText,
+      )
+
+      // Keep every Spine container at clean baseline (no shared filters, no permanent color tinting)
+      spine.tint = unit.hp > 0 ? 0xffffff : 0x64748b
+      spine.filters = []
       this.app.stage.addChild(spine as never)
       this.ringLayer.addChild(ring)
       this.hudLayer.addChild(hud)
@@ -303,6 +489,7 @@ export class ArenaStage {
         intentText,
         statusIconsLayer,
         statusText,
+        powerText,
         ring,
       })
     })
@@ -317,34 +504,90 @@ export class ArenaStage {
     this.onStatus?.('3v3 Arena ready')
   }
 
-  private getSlotCoords(side: TeamSide, slot: 0 | 1 | 2, w: number, h: number) {
-    const isPortrait = h > w
-    const xOffsets = isPortrait ? [0.36, 0.22, 0.1] : [0.34, 0.23, 0.12]
-    const yOffsets = isPortrait ? [0.54, 0.42, 0.62] : [0.64, 0.52, 0.7]
-    const xFrac = side === 'player' ? xOffsets[slot] : 1 - xOffsets[slot]
-    const yFrac = yOffsets[slot]
+  private getSlotCoords(
+    side: TeamSide,
+    slot: 0 | 1 | 2,
+    w: number,
+    h: number,
+    posIndex?: GridPosIndex,
+  ) {
+    const isPortrait = this.isPortraitViewport(w, h)
+    const pos =
+      typeof posIndex === 'number' && posIndex >= 0 && posIndex <= 5
+        ? posIndex
+        : ([1, 0, 4][slot] ?? 1)
+
+    if (isPortrait) {
+      // Portrait: 2 staggered vertical columns x 3 rows per team (Top 64% Arena)
+      // Bottom row nudged to y=79% so below-foot HP bars & status badges sit cleanly above the divider
+      const p1Portrait: Record<number, [number, number]> = {
+        3: [0.16, 0.19], // Back Top
+        4: [0.16, 0.45], // Back Mid
+        5: [0.16, 0.71], // Back Bottom
+        0: [0.38, 0.28], // Front Top (staggered downward)
+        1: [0.38, 0.54], // Front Mid
+        2: [0.38, 0.79], // Front Bottom
+      }
+      const p2Portrait: Record<number, [number, number]> = {
+        0: [0.63, 0.19], // Front Top
+        1: [0.63, 0.45], // Front Mid
+        2: [0.63, 0.71], // Front Bottom
+        3: [0.85, 0.28], // Back Top (staggered downward)
+        4: [0.85, 0.54], // Back Mid
+        5: [0.85, 0.79], // Back Bottom
+      }
+      const [xFrac, yFrac] =
+        (side === 'player' ? p1Portrait[pos] : p2Portrait[pos]) ?? [side === 'player' ? 0.38 : 0.63, 0.54]
+      return { x: w * xFrac, y: h * yFrac }
+    }
+
+    // Landscape: 3 staggered horizontal columns x 2 rows per team (Top 68% Arena)
+    // Lower row nudged to y=65% so below-foot HP bars & status badges sit cleanly above the divider
+    const p1Landscape: Record<number, [number, number]> = {
+      0: [0.36, 0.34], // Upper Front
+      1: [0.41, 0.65], // Lower Front (staggered forward)
+      2: [0.24, 0.34], // Upper Mid
+      3: [0.29, 0.65], // Lower Mid (staggered forward)
+      4: [0.12, 0.34], // Upper Back
+      5: [0.17, 0.65], // Lower Back (staggered forward)
+    }
+    const p2Landscape: Record<number, [number, number]> = {
+      0: [0.63, 0.34], // Upper Front
+      1: [0.58, 0.65], // Lower Front (staggered forward)
+      2: [0.75, 0.34], // Upper Mid
+      3: [0.70, 0.65], // Lower Mid (staggered forward)
+      4: [0.87, 0.34], // Upper Back
+      5: [0.82, 0.65], // Lower Back (staggered forward)
+    }
+    const [xFrac, yFrac] =
+      (side === 'player' ? p1Landscape[pos] : p2Landscape[pos]) ?? [side === 'player' ? 0.36 : 0.63, 0.50]
     return { x: w * xFrac, y: h * yFrac }
   }
 
   private getSummonSlotCoords(side: TeamSide, slot: SummonSlot, w: number, h: number) {
-    const isPortrait = h > w
+    const isPortrait = this.isPortraitViewport(w, h)
+    if (isPortrait) {
+      // Front summon sits slightly ahead of caster inside center lane (46%..55%); back summon behind back col
+      const xFrac =
+        slot === 'front'
+          ? side === 'player'
+            ? 0.47
+            : 0.54
+          : side === 'player'
+            ? 0.08
+            : 0.92
+      const yFrac = slot === 'front' ? 0.66 : 0.44
+      return { x: w * xFrac, y: h * yFrac }
+    }
     const xFrac =
       slot === 'front'
         ? side === 'player'
-          ? isPortrait
-            ? 0.435
-            : 0.43
-          : isPortrait
-            ? 0.565
-            : 0.57
+          ? 0.47
+          : 0.53
         : side === 'player'
-          ? isPortrait
-            ? 0.08
-            : 0.06
-          : isPortrait
-            ? 0.92
-            : 0.94
-    const yFrac = slot === 'front' ? (isPortrait ? 0.56 : 0.67) : isPortrait ? 0.46 : 0.56
+          ? 0.06
+          : 0.94
+    const yFrac = slot === 'front' ? 0.56 : 0.53
     return { x: w * xFrac, y: h * yFrac }
   }
 
@@ -355,26 +598,28 @@ export class ArenaStage {
   }
 
   resizeNow() {
-    const w = this.host.clientWidth || window.innerWidth
-    const h = this.host.clientHeight || window.innerHeight
-    if (w > 0 && h > 0) {
-      this.app.renderer.resize(w, h)
-    }
-    this.layout()
-    this.syncOverlay()
+    this.syncBattleLayout()
   }
 
   layout() {
     const w = Math.max(320, this.host.clientWidth || this.app.screen.width || window.innerWidth)
-    const h = Math.max(240, this.host.clientHeight || this.app.screen.height || window.innerHeight)
-    const isPortrait = h > w
-    const size = Math.max(
-      0.06,
-      isPortrait
-        ? Math.min(0.115, (w * 0.24) / MIXER_BODY)
-        : Math.min(MAX_SIZE, (w * 0.15) / MIXER_BODY),
+    const h = Math.max(200, this.host.clientHeight || this.app.screen.height || window.innerHeight)
+    const isPortrait = this.isPortraitViewport(w, h)
+
+    // Landscape: full 1.0x MAX_SIZE on PC (1280x720), auto-clamped proportionally by arena height on mobile landscape (904x406)
+    const landscapeScale = Math.max(
+      0.056,
+      Math.min(MAX_SIZE, (w * 0.125) / MIXER_BODY, (h * 0.145) / 600),
     )
-    const barW = isPortrait ? 64 : 76
+    // Portrait: ~0.64x-0.68x of desktop/landscape size, clamped to arena bounds so top heads & bottom feet never clip
+    const portraitScale = Math.max(
+      0.056,
+      Math.min(MAX_SIZE * 0.66, (w * 0.192) / MIXER_BODY, (h * 0.095) / 600),
+    )
+    const size = isPortrait ? portraitScale : landscapeScale
+    const isCompactLandscape = !isPortrait && h < 340
+    const hudScale = isPortrait ? 0.78 : isCompactLandscape ? 0.8 : 1
+    const barW = isPortrait ? 64 : isCompactLandscape ? 66 : 74
     const barH = 12
 
     this.castGlowLayer.clear()
@@ -409,7 +654,9 @@ export class ArenaStage {
       }
     }
 
-    this.shadowLayer.clear()
+    // Collect ground shadows to draw depth-sorted by ascending y
+    const pendingShadows: Array<{ x: number; y: number; rx: number; ry: number; alpha: number }> = []
+
     for (const v of this.visuals.values()) {
       const {
         unit,
@@ -424,20 +671,21 @@ export class ArenaStage {
         intentText,
         statusIconsLayer,
         statusText,
+        powerText,
         ring,
       } = v
-      const pos = this.getSlotCoords(unit.team, unit.slot, w, h)
+      const pos = this.getSlotCoords(unit.team, unit.slot, w, h, unit.posIndex)
       spine.scale.set(unit.team === 'player' ? -size : size, size)
       spine.position.set(pos.x, pos.y)
+      spine.zIndex = Math.round(pos.y)
 
-      this.shadowLayer.beginFill(0x000000, unit.hp > 0 ? 0.36 : 0.12)
-      this.shadowLayer.drawEllipse(
-        pos.x,
-        pos.y + 4,
-        42 * (size / MAX_SIZE),
-        12 * (size / MAX_SIZE),
-      )
-      this.shadowLayer.endFill()
+      pendingShadows.push({
+        x: pos.x,
+        y: pos.y + 4,
+        rx: 42 * (size / MAX_SIZE),
+        ry: 12 * (size / MAX_SIZE),
+        alpha: unit.hp > 0 ? 0.36 : 0.12,
+      })
 
       // Target ring
       ring.clear()
@@ -454,90 +702,136 @@ export class ArenaStage {
         ring.endFill()
       }
 
-      // World-space HP bar above unit
-      const headY = pos.y - size * 740
-      hud.position.set(pos.x, headY)
+      // Anchor HP/Shield bar & Status badges BELOW Axie's ground shadow so face/eyes/parts are 100% unobstructed
+      const footHudOffsetY = isPortrait ? 8 : 10
+      const hudY = pos.y + footHudOffsetY
+      hud.position.set(pos.x, hudY)
+      hud.scale.set(hudScale)
+      hud.eventMode = 'none'
+      hud.interactiveChildren = false
 
       hpBg.clear()
-      hpBg.beginFill(0x090d16, 0.86)
-      hpBg.lineStyle(1, 0x334155, 0.9)
-      hpBg.drawRoundedRect(-barW / 2, -barH / 2, barW, barH, 5)
+      hpBg.beginFill(0x090d16, 0.88)
+      hpBg.lineStyle(1, 0x334155, 0.92)
+      hpBg.drawRoundedRect(-barW / 2, 0, barW, barH, 5)
       hpBg.endFill()
 
       const ratio = unit.maxHp > 0 ? Math.max(0, Math.min(1, unit.hp / unit.maxHp)) : 0
       hpFill.clear()
       if (ratio > 0) {
         hpFill.beginFill(unit.team === 'player' ? 0x22c55e : 0xf43f5e, 1)
-        hpFill.drawRoundedRect(-barW / 2 + 1, -barH / 2 + 1, (barW - 2) * ratio, barH - 2, 4)
+        hpFill.drawRoundedRect(-barW / 2 + 1, 1, (barW - 2) * ratio, barH - 2, 4)
         hpFill.endFill()
       }
 
       hpText.text = unit.hp > 0 ? `${unit.hp}/${unit.maxHp}` : 'KO'
-      hpText.position.set(0, 0)
+      hpText.position.set(0, barH / 2)
 
+      // Inline Shield badge immediately to the right of the HP bar (never overlaps Axie feet/body)
       if (unit.shield > 0) {
         shieldIcon.visible = true
-        shieldIcon.position.set(-2, -barH / 2 - 2)
+        shieldIcon.position.set(barW / 2 + 3, barH / 2)
         shieldText.text = `${unit.shield}`
-        shieldText.position.set(2, -barH / 2 - 2)
+        shieldText.position.set(barW / 2 + 18, barH / 2)
       } else {
         shieldIcon.visible = false
         shieldText.text = ''
       }
 
+      // Enemy Intent badge (PvE) stays cleanly ABOVE the enemy Axie's top contour (clear headroom above horns/ears)
       const intent = unit.hp > 0 ? this.pveIntentsByUnitId.get(unit.id) : undefined
       if (intent) {
         intentIcon.texture = Texture.from(assetUrl(`/assets/pve/intents/${intent.iconFile}`))
         intentIcon.visible = true
-        const intentY = unit.shield > 0 ? -barH / 2 - 20 : -barH / 2 - 4
-        intentIcon.position.set(-2, intentY)
+        const headOffset = isPortrait ? 570 : isCompactLandscape ? 580 : 700
+        const worldIntentY = Math.max(22, pos.y - size * headOffset)
+        const localIntentY = (worldIntentY - hudY) / hudScale
+        intentIcon.position.set(-2, localIntentY)
         intentText.text = intent.label
-        intentText.position.set(2, intentY)
+        intentText.position.set(2, localIntentY)
       } else {
         intentIcon.visible = false
         intentText.text = ''
       }
 
-      // Official Status Icons row
+      // Compact Status Icons + stack pills underneath HP bar, wrapping cleanly at max width (~96px Portrait / ~120px Landscape)
       statusIconsLayer.removeChildren().forEach((c) => c.destroy({ children: true }))
-      const activeStatuses = unit.statuses.filter((s) => s.stacks > 0).slice(0, 5)
-      const iconSize = 16
+      const activeStatuses = unit.statuses.filter((s) => s.stacks > 0).slice(0, 8)
+      const iconSize = 15
       const iconGap = 3
-      const totalW = activeStatuses.length * iconSize + Math.max(0, activeStatuses.length - 1) * iconGap
+      const maxBadgeScreenW = isPortrait ? 96 : 120
+      const maxLocalRowW = maxBadgeScreenW / hudScale
+      const iconsPerRow = Math.max(1, Math.floor((maxLocalRowW + iconGap) / (iconSize + iconGap)))
+      const totalRows = activeStatuses.length > 0 ? Math.ceil(activeStatuses.length / iconsPerRow) : 0
       activeStatuses.forEach((st, idx) => {
-        const x = -totalW / 2 + idx * (iconSize + iconGap)
+        const row = Math.floor(idx / iconsPerRow)
+        const col = idx % iconsPerRow
+        const itemsInRow = Math.min(iconsPerRow, activeStatuses.length - row * iconsPerRow)
+        const rowW = itemsInRow * iconSize + Math.max(0, itemsInRow - 1) * iconGap
+        const x = -rowW / 2 + col * (iconSize + iconGap)
+        const y = row * (iconSize + 3)
         const ico = new Sprite(getStatusIconTexture(st.id))
         ico.width = iconSize
         ico.height = iconSize
-        ico.position.set(x, 0)
+        ico.position.set(x, y)
         const cnt = new Text(`${st.stacks}`, STACK_STYLE)
         cnt.anchor.set(1, 1)
-        cnt.position.set(x + iconSize + 1, iconSize + 2)
+        cnt.position.set(x + iconSize + 1, y + iconSize + 2)
         statusIconsLayer.addChild(ico, cnt)
       })
-      statusIconsLayer.position.set(0, barH / 2 + 3)
+      const statusStartY = barH + 4
+      statusIconsLayer.position.set(0, statusStartY)
 
       const badges: string[] = []
+      const swStacks = unit.statuses.find((s) => s.id === 'silence_whisper')?.stacks ?? 0
+      if (swStacks > 0) badges.push(`SW x${swStacks}`)
       if (unit.rune) badges.push(`◆${unit.rune.name.split(' ')[0]}`)
       if (unit.secrets.length > 0) badges.push(`❓${unit.secrets.length}`)
-      if (unit.powers.length > 0) badges.push(`⚡${unit.powers.length}`)
       statusText.text = badges.join(' · ')
-      statusText.position.set(0, barH / 2 + (activeStatuses.length > 0 ? 21 : 3))
+      const badgeY = statusStartY + (totalRows > 0 ? totalRows * (iconSize + 3) + 1 : 0)
+      statusText.position.set(0, badgeY)
+
+      if (unit.powers.length > 0) {
+        const powerCounts = new Map<string, number>()
+        for (const pw of unit.powers) {
+          powerCounts.set(pw.name, (powerCounts.get(pw.name) ?? 0) + 1)
+        }
+        const powerLabels = Array.from(powerCounts.entries()).map(([nm, cnt]) =>
+          cnt > 1 ? `${nm} x${cnt}` : nm,
+        )
+        powerText.text = `⚡${powerLabels.join(' · ')}`
+        powerText.position.set(0, badgeY + (badges.length > 0 ? 12 : 0))
+        powerText.visible = true
+      } else {
+        powerText.text = ''
+        powerText.visible = false
+      }
     }
 
-    // Layout official Summon slots (Front & Back per team)
+    // Layout official Summon slots (Front & Back per team), depth-sorted by y with Axies
     const sumBarW = isPortrait ? 50 : 58
     const sumBarH = 10
     for (const sv of this.summonVisuals.values()) {
       const { unit, display, isSpine, hud, hpBg, hpFill, hpText, badgeText, tauntIcon, ring } = sv
       const pos = this.getSummonSlotCoords(unit.team, unit.slot, w, h)
-      const sumScale = isSpine ? size * 1.15 : size * 0.45
+      const sumScale = isPortrait
+        ? isSpine
+          ? size * 0.55
+          : size * 0.23
+        : isSpine
+          ? size * 0.92
+          : size * 0.4
       display.scale.set(unit.team === 'player' ? -sumScale : sumScale, sumScale)
       display.position.set(pos.x, pos.y)
+      display.zIndex = Math.round(pos.y)
 
-      this.shadowLayer.beginFill(0x000000, unit.hp > 0 ? 0.3 : 0.1)
-      this.shadowLayer.drawEllipse(pos.x, pos.y + 3, 28 * (size / MAX_SIZE), 8 * (size / MAX_SIZE))
-      this.shadowLayer.endFill()
+      pendingShadows.push({
+        x: pos.x,
+        y: pos.y + 3,
+        rx: 28 * (size / MAX_SIZE),
+        ry: 8 * (size / MAX_SIZE),
+        alpha: unit.hp > 0 ? 0.3 : 0.1,
+      })
 
       ring.clear()
       if (this.validTargetIds.has(unit.id) && unit.hp > 0) {
@@ -548,28 +842,289 @@ export class ArenaStage {
         ring.endFill()
       }
 
-      hud.position.set(pos.x, pos.y - size * 500)
+      // Anchor summon HP bar below summon's ground shadow too
+      hud.position.set(pos.x, pos.y + (isPortrait ? 6 : 8))
+      hud.scale.set(hudScale)
+      hud.eventMode = 'none'
+      hud.interactiveChildren = false
       hpBg.clear()
       hpBg.beginFill(0x18120c, 0.9)
       hpBg.lineStyle(1, 0xf59e0b, 0.85)
-      hpBg.drawRoundedRect(-sumBarW / 2, -sumBarH / 2, sumBarW, sumBarH, 4)
+      hpBg.drawRoundedRect(-sumBarW / 2, 0, sumBarW, sumBarH, 4)
       hpBg.endFill()
 
       const ratio = unit.maxHp > 0 ? Math.max(0, Math.min(1, unit.hp / unit.maxHp)) : 0
       hpFill.clear()
       if (ratio > 0) {
         hpFill.beginFill(unit.team === 'player' ? 0x38bdf8 : 0xfb7185, 1)
-        hpFill.drawRoundedRect(-sumBarW / 2 + 1, -sumBarH / 2 + 1, (sumBarW - 2) * ratio, sumBarH - 2, 3)
+        hpFill.drawRoundedRect(-sumBarW / 2 + 1, 1, (sumBarW - 2) * ratio, sumBarH - 2, 3)
         hpFill.endFill()
       }
 
       hpText.text = `${unit.hp}/${unit.maxHp}`
-      hpText.position.set(0, 0)
+      hpText.position.set(0, sumBarH / 2)
       tauntIcon.visible = unit.taunt
-      tauntIcon.position.set(-sumBarW / 2 - 2, 0)
+      tauntIcon.position.set(-sumBarW / 2 - 2, sumBarH / 2)
       badgeText.text = unit.name
-      badgeText.position.set(0, sumBarH / 2 + 2)
+      badgeText.position.set(0, sumBarH + 2)
     }
+
+    // Draw all ground shadows depth-sorted by ascending y
+    this.shadowLayer.clear()
+    pendingShadows.sort((a, b) => a.y - b.y)
+    for (const sh of pendingShadows) {
+      this.shadowLayer.beginFill(0x000000, sh.alpha)
+      this.shadowLayer.drawEllipse(sh.x, sh.y, sh.rx, sh.ry)
+      this.shadowLayer.endFill()
+    }
+    this.app.stage.sortChildren()
+  }
+
+  private async getOrLoadAtlas(vfxId: string): Promise<AdditiveAtlas | null> {
+    const cached = this.clipCache.get(vfxId)
+    if (cached) return cached
+    try {
+      const clip = await loadClip(vfxId)
+      const atlas = await AdditiveAtlas.load(clip)
+      this.clipCache.set(vfxId, atlas)
+      return atlas
+    } catch {
+      return null
+    }
+  }
+
+  private stopAllStatusLoopsForUnit(unitId: string) {
+    const unitMap = this.statusLoopHandles.get(unitId)
+    if (!unitMap) return
+    for (const h of unitMap.values()) h.stop()
+    unitMap.clear()
+    this.statusLoopHandles.delete(unitId)
+  }
+
+  private getUnitVisualCenter(unitId: string): { x: number; y: number; bodyH: number } {
+    const vNow = this.visuals.get(unitId)
+    if (vNow) {
+      // Deterministic geometric center directly from Spine feet anchor (avoids noisy getBounds() drift during ear/tail anims)
+      const size = Math.abs(vNow.spine.scale.y) || MAX_SIZE
+      const bodyH = Math.max(44, size * 540)
+      return {
+        x: vNow.spine.x,
+        y: vNow.spine.y - bodyH * 0.5,
+        bodyH,
+      }
+    }
+    const sv = this.summonVisuals.get(unitId)
+    if (sv) {
+      return { x: sv.display.x, y: sv.display.y - 26, bodyH: 52 }
+    }
+    return { x: 0, y: 0, bodyH: 60 }
+  }
+
+  private getBuffVfxScale(unitId: string, clip: VfxClip): number {
+    const { bodyH } = this.getUnitVisualCenter(unitId)
+    const frameSpan = Math.max(220, Math.min(clip.atlas.frameW, clip.atlas.frameH))
+    return Math.max(0.15, Math.min(0.36, (bodyH * 1.55) / frameSpan))
+  }
+
+  private syncUnitStatusVfxLoops(unit: AxieUnit) {
+    if (unit.hp <= 0) {
+      this.stopAllStatusLoopsForUnit(unit.id)
+      return
+    }
+    const desiredClipIds = new Set<string>()
+    const inFury = unit.statuses.some((s) => s.id === 'fury' && s.stacks > 0)
+    if (inFury) {
+      // Super Saiyan flaming aura loop takes priority over base rage embers
+      desiredClipIds.add('fury_form')
+    }
+    // Cap simultaneous persistent loops per Axie to top 3 visual statuses for silky mobile FPS
+    for (const st of unit.statuses) {
+      if (st.stacks <= 0) continue
+      if (st.id === 'rage' && inFury) continue
+      const clipId = STATUS_LOOP_VFX_MAP[st.id]
+      if (clipId && desiredClipIds.size < 3) {
+        desiredClipIds.add(clipId)
+      }
+    }
+
+    let unitMap = this.statusLoopHandles.get(unit.id)
+    if (!unitMap) {
+      unitMap = new Map()
+      this.statusLoopHandles.set(unit.id, unitMap)
+    }
+
+    // Stop loops for expired statuses
+    for (const [clipId, handle] of unitMap.entries()) {
+      if (!desiredClipIds.has(clipId)) {
+        handle.stop()
+        unitMap.delete(clipId)
+      }
+    }
+
+    // Start loops for newly active statuses
+    for (const clipId of desiredClipIds) {
+      if (unitMap.has(clipId)) continue
+      const loadKey = `${unit.id}:${clipId}`
+      if (this.statusLoopLoading.has(loadKey)) continue
+      this.statusLoopLoading.add(loadKey)
+      void this.getOrLoadAtlas(clipId).then((atlas) => {
+        this.statusLoopLoading.delete(loadKey)
+        if (!atlas) return
+        const curV = this.visuals.get(unit.id)
+        if (!curV || curV.unit.hp <= 0) return
+        const stillNeeds =
+          (clipId === 'fury_form' && curV.unit.statuses.some((s) => s.id === 'fury' && s.stacks > 0)) ||
+          curV.unit.statuses.some((s) => s.stacks > 0 && STATUS_LOOP_VFX_MAP[s.id] === clipId)
+        if (!stillNeeds) return
+        const map = this.statusLoopHandles.get(unit.id)
+        if (!map || map.has(clipId)) return
+        const handle = playOnPixi(
+          atlas,
+          this.statusAuraLayer,
+          () => {
+            const c = this.getUnitVisualCenter(unit.id)
+            const w = this.host.clientWidth || window.innerWidth
+            const auraOffsetY = clipId === 'fury_form' || clipId === 'rage' ? c.bodyH * 0.08 : 0
+            return {
+              attacker: { x: c.x, y: c.y + auraOffsetY },
+              defender: { x: c.x, y: c.y + auraOffsetY },
+              fieldWidth: Math.min(w, 540),
+              targetBodyH: c.bodyH,
+              selfCast: true,
+            }
+          },
+          {
+            loop: true,
+            scaleOverride: () => this.getBuffVfxScale(unit.id, atlas.clip),
+            ticker: this.app.ticker,
+          },
+        )
+        map.set(clipId, handle)
+      })
+    }
+  }
+
+  async playUnitBurstVfx(
+    unitId: string,
+    clipId: string,
+    sfxName?: string,
+    playbackRate = 1,
+  ): Promise<void> {
+    const v = this.visuals.get(unitId)
+    if (!v) return
+    if (sfxName) void this.sfx.playForVfx(sfxName, 'default')
+    const atlas = await this.getOrLoadAtlas(clipId)
+    if (!atlas) return
+    await new Promise<void>((resolve) => {
+      const handle = playOnPixi(
+        atlas,
+        this.vfxRoot,
+        () => {
+          const c = this.getUnitVisualCenter(unitId)
+          const w = this.host.clientWidth || window.innerWidth
+          const auraOffsetY = clipId === 'fury_form' || clipId === 'rage' ? c.bodyH * 0.08 : 0
+          return {
+            attacker: { x: c.x, y: c.y + auraOffsetY },
+            defender: { x: c.x, y: c.y + auraOffsetY },
+            fieldWidth: Math.min(w, 600),
+            targetBodyH: c.bodyH,
+            selfCast: true,
+          }
+        },
+        {
+          loop: false,
+          playbackRate,
+          scaleOverride: () => this.getBuffVfxScale(unitId, atlas.clip),
+          ticker: this.app.ticker,
+          onDone: () => {
+            this.activeVfxHandles.delete(handle)
+            resolve()
+          },
+        },
+      )
+      this.activeVfxHandles.add(handle)
+    })
+  }
+
+  playPoisonApplyVfx(unitId: string) {
+    const v = this.visuals.get(unitId)
+    if (!v) return
+    const now = performance.now()
+    const prev = this.lastPoisonApplyAt.get(unitId) ?? 0
+    if (now - prev < 220) return
+    this.lastPoisonApplyAt.set(unitId, now)
+    void this.playUnitBurstVfx(unitId, 'poison_apply', 'poison', 1.45)
+    const bubbleHandle = playToxicBubbleBurstOnPixi(
+      this.vfxRoot,
+      () => this.getUnitVisualCenter(unitId),
+      {
+        ticker: this.app.ticker,
+        bubbleCount: 8,
+        durationMs: 520,
+        onDone: () => this.activeVfxHandles.delete(bubbleHandle),
+      },
+    )
+    this.activeVfxHandles.add(bubbleHandle)
+  }
+
+  async playPoisonTickVfx(ticks: PoisonTickEvent[]): Promise<void> {
+    if (!ticks || ticks.length === 0) return
+    for (let i = 0; i < ticks.length; i++) {
+      const tk = ticks[i]
+      const v = this.visuals.get(tk.unitId)
+      if (!v) continue
+      const bubbleHandle = playToxicBubbleBurstOnPixi(
+        this.vfxRoot,
+        () => this.getUnitVisualCenter(tk.unitId),
+        {
+          ticker: this.app.ticker,
+          bubbleCount: 14,
+          durationMs: 680,
+          onDone: () => this.activeVfxHandles.delete(bubbleHandle),
+        },
+      )
+      this.activeVfxHandles.add(bubbleHandle)
+      void this.playUnitBurstVfx(tk.unitId, 'poison_apply', undefined, 2.1)
+      void this.sfx.playForVfx('poison', 'default')
+
+      if (tk.negatedBySilenceWhisper) {
+        this.spawnFloatingText(tk.unitId, 'Poison Negated 🤫', 0xc084fc)
+      } else {
+        this.spawnFloatingText(tk.unitId, `-${tk.damage} Poison`, 0xc084fc)
+        this.playHurt(tk.unitId, { ko: tk.ko })
+        if (tk.ko) {
+          this.spawnFloatingText(tk.unitId, 'KO!', 0xfacc15, { offsetY: -28 })
+          this.playFaint(tk.unitId)
+        }
+      }
+      if (i < ticks.length - 1) {
+        await new Promise((r) => setTimeout(r, 110))
+      }
+    }
+    await new Promise((r) => setTimeout(r, 320))
+    this.restoreAllLivingTints()
+  }
+
+  restoreAllLivingTints() {
+    for (const v of this.visuals.values()) {
+      if (v.spine.destroyed) continue
+      if (!this.unitHitCleanup.has(v.unit.id)) {
+        v.spine.tint = v.unit.hp > 0 ? 0xffffff : 0x64748b
+        v.spine.filters = []
+      }
+    }
+  }
+
+  playFuryTransformation(unitId: string) {
+    this.spawnFloatingText(unitId, '🔥 FURY FORM! +1⚡', 0xfacc15)
+    void this.sfx.playForVfx('morph_aura_burst', 'default')
+    void this.sfx.playForVfx('power_awaken', 'default')
+    void this.playUnitBurstVfx(unitId, 'fury_on_transfrom')
+  }
+
+  playBubbleBombVfx(unitId: string) {
+    this.spawnFloatingText(unitId, '🫧 BUBBLE BOMB!', 0x38bdf8)
+    void this.playUnitBurstVfx(unitId, 'bubble_bomb', 'bubble_bomb')
   }
 
   syncUnits(playerTeam: AxieUnit[], enemyTeam: AxieUnit[]) {
@@ -577,8 +1132,48 @@ export class ArenaStage {
       const v = this.visuals.get(unit.id)
       if (!v) continue
       v.unit = unit
-      v.spine.alpha = unit.hp > 0 ? 1 : 0.24
-      v.spine.tint = unit.hp > 0 ? 0xffffff : 0x64748b
+      const inStealth = unit.statuses.some((s) => s.id === 'stealth' && s.stacks > 0)
+      const inFury = unit.statuses.some((s) => s.id === 'fury' && s.stacks > 0)
+      v.spine.alpha = unit.hp > 0 ? (inStealth ? 0.6 : 1) : 0.24
+      // Always restore clean per-unit baseline (0xffffff living, 0x64748b KO, no permanent filters/tints)
+      if (!this.unitHitCleanup.has(unit.id)) {
+        v.spine.tint = unit.hp > 0 ? 0xffffff : 0x64748b
+        v.spine.filters = []
+      }
+      if (inFury && !this.prevFuryUnitIds.has(unit.id)) {
+        this.prevFuryUnitIds.add(unit.id)
+        this.playFuryTransformation(unit.id)
+      } else if (!inFury && this.prevFuryUnitIds.has(unit.id)) {
+        this.prevFuryUnitIds.delete(unit.id)
+      }
+      // Trigger one-shot apply bursts (e.g., Rage, Poison, Bleed) ONCE when stacks increase — never loop!
+      let prevMap = this.prevStatusStacks.get(unit.id)
+      if (!prevMap) {
+        prevMap = new Map()
+        this.prevStatusStacks.set(unit.id, prevMap)
+        for (const st of unit.statuses) {
+          if (st.stacks > 0) prevMap.set(st.id, st.stacks)
+        }
+      } else {
+        const nextMap = new Map<StatusId, number>()
+        for (const st of unit.statuses) {
+          if (st.stacks <= 0) continue
+          nextMap.set(st.id, st.stacks)
+          const prev = prevMap.get(st.id) ?? 0
+          if (st.stacks > prev && unit.hp > 0) {
+            if (st.id === 'poison') {
+              this.playPoisonApplyVfx(unit.id)
+            } else {
+              const oneshot = STATUS_ONESHOT_VFX_MAP[st.id]
+              if (oneshot && !(st.id === 'rage' && inFury)) {
+                void this.playUnitBurstVfx(unit.id, oneshot)
+              }
+            }
+          }
+        }
+        this.prevStatusStacks.set(unit.id, nextMap)
+      }
+      this.syncUnitStatusVfxLoops(unit)
     }
     this.layout()
   }
@@ -730,14 +1325,15 @@ export class ArenaStage {
     if (lx < 0 || ly < 0 || lx > rect.width || ly > rect.height) return null
 
     let bestId: string | null = null
-    let bestDist = 72
+    let bestDist = Infinity
     for (const v of this.visuals.values()) {
       if (v.unit.hp <= 0) continue
       const size = Math.abs(v.spine.scale.y) || MAX_SIZE
+      const hitRadius = Math.max(46, Math.round(74 * (size / MAX_SIZE)))
       const cx = v.spine.x
-      const cy = v.spine.y - size * 320
+      const cy = v.spine.y - size * 310
       const dist = Math.hypot(lx - cx, ly - cy)
-      if (dist < bestDist) {
+      if (dist <= hitRadius && dist < bestDist) {
         bestDist = dist
         bestId = v.unit.id
       }
@@ -747,7 +1343,7 @@ export class ArenaStage {
       const cx = sv.display.x
       const cy = sv.display.y - 24
       const dist = Math.hypot(lx - cx, ly - cy)
-      if (dist < bestDist) {
+      if (dist <= 48 && dist < bestDist) {
         bestDist = dist
         bestId = sv.unit.id
       }
@@ -755,13 +1351,18 @@ export class ArenaStage {
     return bestId
   }
 
-  spawnFloatingText(unitId: string, text: string, color = 0xffffff) {
+  spawnFloatingText(
+    unitId: string,
+    text: string,
+    color = 0xffffff,
+    opts?: { offsetX?: number; offsetY?: number },
+  ) {
     const v = this.visuals.get(unitId)
     const sv = !v ? this.summonVisuals.get(unitId) : undefined
     if (!v && !sv) return
     const size = v ? Math.abs(v.spine.scale.y) || MAX_SIZE : MAX_SIZE * 0.7
-    const anchorX = v ? v.spine.x : sv!.display.x
-    const anchorY = v ? v.spine.y - size * 560 : sv!.display.y - 52
+    const anchorX = (v ? v.spine.x : sv!.display.x) + (opts?.offsetX ?? 0)
+    const anchorY = (v ? v.spine.y - size * 560 : sv!.display.y - 52) + (opts?.offsetY ?? 0)
     const style = FLOAT_STYLE.clone()
     style.fill = color
     const label = new Text(text, style)
@@ -785,14 +1386,30 @@ export class ArenaStage {
     this.app.ticker.add(tick)
   }
 
-  private anchorsFor(attacker: Spine, defender: Spine | Sprite, _clip: VfxClip): Anchors {
+  private anchorsFor(
+    attackerId: string,
+    defenderId: string,
+    attacker: Spine,
+    defender: Spine | Sprite,
+    _clip: VfxClip,
+  ): Anchors {
     const w = Math.max(1, this.app.screen.width || this.host.clientWidth)
     const size = Math.abs(attacker.scale.y) || MAX_SIZE
-    const chest = size * 337.5
+    const chest = size * 270
+    const atkCenter =
+      this.visuals.has(attackerId) || this.summonVisuals.has(attackerId)
+        ? this.getUnitVisualCenter(attackerId)
+        : { x: attacker.x, y: attacker.y - chest, bodyH: Math.max(44, size * 540) }
+    const defCenter =
+      this.visuals.has(defenderId) || this.summonVisuals.has(defenderId)
+        ? this.getUnitVisualCenter(defenderId)
+        : { x: defender.x, y: defender.y - 26, bodyH: 52 }
     return {
-      attacker: { x: attacker.x, y: attacker.y - chest },
-      defender: { x: defender.x, y: defender.y - chest },
+      attacker: { x: atkCenter.x, y: atkCenter.y },
+      defender: { x: defCenter.x, y: defCenter.y },
       fieldWidth: w,
+      targetBodyH: defCenter.bodyH,
+      selfCast: attackerId === defenderId,
     }
   }
 
@@ -825,7 +1442,7 @@ export class ArenaStage {
 
     const clip = atlas.clip
     const catalogMeta = this.skillVfxMap.get(vfxId)
-    const getAnchors = () => this.anchorsFor(attacker, defender, clip)
+    const getAnchors = () => this.anchorsFor(attackerId, defenderId, attacker, defender, clip)
     let hurtFired = false
 
     const fireHurt = (overrideAnim?: string | null) => {
@@ -859,8 +1476,18 @@ export class ArenaStage {
       void this.sfx.playForVfx(vfxId, 'default')
     }
 
+    const attackerBaseX = attacker.x
+    const isMeleeLunge = !clip.isRanged && clip.kind !== 'buff' && attackerId !== defenderId
+    const lungeDir = Math.sign(defender.x - attacker.x) || 1
+    const resetAttackerLunge = () => {
+      attacker.x = attackerBaseX
+    }
+
     const onEvent = (evt: ClipEvent & { time: number }) => {
       if (evt.function === 'OnAttack') {
+        if (isMeleeLunge) {
+          attacker.x = attackerBaseX + lungeDir * 20
+        }
         playAnim(
           attacker,
           fallbacksFor(evt.string || clip.attackAnimation || catalogMeta?.attackAnimation || ''),
@@ -873,6 +1500,7 @@ export class ArenaStage {
         fireHurt(evt.string)
       }
       if (evt.function === 'OnBack') {
+        resetAttackerLunge()
         playAnim(attacker, IDLE, true)
       }
       this.onEvent?.(evt)
@@ -891,6 +1519,7 @@ export class ArenaStage {
         if (settled) return
         settled = true
         if (impactTimer) clearTimeout(impactTimer)
+        resetAttackerLunge()
         playAnim(attacker, IDLE, true)
         resolve()
       }
@@ -902,8 +1531,10 @@ export class ArenaStage {
       }
 
       if (this.layer === 'pixi') {
+        const isSelfBuff = clip.kind === 'buff' && this.visuals.has(defenderId)
         this.playing = playOnPixi(atlas, this.vfxRoot, getAnchors, {
           loop: false,
+          ...(isSelfBuff ? { scaleOverride: () => this.getBuffVfxScale(defenderId, clip) } : {}),
           ticker: this.app.ticker,
           onEvent,
           onDone,
@@ -923,6 +1554,107 @@ export class ArenaStage {
         })
       }
     })
+  }
+
+  async playMultiHitVolley(
+    attackerId: string,
+    hitSteps: HitStepOutcome[],
+    vfxId = 'bird_projectile',
+    opts: { isRanged?: boolean; staggerMs?: number } = {},
+  ): Promise<void> {
+    const attacker = this.visuals.get(attackerId)?.spine
+    if (!attacker || hitSteps.length === 0) return
+
+    const atlas = await this.getOrLoadAtlas(vfxId)
+    this.layout()
+    this.syncOverlay()
+
+    const clip = atlas?.clip
+    const catalogMeta = this.skillVfxMap.get(vfxId)
+    const staggerMs = opts.staggerMs ?? 120
+    const isRanged = opts.isRanged ?? clip?.isRanged ?? catalogMeta?.isRanged ?? vfxId.includes('projectile')
+    const attackerBaseX = attacker.x
+
+    playAnim(
+      attacker,
+      fallbacksFor(clip?.attackAnimation || catalogMeta?.attackAnimation || ''),
+      false,
+    )
+    attacker.state?.addAnimation(0, IDLE, true, 0)
+
+    const targetHitCount = new Map<string, number>()
+
+    for (let i = 0; i < hitSteps.length; i++) {
+      const step = hitSteps[i]
+      const defenderAxie = this.visuals.get(step.targetId)?.spine
+      const defenderSummon = this.summonVisuals.get(step.targetId)?.display
+      const defender = defenderAxie ?? defenderSummon
+      if (!defender) continue
+
+      const lungeDir = Math.sign(defender.x - attackerBaseX) || 1
+      if (!isRanged) {
+        attacker.x = attackerBaseX + lungeDir * 18
+      }
+
+      if (atlas && clip) {
+        const getAnchors = () => this.anchorsFor(attackerId, step.targetId, attacker, defender, clip)
+        const handle = playOnPixi(atlas, this.vfxRoot, getAnchors, {
+          loop: false,
+          playbackRate: 1.5,
+          ticker: this.app.ticker,
+          onDone: () => {
+            this.activeVfxHandles.delete(handle)
+          },
+        })
+        this.activeVfxHandles.add(handle)
+      }
+
+      void this.sfx.playForVfx(vfxId, i === 0 ? 'attack' : 'hit')
+      this.playHurt(step.targetId, {
+        isRanged,
+        blocked: step.damageDealt === 0 && step.shieldBlocked > 0,
+        ko: step.ko,
+        overrideAnim: clip?.hitAnimation || catalogMeta?.hitAnimation,
+        attackerX: attackerBaseX,
+      })
+
+      const perTargetIdx = targetHitCount.get(step.targetId) ?? 0
+      targetHitCount.set(step.targetId, perTargetIdx + 1)
+      const spreadPattern = [0, -24, 24, -14, 14, -30, 30]
+      const offsetX = spreadPattern[perTargetIdx % spreadPattern.length]
+      const offsetY = -(perTargetIdx % 4) * 14
+
+      if (step.damageDealt > 0) {
+        this.spawnFloatingText(step.targetId, `-${step.damageDealt}`, 0xf43f5e, {
+          offsetX,
+          offsetY,
+        })
+      } else if (step.shieldBlocked > 0) {
+        this.spawnFloatingText(step.targetId, `Blocked ${step.shieldBlocked}`, 0x94a3b8, {
+          offsetX,
+          offsetY,
+        })
+      }
+      if (step.generatedDagger) {
+        this.spawnFloatingText(attackerId, '+1 Feather Dagger 🪶', 0x38bdf8, {
+          offsetX: (i % 2 === 0 ? -1 : 1) * 16,
+          offsetY: -22 - perTargetIdx * 10,
+        })
+      }
+      if (step.ko) {
+        this.spawnFloatingText(step.targetId, 'KO!', 0xfacc15, { offsetY: -34 })
+        this.playFaint(step.targetId)
+      }
+
+      if (i < hitSteps.length - 1) {
+        await new Promise((r) => setTimeout(r, staggerMs))
+      }
+    }
+
+    await new Promise((r) => setTimeout(r, 240))
+    attacker.x = attackerBaseX
+    playAnim(attacker, IDLE, true)
+    this.restoreAllLivingTints()
   }
 
   playHurt(
@@ -953,22 +1685,46 @@ export class ArenaStage {
       v.spine.state?.addAnimation(0, IDLE, true, 0)
     }
 
-    // Hit flash (red/white pulse) + knockback recoil tween
-    const baseX = v.spine.x
+    // Cancel any overlapping hit tween on this specific unit FIRST so rapid/multihit attacks never corrupt tint or X
+    const prevCancel = this.unitHitCleanup.get(unitId)
+    if (prevCancel) prevCancel()
+
+    const w = Math.max(320, this.host.clientWidth || this.app.screen.width || window.innerWidth)
+    const h = Math.max(200, this.host.clientHeight || this.app.screen.height || window.innerHeight)
+    const anchorPos = this.getSlotCoords(v.unit.team, v.unit.slot, w, h, v.unit.posIndex)
+    const baseX = anchorPos.x
     const dir = opts.attackerX !== undefined ? Math.sign(baseX - opts.attackerX) || 1 : v.unit.team === 'enemy' ? 1 : -1
     const started = performance.now()
-    const duration = 240
-    const tick = () => {
-      const p = Math.min(1, (performance.now() - started) / duration)
-      const recoil = Math.sin(p * Math.PI) * 18 * dir
-      v.spine.x = baseX + recoil
-      v.spine.tint = p < 0.45 ? 0xff7b7b : v.unit.hp > 0 ? 0xffffff : 0x64748b
-      if (p >= 1) {
-        this.app.ticker.remove(tick)
+    const duration = 220
+    let finished = false
+
+    const restoreBaseline = () => {
+      if (finished) return
+      finished = true
+      this.app.ticker.remove(tick)
+      this.unitHitCleanup.delete(unitId)
+      if (!v.spine.destroyed) {
         v.spine.x = baseX
         v.spine.tint = v.unit.hp > 0 ? 0xffffff : 0x64748b
+        v.spine.filters = []
       }
     }
+
+    const tick = () => {
+      if (finished || v.spine.destroyed) {
+        restoreBaseline()
+        return
+      }
+      const p = Math.min(1, (performance.now() - started) / duration)
+      const recoil = Math.sin(p * Math.PI) * 16 * dir
+      v.spine.x = baseX + recoil
+      v.spine.tint = p < 0.4 ? 0xff9e9e : v.unit.hp > 0 ? 0xffffff : 0x64748b
+      if (p >= 1) {
+        restoreBaseline()
+      }
+    }
+
+    this.unitHitCleanup.set(unitId, restoreBaseline)
     this.app.ticker.add(tick)
   }
 
@@ -988,6 +1744,19 @@ export class ArenaStage {
 
   destroy() {
     this.playing?.stop()
+    for (const h of this.activeVfxHandles) h.stop()
+    this.activeVfxHandles.clear()
+    for (const cancel of this.unitHitCleanup.values()) cancel()
+    this.unitHitCleanup.clear()
+    if (this.resizeDebounceTimer !== null) {
+      clearTimeout(this.resizeDebounceTimer)
+      this.resizeDebounceTimer = null
+    }
+    if (this.boundViewportChange) {
+      window.removeEventListener('resize', this.boundViewportChange)
+      window.removeEventListener('orientationchange', this.boundViewportChange)
+      window.visualViewport?.removeEventListener('resize', this.boundViewportChange)
+    }
     this.resizeObserver?.disconnect()
     this.app.destroy(true)
   }

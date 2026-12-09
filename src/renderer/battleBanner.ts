@@ -1,4 +1,4 @@
-import { Application, Texture } from 'pixi.js'
+import { ALPHA_MODES, Application, Texture } from 'pixi.js'
 import { Spine, TextureAtlas } from 'pixi-spine'
 import { AtlasAttachmentLoader, SkeletonBinary } from '@pixi-spine/runtime-3.8'
 import { assetUrl } from '../loader/AssetLoader'
@@ -46,6 +46,9 @@ export class BattleBannerRenderer {
         loadTexture(assetUrl(`${base}.png`)),
       ])
 
+      tex.baseTexture.alphaMode = /pma:\s*true/i.test(atlasText)
+        ? ALPHA_MODES.PMA
+        : ALPHA_MODES.NO_PREMULTIPLIED_ALPHA
       const atlas = new TextureAtlas(atlasText, (_line, cb) => {
         cb(tex.baseTexture as never)
       })

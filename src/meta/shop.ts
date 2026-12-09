@@ -15,6 +15,8 @@ import {
   getColorsForClass,
   type MixerSlot,
 } from '../renderer/mixerCatalog'
+import { DARK_FLAME_SHOP_COST } from '../systems/devolution'
+import { ensureAxieGenes } from '../systems/genetics'
 import type { GachaStore } from './gacha'
 import { EXCLUSIVE_STARTER_NAMES } from './starters'
 
@@ -93,7 +95,7 @@ function buildHybridAxie(slotIndex: 0 | 2 | 3): CustomAxieRecord {
     tail: partFor('Tail', offClass),
     colorVariant: pick(colors).index,
   }
-  return {
+  const rec: CustomAxieRecord = {
     id: `shop-hyb-${Date.now().toString(36)}-${slotIndex}-${Math.random().toString(36).slice(2, 5)}`,
     name: makeSafeName('Hybrid', axieClass, slotIndex),
     axieClass,
@@ -101,8 +103,12 @@ function buildHybridAxie(slotIndex: 0 | 2 | 3): CustomAxieRecord {
     runeId: pickLegalRune(axieClass),
     charmIds: pickLegalCharms(axieClass),
     rarity: 'Rare',
+    parentIds: null,
+    breedCount: 0,
     createdAt: Date.now() + slotIndex,
   }
+  ensureAxieGenes(rec)
+  return rec
 }
 
 function buildPureAxie(): CustomAxieRecord {
@@ -118,7 +124,7 @@ function buildPureAxie(): CustomAxieRecord {
     tail: partFor('Tail', axieClass),
     colorVariant: pick(colors).index,
   }
-  return {
+  const rec: CustomAxieRecord = {
     id: `shop-pure-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
     name: makeSafeName('Pure', axieClass, 1),
     axieClass,
@@ -126,8 +132,12 @@ function buildPureAxie(): CustomAxieRecord {
     runeId: pickLegalRune(axieClass),
     charmIds: pickLegalCharms(axieClass),
     rarity: 'Epic',
+    parentIds: null,
+    breedCount: 0,
     createdAt: Date.now() + 1,
   }
+  ensureAxieGenes(rec)
+  return rec
 }
 
 function buildCollectibleNonPureAxie(): CustomAxieRecord {
@@ -155,7 +165,7 @@ function buildCollectibleNonPureAxie(): CustomAxieRecord {
     combo.mouth = partFor('Mouth', offB)
   }
 
-  return {
+  const rec: CustomAxieRecord = {
     id: `shop-mystic-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
     name: makeSafeName(presetKey, axieClass, 4),
     axieClass,
@@ -163,8 +173,12 @@ function buildCollectibleNonPureAxie(): CustomAxieRecord {
     runeId: pickLegalRune(axieClass),
     charmIds: pickLegalCharms(axieClass),
     rarity: 'SSR',
+    parentIds: null,
+    breedCount: 0,
     createdAt: Date.now() + 4,
   }
+  ensureAxieGenes(rec)
+  return rec
 }
 
 export function generateFiveShopSlots(): ShopSlotItem[] {
@@ -252,5 +266,11 @@ export class ShopStore {
     roster.upsert(item.record)
     this.save()
     return item
+  }
+
+  buyDarkFlame(gacha: GachaStore, sandboxMode: boolean): boolean {
+    if (!gacha.spendShards(DARK_FLAME_SHOP_COST, sandboxMode)) return false
+    gacha.addDarkFlames(1)
+    return true
   }
 }

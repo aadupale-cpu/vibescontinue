@@ -34,6 +34,7 @@ export interface ProgressionState {
   loginStreak: number
   lastLoginDate: string
   claimedMissionIds: string[]
+  claimedTowerDarkFlameFloors?: number[]
   stats: ProgressionStats
 }
 
@@ -55,8 +56,7 @@ export const MISSIONS_CATALOG: MissionDef[] = [
     id: 'login-day-1',
     title: 'Meadow Welcome (Day 1)',
     desc: 'Check into Lunacia Sanctuary.',
-    rewardLabel: 'Sanctuary Slot 4 + 60 🌙',
-    unlockSanctuarySlots: 4,
+    rewardLabel: '+60 🌙',
     rewardShards: 60,
     check: (s) => s.loginStreak >= 1,
   },
@@ -73,8 +73,7 @@ export const MISSIONS_CATALOG: MissionDef[] = [
     id: 'pet-5',
     title: 'Gentle Caretaker',
     desc: 'Pet baby Axies 5 times in Sanctuary.',
-    rewardLabel: 'Unlock Venoki + Sanctuary Slot 5',
-    unlockSanctuarySlots: 5,
+    rewardLabel: 'Unlock Venoki',
     unlockStarterId: 7,
     check: (s) => s.stats.totalPets >= 5,
   },
@@ -90,8 +89,7 @@ export const MISSIONS_CATALOG: MissionDef[] = [
     id: 'drag-5',
     title: 'Playtime Toss',
     desc: 'Pick up and drop Axies 5 times in the meadow.',
-    rewardLabel: 'Unlock Pomodoro + Sanctuary Slot 6',
-    unlockSanctuarySlots: 6,
+    rewardLabel: 'Unlock Pomodoro',
     unlockStarterId: 17,
     check: (s) => s.stats.dragPlayCount >= 5,
   },
@@ -107,8 +105,7 @@ export const MISSIONS_CATALOG: MissionDef[] = [
     id: 'afk-50',
     title: 'Moonlight Farmer',
     desc: 'Harvest 50 Moonshards from AFK Sanctuary.',
-    rewardLabel: 'Unlock Rouge + Sanctuary Slot 7',
-    unlockSanctuarySlots: 7,
+    rewardLabel: 'Unlock Rouge',
     unlockStarterId: 24,
     check: (s) => s.stats.afkHarvested >= 50,
   },
@@ -124,8 +121,7 @@ export const MISSIONS_CATALOG: MissionDef[] = [
     id: 'pet-15',
     title: 'Best Friend Forever',
     desc: 'Pet baby Axies 15 times.',
-    rewardLabel: 'Unlock Machito + Sanctuary Slot 8',
-    unlockSanctuarySlots: 8,
+    rewardLabel: 'Unlock Machito',
     unlockStarterId: 18,
     check: (s) => s.stats.totalPets >= 15,
   },
@@ -226,11 +222,12 @@ export class ProgressionStore {
   private defaultState(): ProgressionState {
     return {
       sandboxMode: false,
-      unlockedSanctuarySlots: 3,
+      unlockedSanctuarySlots: 2,
       unlockedStarterIds: [1, 2, 3],
       loginStreak: 1,
       lastLoginDate: todayKey(),
       claimedMissionIds: [],
+      claimedTowerDarkFlameFloors: [],
       stats: {
         totalPets: 0,
         berriesFed: 0,
@@ -291,7 +288,12 @@ export class ProgressionStore {
   }
 
   getMaxSanctuarySlots(): number {
-    return this.state.sandboxMode ? 8 : Math.min(8, Math.max(3, this.state.unlockedSanctuarySlots))
+    return this.state.sandboxMode ? 9 : Math.min(9, Math.max(2, this.state.unlockedSanctuarySlots))
+  }
+
+  setUnlockedSanctuarySlots(slots: number) {
+    this.state.unlockedSanctuarySlots = Math.min(9, Math.max(2, Math.floor(slots)))
+    this.save()
   }
 
   trySetSandboxCode(code: string, roster?: RosterStore): { ok: boolean; enabled: boolean } {
@@ -316,7 +318,7 @@ export class ProgressionStore {
         roster.upsert(rec)
       }
     }
-    this.state.unlockedSanctuarySlots = 8
+    this.state.unlockedSanctuarySlots = 9
     this.save()
   }
 

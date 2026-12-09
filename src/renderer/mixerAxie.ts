@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer'
-import { Sprite, Texture } from 'pixi.js'
+import { ALPHA_MODES, Sprite, Texture } from 'pixi.js'
 import { Spine, TextureAtlas } from 'pixi-spine'
 import { AtlasAttachmentLoader, SkeletonBinary, SkeletonJson } from '@pixi-spine/runtime-3.8'
 import {
@@ -10,7 +10,12 @@ import {
   initAxieMixer,
 } from '@axieinfinity/mixer'
 import { assetUrl } from '../loader/AssetLoader'
-import type { AxieComboSpec } from '../engine'
+import {
+  applyStage2ToCombo,
+  type AxieComboSpec,
+  type PartStagesMap,
+  type PartVariantsMap,
+} from '../engine'
 
 import GenesData from '@axieinfinity/mixer/dist/data/axie-2d-v3-stuff-genes.json'
 import SamplesData from '@axieinfinity/mixer/dist/data/axie-2d-v3-stuff-samples.json'
@@ -65,8 +70,36 @@ const CLASS_PALETTES: Record<string, ClassPalette> = {
   default: { key: 'default', primary: [145, 195, 220], secondary: [95, 145, 175], accent: [232, 245, 252] },
 }
 
+function hexToRgb(hex: string | undefined, fallback: [number, number, number]): [number, number, number] {
+  if (!hex || typeof hex !== 'string') return fallback
+  const clean = hex.replace('#', '').trim()
+  if (clean.length !== 6) return fallback
+  const n = Number.parseInt(clean, 16)
+  if (Number.isNaN(n)) return fallback
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+const COLOR_VARIANT_PALETTES = new Map<string, ClassPalette>()
+for (const c of (GenesData.items?.colors ?? []) as Array<{
+  key: string
+  primary1: string
+  shaded1: string
+  primary2: string
+}>) {
+  if (!c.key) continue
+  COLOR_VARIANT_PALETTES.set(c.key.toLowerCase(), {
+    key: c.key.toLowerCase(),
+    primary: hexToRgb(c.primary1, [145, 195, 220]),
+    secondary: hexToRgb(c.shaded1, [95, 145, 175]),
+    accent: hexToRgb(c.primary2, [232, 245, 252]),
+  })
+}
+
 function paletteForVariant(variant: string): ClassPalette {
-  const cls = (variant || '').split('-')[0].toLowerCase()
+  const vKey = (variant || '').toLowerCase()
+  const exact = COLOR_VARIANT_PALETTES.get(vKey)
+  if (exact) return exact
+  const cls = vKey.split('-')[0]
   return CLASS_PALETTES[cls] ?? CLASS_PALETTES.default
 }
 
@@ -81,7 +114,20 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   const pending = new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
     img.crossOrigin = 'anonymous'
-    img.onload = () => resolve(img)
+    img.onload = async () => {
+      try {
+        await img.decode?.()
+      } catch {
+        /* ignore decode errors */
+      }
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        resolve(img)
+      } else {
+        failedTextureUrls.add(url)
+        imageCache.delete(url)
+        reject(new Error(`Zero-dimension image ${url}`))
+      }
+    }
     img.onerror = () => {
       failedTextureUrls.add(url)
       imageCache.delete(url)
@@ -168,6 +214,9 @@ async function getLocalFallbackBundle(): Promise<LocalAtlasBundle | null> {
         if (!atlasRes.ok) return null
         const atlasText = await atlasRes.text()
         const stuffTex = Texture.from(stuffImg)
+        stuffTex.baseTexture.alphaMode = /pma:\s*true/i.test(atlasText)
+          ? ALPHA_MODES.PMA
+          : ALPHA_MODES.NO_PREMULTIPLIED_ALPHA
         const atlas = new TextureAtlas(atlasText, (_line, cb) => {
           cb(stuffTex.baseTexture as never)
         })
@@ -233,7 +282,7 @@ function compositeLocalRegionTexture(
       data[i] = Math.min(255, Math.round((nr * palette.primary[0] + ng * palette.secondary[0] + nb * palette.accent[0]) / wSum))
       data[i + 1] = Math.min(255, Math.round((nr * palette.primary[1] + ng * palette.secondary[1] + nb * palette.accent[1]) / wSum))
       data[i + 2] = Math.min(255, Math.round((nr * palette.primary[2] + ng * palette.secondary[2] + nb * palette.accent[2]) / wSum))
-      data[i + 3] = Math.min(255, Math.round(sum * 1.15))
+      data[i + 3] = Math.min(255, Math.max(r, g, b))
     }
     ctx.putImageData(imgData, 0, 0)
   }
@@ -342,7 +391,7 @@ export function playAnim(spine: Spine, names: string | string[], loop = false, t
 }
 
 function collectTextures(skeletonData: any, variant: string) {
-  const resources: { key: string; url: string }[] = []
+  const resources: { key: string; variantPath: string; url: string }[] = []
   const skins = skeletonData?.skins || []
   const partColorShift = getAxieColorPartShift(variant)
   for (const skin of skins) {
@@ -354,7 +403,7 @@ function collectTextures(skeletonData: any, variant: string) {
         const path = attachment?.path || attachment?.name || attachmentName
         if (!path || typeof path !== 'string') continue
         const variantPath = getVariantAttachmentPath(slotName, path, variant, partColorShift)
-        resources.push({ key: path, url: `${AXIE_IMAGES_URL}${variantPath}` })
+        resources.push({ key: path, variantPath, url: `${AXIE_IMAGES_URL}${variantPath}` })
       }
     }
   }
@@ -375,29 +424,60 @@ async function buildSpineFromMixerResult(
   const needed = collectTextures(result.skeletonDataAsset, result.variant)
   const textures: Record<string, unknown> = {}
 
-  if (!preferLocalFast && navigator.onLine) {
+  const registerTexture = (key: string, url: string, texture: Texture) => {
+    textures[key] = texture
+    textures[key.replace(/\./g, '/')] = texture
+    textures[key.replace(/\//g, '.')] = texture
+    const file = url.split('/mixer-stuffs/v6/')[1] || url
+    textures[file] = texture
+    textures[file.replace(/\.png$/, '')] = texture
+    textures[url] = texture
+  }
+
+  // Tier 1: Local offline mixer-v6 Stage 2 cache
+  const lv2Items = needed.filter((item) => item.variantPath.includes('-lv2'))
+  if (lv2Items.length > 0) {
     await Promise.all(
-      needed.map(async ({ key, url }) => {
-        if (textures[key] || failedTextureUrls.has(url)) return
+      lv2Items.map(async ({ key, variantPath, url }) => {
+        if (textures[key]) return
+        const localV6Url = assetUrl(`/assets/mixer-v6/${variantPath}`)
+        if (failedTextureUrls.has(localV6Url)) return
         try {
-          const texture = await Promise.race([
-            loadTexture(url),
-            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 900)),
-          ])
-          textures[key] = texture
-          textures[key.replace(/\./g, '/')] = texture
-          const file = url.split('/mixer-stuffs/v6/')[1] || url
-          textures[file] = texture
-          textures[file.replace(/\.png$/, '')] = texture
-          textures[url] = texture
+          const texture = await loadTexture(localV6Url)
+          registerTexture(key, url, texture)
         } catch {
-          failedTextureUrls.add(url)
+          failedTextureUrls.add(localV6Url)
         }
       }),
     )
   }
 
-  // Per-attachment fallback: fill any missing attachment from composited local atlas (or Texture.EMPTY)
+  // Tier 2: Online v6 CDN (do NOT blacklist timeouts; only cache spineData if complete)
+  let hadTimeout = false
+  const cdnTargets = needed.filter(
+    ({ key, variantPath }) =>
+      !textures[key] && navigator.onLine && (!preferLocalFast || variantPath.includes('-lv2')),
+  )
+  if (cdnTargets.length > 0) {
+    await Promise.all(
+      cdnTargets.map(async ({ key, url }) => {
+        if (textures[key] || failedTextureUrls.has(url)) return
+        try {
+          const texture = await Promise.race([
+            loadTexture(url),
+            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500)),
+          ])
+          registerTexture(key, url, texture)
+        } catch (err) {
+          if (err instanceof Error && err.message === 'timeout') {
+            hadTimeout = true
+          }
+        }
+      }),
+    )
+  }
+
+  // Tier 3: Per-attachment fallback from composited local v3 atlas (suffix-matched so no part is missing)
   const missingKeys = needed.filter(({ key }) => !textures[key])
   if (missingKeys.length > 0) {
     const bundle = await getLocalFallbackBundle()
@@ -405,16 +485,36 @@ async function buildSpineFromMixerResult(
     const firstTex = bundle?.atlas.regions[0]?.texture ?? Texture.EMPTY
 
     for (const { key } of missingKeys) {
+      const exprMatch = key.match(/^(.+)-(shut|angry|happy|open|bite|smile)$/)
+      const baseExprKey = exprMatch ? exprMatch[1] : null
+      if (baseExprKey && textures[baseExprKey]) {
+        const reused = textures[baseExprKey]
+        textures[key] = reused
+        textures[key.replace(/\./g, '/')] = reused
+        textures[key.replace(/\//g, '.')] = reused
+        continue
+      }
+      const baseKey = key.replace(/-lv2/g, '')
+      const dotKey = baseKey.replace(/\//g, '.')
+      const suffix = dotKey.includes('.') ? dotKey.slice(dotKey.indexOf('.') + 1) : ''
       const region =
         bundle?.regionsByName.get(key) ||
         bundle?.regionsByName.get(key.replace(/\//g, '.')) ||
-        bundle?.regionsByName.get(key.split('.')[0])
+        (baseExprKey ? bundle?.regionsByName.get(baseExprKey) : undefined) ||
+        (baseExprKey ? bundle?.regionsByName.get(baseExprKey.replace(/-lv2/g, '')) : undefined) ||
+        bundle?.regionsByName.get(baseKey) ||
+        bundle?.regionsByName.get(dotKey) ||
+        bundle?.regionsByName.get(baseKey.split('.')[0]) ||
+        (suffix ? bundle?.regionsByName.get(`${palette.key.split('-')[0]}-02.${suffix}`) : undefined) ||
+        (suffix ? bundle?.regionsByName.get(`aquatic-02.${suffix}`) : undefined) ||
+        (suffix ? bundle?.regionsByName.get(`body-normal.${suffix}`) : undefined)
       const direct =
         region && bundle
           ? compositeLocalRegionTexture(region, bundle, palette)
           : firstTex
       textures[key] = direct
       textures[key.replace(/\./g, '/')] = direct
+      textures[key.replace(/\//g, '.')] = direct
     }
   }
 
@@ -424,7 +524,9 @@ async function buildSpineFromMixerResult(
   const parser = new SkeletonJson(new AtlasAttachmentLoader(atlas))
   parser.scale = 1
   const spineData = parser.readSkeletonData(result.skeletonDataAsset)
-  spineCache.set(cacheKey, spineData)
+  if (!hadTimeout) {
+    spineCache.set(cacheKey, spineData)
+  }
   const spine = new Spine(spineData)
   playAnim(spine, IDLE, true)
   return spine
@@ -445,11 +547,12 @@ export async function createAxieSpine(genes: string): Promise<Spine> {
 
 export async function createAxieSpineFromCombo(
   combo: AxieComboSpec,
-  opts: { preferLocalFast?: boolean } = {},
+  opts: { preferLocalFast?: boolean; partStages?: PartStagesMap; partVariants?: PartVariantsMap } = {},
 ): Promise<Spine> {
   bootMixer()
+  const effectiveCombo = applyStage2ToCombo(combo, opts.partStages, opts.partVariants)
   const modeTag = opts.preferLocalFast ? 'local' : 'hd'
-  const cacheKey = `combo:${modeTag}:${combo.body}|${combo.eyes}|${combo.ears}|${combo.horn}|${combo.mouth}|${combo.back}|${combo.tail}|${combo.colorVariant}`
+  const cacheKey = `combo:${modeTag}:${effectiveCombo.body}|${effectiveCombo.eyes}|${effectiveCombo.ears}|${effectiveCombo.horn}|${effectiveCombo.mouth}|${effectiveCombo.back}|${effectiveCombo.tail}|${effectiveCombo.colorVariant}`
   const hit = spineCache.get(cacheKey)
   if (hit) {
     const spine = new Spine(hit)
@@ -458,15 +561,15 @@ export async function createAxieSpineFromCombo(
   }
 
   const map = new Map<string, string>([
-    ['body', combo.body],
-    ['eyes', combo.eyes],
-    ['ears', combo.ears],
-    ['horn', combo.horn],
-    ['mouth', combo.mouth],
-    ['back', combo.back],
-    ['tail', combo.tail],
+    ['body', effectiveCombo.body],
+    ['eyes', effectiveCombo.eyes],
+    ['ears', effectiveCombo.ears],
+    ['horn', effectiveCombo.horn],
+    ['mouth', effectiveCombo.mouth],
+    ['back', effectiveCombo.back],
+    ['tail', effectiveCombo.tail],
   ])
-  const result = getAxieSpineFromCombo(map, combo.colorVariant, false)
+  const result = getAxieSpineFromCombo(map, effectiveCombo.colorVariant, false)
   return buildSpineFromMixerResult(cacheKey, result, !!opts.preferLocalFast)
 }
 
@@ -478,6 +581,9 @@ export async function createChimeraSpine(chimeraId: string): Promise<Spine> {
   ])
   if (!atlasRes.ok) throw new Error(`Missing chimera atlas ${chimeraId}`)
   const atlasText = await atlasRes.text()
+  tex.baseTexture.alphaMode = /pma:\s*true/i.test(atlasText)
+    ? ALPHA_MODES.PMA
+    : ALPHA_MODES.NO_PREMULTIPLIED_ALPHA
   const atlas = new TextureAtlas(atlasText, (_line, cb) => {
     cb(tex.baseTexture as never)
   })
@@ -519,22 +625,55 @@ export async function createStarterDisplay(
 ): Promise<Spine> {
   const folder = `${starterAxieId}${awakened ? '-1' : ''}`
   let spineData = starterSpineCache.get(folder)
+  if (spineData) {
+    const anyDestroyed = spineData.slots?.some((s) => {
+      const att = (s as unknown as { attachment?: { region?: { page?: { baseTexture?: { destroyed?: boolean } } } } }).attachment
+      return att?.region?.page?.baseTexture?.destroyed
+    })
+    if (anyDestroyed) {
+      starterSpineCache.delete(folder)
+      starterSpinePromises.delete(folder)
+      spineData = undefined
+    }
+  }
   if (!spineData) {
     let pending = starterSpinePromises.get(folder)
     if (!pending) {
       pending = (async () => {
-        const bases = [`/assets/starters/${folder}/${folder}`, `/starters/${folder}/${folder}`]
-        for (const base of bases) {
+        const dirs = [`/assets/starters/${folder}`, `/starters/${folder}`]
+        for (const dir of dirs) {
+          const base = `${dir}/${folder}`
           try {
-            const [atlasRes, tex] = await Promise.all([
-              fetch(assetUrl(`${base}.atlas`)),
-              loadTexture(assetUrl(`${base}.png`)),
-            ])
+            const atlasRes = await fetch(assetUrl(`${base}.atlas`))
             if (!atlasRes.ok) continue
             const atlasText = await atlasRes.text()
-            const atlas = new TextureAtlas(atlasText, (_line, cb) => {
-              cb(tex.baseTexture as never)
+            if (!atlasText || atlasText.trimStart().startsWith('<')) continue
+
+            const pageNames = atlasText
+              .split(/\r?\n/)
+              .map((l) => l.trim())
+              .filter((l) => l.endsWith('.png'))
+            const uniquePages = Array.from(new Set(pageNames.length > 0 ? pageNames : [`${folder}.png`]))
+            const pageMap = new Map<string, Texture>()
+            for (const pName of uniquePages) {
+              const tex = await loadTexture(assetUrl(`${dir}/${pName}`))
+              if (!tex.baseTexture.valid || tex.baseTexture.realWidth <= 0) {
+                throw new Error(`Invalid starter texture ${dir}/${pName}`)
+              }
+              tex.baseTexture.alphaMode = /pma:\s*true/i.test(atlasText)
+                ? ALPHA_MODES.PMA
+                : ALPHA_MODES.NO_PREMULTIPLIED_ALPHA
+              pageMap.set(pName, tex)
+            }
+            const firstTex = pageMap.values().next().value as Texture | undefined
+            if (!firstTex) continue
+
+            const atlas = new TextureAtlas(atlasText, (line, cb) => {
+              const resolved = pageMap.get(line.trim()) ?? firstTex
+              cb(resolved.baseTexture as never)
             })
+            if (!atlas.regions || atlas.regions.length === 0) continue
+
             const skelRes = await fetch(assetUrl(`${base}.skel`)).catch(() => null)
             if (skelRes && skelRes.ok) {
               const buf = new Uint8Array(await skelRes.arrayBuffer())
@@ -561,9 +700,10 @@ export async function createStarterDisplay(
               return parsed
             }
           } catch {
-            /* try next base */
+            /* try next dir */
           }
         }
+        console.warn('[createStarterDisplay] fallback to mixer for starter', folder)
         throw new Error(`Missing starter skeleton ${folder}`)
       })().catch((err) => {
         starterSpinePromises.delete(folder)
@@ -590,7 +730,7 @@ export async function createSummonDisplay(
   assetBase: string,
 ): Promise<{ display: Spine | Sprite; isSpine: boolean }> {
   const key = `${assetFolder}/${assetBase}`
-  const base = `/summoners/${assetFolder}/${assetBase}`
+  const base = `/assets/summoners/${assetFolder}/${assetBase}`
 
   try {
     let spineData = summonSpineCache.get(key)
@@ -604,6 +744,9 @@ export async function createSummonDisplay(
         throw new Error(`Missing summoner Spine assets for ${key}`)
       }
       const atlasText = await atlasRes.text()
+      tex.baseTexture.alphaMode = /pma:\s*true/i.test(atlasText)
+        ? ALPHA_MODES.PMA
+        : ALPHA_MODES.NO_PREMULTIPLIED_ALPHA
       const atlas = new TextureAtlas(atlasText, (_line, cb) => {
         cb(tex.baseTexture as never)
       })

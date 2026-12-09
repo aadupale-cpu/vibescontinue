@@ -1,11 +1,22 @@
 import type { AxieClass, AxieUnit, CardDef, CharmDef, RuneDef } from './types'
+import { getCardArtByName } from './partCardArt'
 
 export const DECK_SIZE = 18
 export const HAND_DRAW_COUNT = 5
-export const MAX_HAND_SIZE = 10
+export const MAX_HAND_SIZE = 12
 export const MAX_ENERGY_CAP = 3
-export const ENERGY_BURST_MAX_FRAGMENTS = 5
+export const ENERGY_BURST_THRESHOLDS = [6, 9, 12, 16, 20, 24] as const
+export const ENERGY_BURST_MAX_FRAGMENTS = ENERGY_BURST_THRESHOLDS[0]
 export const BLOODMOON_START_TURN = 10
+/** Official Axie Infinity: Origins base HP for all 9 classes (Season 2+ standard). */
+export const ORIGINS_BASE_HP = 400
+/** Origins Stage 2 Part Evolution HP bonus per evolved part (+30 HP at 6/6 Stage 2). */
+export const STAGE2_PART_HP_BONUS = 5
+
+export function getBurstThreshold(level: number): number {
+  const idx = Math.max(0, Math.min(level, ENERGY_BURST_THRESHOLDS.length - 1))
+  return ENERGY_BURST_THRESHOLDS[idx]
+}
 
 export const AXIE_CLASSES: Record<AxieClass, { color: string; baseHp: number; artUrl: string }> = {
   Aquatic: { color: '#0ea5e9', baseHp: 320, artUrl: '/pve-ui/Chapter/riddle_card_aquatic.png' },
@@ -119,8 +130,8 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p1,
       team: 'player',
       slot: 0,
-      hp: 320,
-      maxHp: 320,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 0,
       rune: RUNES.heartOfOcean,
       charms: [CHARMS.sturdyShell],
@@ -135,12 +146,12 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p2,
       team: 'player',
       slot: 1,
-      hp: 300,
-      maxHp: 300,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 0,
       rune: RUNES.endlessAnger,
       charms: [CHARMS.powerSpike, CHARMS.vampiricFang],
-      statuses: [{ id: 'rage', name: 'Rage', stacks: 1, kind: 'buff' }],
+      statuses: [],
       secrets: [],
       powers: [],
     },
@@ -151,8 +162,8 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p1,
       team: 'player',
       slot: 2,
-      hp: 315,
-      maxHp: 315,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 0,
       rune: RUNES.radiantSpirit,
       charms: [CHARMS.mysticScroll, CHARMS.energyCrystal],
@@ -170,8 +181,8 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p2,
       team: 'enemy',
       slot: 0,
-      hp: 350,
-      maxHp: 350,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 15,
       rune: RUNES.leafyShield,
       charms: [CHARMS.sturdyShell],
@@ -186,8 +197,8 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p1,
       team: 'enemy',
       slot: 1,
-      hp: 305,
-      maxHp: 305,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 0,
       rune: RUNES.overclockCore,
       charms: [CHARMS.powerSpike],
@@ -202,8 +213,8 @@ export function createStarterTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieU
       genes: SAMPLE_GENES.p2,
       team: 'enemy',
       slot: 2,
-      hp: 325,
-      maxHp: 325,
+      hp: ORIGINS_BASE_HP,
+      maxHp: ORIGINS_BASE_HP,
       shield: 0,
       rune: RUNES.shadowWard,
       charms: [CHARMS.mysticScroll],
@@ -222,14 +233,30 @@ export const GOO_CURSE_CARD: CardDef = {
   axieClass: 'Bug',
   partSlot: 'Tail',
   artUrl: '/pve-cards/Tools/tool-goo-02-00.png',
-  cost: 1,
+  cost: 0,
   damage: 0,
   shield: 0,
   heal: 0,
   vfxId: 'debuff_apply',
-  targetType: 'self',
-  tags: ['Curse', 'Unplayable', 'Ethereal'],
-  description: 'Curse. Unplayable. Ethereal (Banishes at end of turn).',
+  targetType: 'arena',
+  tags: ['Curse', 'Retain'],
+  description: 'Curse. Retain. 0 Energy. On draw: discard 1 random non-Curse & draw 1. On play: spend 1 Fragment to Exile, else Discard.',
+}
+
+export const BLACKMAIL_CURSE_CARD: CardDef = {
+  id: 'curse-blackmail',
+  name: 'Blackmail',
+  axieClass: 'Dusk',
+  partSlot: 'Eyes',
+  artUrl: '/pve-cards/Tools/tool-jinx-02-00.png',
+  cost: 0,
+  damage: 0,
+  shield: 0,
+  heal: 0,
+  vfxId: 'dusk_cast',
+  targetType: 'arena',
+  tags: ['Curse', 'Exile'],
+  description: 'Curse. 0 Energy. Exile. Apply 2 Taunt to your furthest ally. If unplayed at turn end, place on top of your Draw Pile.',
 }
 
 export const JINX_CURSE_CARD: CardDef = {
@@ -244,8 +271,8 @@ export const JINX_CURSE_CARD: CardDef = {
   heal: 0,
   vfxId: 'debuff_apply',
   targetType: 'self',
-  tags: ['Curse', 'Unplayable', 'Ethereal'],
-  description: 'Curse. Unplayable. Deals 20 dmg to a random ally at end of turn, then Banishes.',
+  tags: ['Curse', 'Unplayable', 'Fade'],
+  description: 'Curse. Unplayable. Fade. Deals 15 DMG to your furthest ally at end of turn, then Exiles.',
 }
 
 export const DAZE_CURSE_CARD: CardDef = {
@@ -260,8 +287,8 @@ export const DAZE_CURSE_CARD: CardDef = {
   heal: 0,
   vfxId: 'bug_cast',
   targetType: 'self',
-  tags: ['Curse', 'Ethereal', 'Unplayable'],
-  description: 'Curse. Unplayable. Ethereal. Clogs your hand.',
+  tags: ['Curse', 'Unplayable'],
+  description: 'Curse. Unplayable. Clogs your hand and discards back into your deck cycle.',
 }
 
 export const VOID_CURSE_CARD: CardDef = {
@@ -276,8 +303,40 @@ export const VOID_CURSE_CARD: CardDef = {
   heal: 0,
   vfxId: 'dusk_cast',
   targetType: 'self',
-  tags: ['Curse', 'Banish', 'Unplayable'],
-  description: 'Curse. Unplayable. Drains deck tempo until Banished.',
+  tags: ['Curse', 'Unplayable', 'Fade'],
+  description: 'Curse. Unplayable. Fade. Drains 1 Energy on draw, then Exiles at end of turn.',
+}
+
+export const CONFUSED_CURSE_CARD: CardDef = {
+  id: 'curse-confused',
+  name: 'Confused',
+  axieClass: 'Bug',
+  partSlot: 'Eyes',
+  artUrl: '/pve-cards/Tools/tool-chimeraapplyweakndoubt-02-00.png',
+  cost: 1,
+  damage: 0,
+  shield: 0,
+  heal: 0,
+  vfxId: 'bug_cast',
+  targetType: 'self',
+  tags: ['Curse', 'Unplayable', 'Fade'],
+  description: 'Curse. Unplayable. Fade. Deals 5 DMG to a random ally at end of turn (3x-5x with Gloomy Dice), then Exiles.',
+}
+
+export const BURN_CURSE_CARD: CardDef = {
+  id: 'curse-burn',
+  name: 'Burn',
+  axieClass: 'Beast',
+  partSlot: 'Tail',
+  artUrl: '/pve-cards/Tools/tool-burn-02-00.png',
+  cost: 1,
+  damage: 0,
+  shield: 0,
+  heal: 0,
+  vfxId: 'beast_cast',
+  targetType: 'self',
+  tags: ['Curse', 'Unplayable', 'Fade'],
+  description: 'Curse. Unplayable. Fade. Deals 8 DMG to all allies at end of turn, then Exiles.',
 }
 
 export const FEATHER_DAGGER_CARD: CardDef = {
@@ -290,10 +349,12 @@ export const FEATHER_DAGGER_CARD: CardDef = {
   damage: 18,
   shield: 0,
   heal: 0,
+  hits: 2,
+  hitTargetMode: 'single',
   vfxId: 'bird_projectile',
   targetType: 'enemy',
   tags: ['Banish'],
-  description: 'Banish. Deal 18 damage (scales with Feather).',
+  description: 'Banish. Deal 2 hits of 9 damage (scales with Orange Feather).',
 }
 
 export const ENERGY_SHARD_CARD: CardDef = {
@@ -311,6 +372,170 @@ export const ENERGY_SHARD_CARD: CardDef = {
   tags: ['Retain', 'Banish'],
   gainEnergy: 1,
   description: 'Retain. Banish. Gain 1 Energy.',
+}
+
+export const PURE_WATER_CARD: CardDef = {
+  id: 'token-pure-water',
+  name: 'Pure Water',
+  axieClass: 'Aquatic',
+  partSlot: 'Eyes',
+  artUrl: '/pve-cards/Tools/tool-purewater-02-00.png',
+  cost: 0,
+  damage: 0,
+  shield: 0,
+  heal: 30,
+  vfxId: 'cleanse',
+  targetType: 'ally',
+  tags: ['Banish'],
+  cleanse: 1,
+  description: 'Banish. Heal 30 HP & Cleanse 1 debuff on target ally.',
+}
+
+export const STRAWBERRY_CARD: CardDef = {
+  id: 'token-strawberry',
+  name: 'Strawberry',
+  axieClass: 'Plant',
+  partSlot: 'Horn',
+  artUrl: '/pve-cards/Tools/tool-healingpotion-02-00.png',
+  cost: 2,
+  damage: 0,
+  shield: 0,
+  heal: 110,
+  vfxId: 'plant_cast',
+  targetType: 'all_allies',
+  tags: ['Banish'],
+  statusApply: { id: 'leaf', name: 'Leaf', stacks: 2, kind: 'buff', target: 'target' },
+  description: 'Banish. Heal all allies 110 HP & grant 2 Leaf.',
+}
+
+export const FOREST_BREATH_CARD: CardDef = {
+  id: 'token-forest-breath',
+  name: 'Forest Breath',
+  axieClass: 'Plant',
+  partSlot: 'Back',
+  artUrl: '/pve-cards/Tools/tool-healingpotion-02-00.png',
+  cost: 0,
+  damage: 0,
+  shield: 0,
+  heal: 28,
+  vfxId: 'plant_cast',
+  targetType: 'ally',
+  tags: ['Banish'],
+  statusApply: { id: 'leaf', name: 'Leaf', stacks: 1, kind: 'buff', target: 'target' },
+  description: 'Banish. Heal target ally 28 HP & grant 1 Leaf.',
+}
+
+export const LUMBER_SHIELD_CARD: CardDef = {
+  id: 'token-lumber-shield',
+  name: 'Lumber Shield',
+  axieClass: 'Plant',
+  partSlot: 'Back',
+  artUrl: '/pve-cards/Tools/tool-purewater-02-00.png',
+  cost: 0,
+  damage: 0,
+  shield: 35,
+  heal: 0,
+  vfxId: 'plant_cast',
+  targetType: 'ally',
+  tags: ['Banish'],
+  description: 'Banish. Grant 35 Shield to any ally.',
+}
+
+export const REVENGE_CARDS_POOL: CardDef[] = [
+  {
+    id: 'revenge-long-sword',
+    name: "Fallen's Long Sword",
+    axieClass: 'Beast',
+    partSlot: 'Horn',
+    artUrl: '/pve-cards/Tools/tool-chimerabloodybite-02-00.png',
+    cost: 1,
+    damage: 75,
+    shield: 0,
+    heal: 0,
+    vfxId: 'beast_smash',
+    targetType: 'enemy',
+    tags: ['Exile'],
+    description: 'Revenge. Exile. Deal 75 DMG to front enemy.',
+  },
+  {
+    id: 'revenge-shield',
+    name: "Fallen's Shield",
+    axieClass: 'Plant',
+    partSlot: 'Back',
+    artUrl: '/pve-cards/Tools/tool-purewater-02-00.png',
+    cost: 1,
+    damage: 0,
+    shield: 75,
+    heal: 0,
+    vfxId: 'plant_cast',
+    targetType: 'ally',
+    tags: ['Exile'],
+    description: 'Revenge. Exile. Grant 75 Shield to any ally.',
+  },
+  {
+    id: 'revenge-short-sword',
+    name: "Fallen's Short Sword",
+    axieClass: 'Bird',
+    partSlot: 'Horn',
+    artUrl: '/pve-cards/Tools/tool-featherdagger-02-00.png',
+    cost: 0,
+    damage: 38,
+    shield: 0,
+    heal: 0,
+    vfxId: 'bird_projectile',
+    targetType: 'enemy',
+    tags: ['Exile'],
+    description: 'Revenge. Exile. Deal 38 DMG.',
+  },
+  {
+    id: 'revenge-glove',
+    name: "Fallen's Glove",
+    axieClass: 'Aquatic',
+    partSlot: 'Ears',
+    artUrl: '/pve-cards/Tools/tool-energycoin-02-00.png',
+    cost: 0,
+    damage: 0,
+    shield: 25,
+    heal: 0,
+    vfxId: 'buff_apply',
+    targetType: 'ally',
+    tags: ['Exile'],
+    drawCards: 1,
+    description: 'Revenge. Exile. Grant 25 Shield & Draw 1 card.',
+  },
+  {
+    id: 'revenge-axe',
+    name: "Fallen's Axe",
+    axieClass: 'Beast',
+    partSlot: 'Tail',
+    artUrl: '/pve-cards/Tools/tool-chimerabloodybite-02-00.png',
+    cost: 1,
+    damage: 55,
+    shield: 0,
+    heal: 0,
+    vfxId: 'beast_smash',
+    targetType: 'all_enemies',
+    hits: 1,
+    hitTargetMode: 'aoeAllEnemies',
+    tags: ['Exile'],
+    description: 'Revenge. Exile. Deal 55 AoE DMG to all enemies.',
+  },
+]
+
+export const REVENGE_CARD: CardDef = {
+  id: 'token-revenge',
+  name: "Fallen's Long Sword",
+  axieClass: 'Beast',
+  partSlot: 'Horn',
+  artUrl: '/pve-cards/Tools/tool-chimerabloodybite-02-00.png',
+  cost: 0,
+  damage: 55,
+  shield: 0,
+  heal: 0,
+  vfxId: 'beast_smash',
+  targetType: 'enemy',
+  tags: ['Banish'],
+  description: 'Banish. Revenge strike for 55 damage.',
 }
 
 // 6-part cards (Eyes, Ears, Horn, Mouth, Back, Tail) for all 9 classes
@@ -607,6 +832,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
       heal: 0,
       vfxId: 'dawn_projectile',
       targetType: 'all_enemies',
+      hits: 1,
+      hitTargetMode: 'aoeAllEnemies',
       tags: [],
       description: 'Deal 50 damage to ALL enemies.',
     },
@@ -800,6 +1027,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
       heal: 0,
       vfxId: 'mech_projectile',
       targetType: 'all_enemies',
+      hits: 1,
+      hitTargetMode: 'aoeAllEnemies',
       tags: [],
       description: 'Deal 50 damage to ALL enemies.',
     },
@@ -900,6 +1129,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
       heal: 0,
       vfxId: 'dusk_projectile',
       targetType: 'all_enemies',
+      hits: 1,
+      hitTargetMode: 'aoeAllEnemies',
       tags: [],
       banishScalePerCard: 10,
       description: 'Topaz: Deal 50 (+10 per Banished card) damage to ALL enemies.',
@@ -1000,6 +1231,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
       heal: 0,
       vfxId: 'bird_smash',
       targetType: 'all_enemies',
+      hits: 1,
+      hitTargetMode: 'aoeAllEnemies',
       tags: ['Banish'],
       generateFeatherDaggers: 1,
       description: 'Banish. Deal 60 AoE dmg. Add 1 Feather Dagger to hand.',
@@ -1195,6 +1428,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
       heal: 0,
       vfxId: 'reptile_projectile',
       targetType: 'all_enemies',
+      hits: 1,
+      hitTargetMode: 'aoeAllEnemies',
       tags: [],
       statusApply: { id: 'poison', name: 'Poison', stacks: 2, kind: 'debuff', target: 'target' },
       description: 'Deal 45 damage & apply 2 Poison to ALL enemies.',
@@ -1202,77 +1437,8 @@ export const CLASS_CARDS: Record<AxieClass, CardDef[]> = {
   ],
 }
 
-// Assign unique painted official Origins card artwork to all 54 class cards
-const CARD_ART_BY_ID: Record<string, string> = {
-  // Aquatic
-  'aq-eyes-clear': '/pve-cards/Tools/tool-purewater-02-00.png',
-  'aq-ears-bubblemaker': '/pve-cards/Tools/tool-giantbubble-02-00.png',
-  'aq-horn-oranda': '/pve-cards/Tools/tool-torpedo-02-00.png',
-  'aq-mouth-risky': '/pve-cards/Tools/tool-pacu-02-00.png',
-  'aq-back-sponge': '/pve-cards/Chimeras/aqua-slime-def-01-00.png',
-  'aq-tail-nimo': '/pve-cards/Tools/tool-chimerasplash-02-00.png',
-  // Beast
-  'be-eyes-zeal': '/pve-cards/Chimeras/alpha-wolf-01-00.png',
-  'be-ears-innocent': '/pve-cards/Chimeras/daddy-bear-02-00.png',
-  'be-horn-imp': '/pve-cards/Tools/tool-chimerabloodybite-02-00.png',
-  'be-mouth-nut': '/pve-cards/Tools/tool-chimerachomp-02-00.png',
-  'be-back-ronin': '/pve-cards/Tools/tool-chimeraaxe-02-00.png',
-  'be-tail-cottontail': '/pve-cards/Tools/tool-energycoin-02-00.png',
-  // Dawn
-  'da-eyes-clarity': '/pve-cards/Tools/tool-detect-02-00.png',
-  'da-ears-aura': '/pve-cards/Tools/tool-summermiracle-02-00.png',
-  'da-horn-solaris': '/pve-cards/Tools/tool-scorch-02-00.png',
-  'da-mouth-radiant': '/pve-cards/Tools/tool-purify-02-00.png',
-  'da-back-bless': '/pve-cards/Tools/tool-basicheal-02-00.png',
-  'da-tail-starlight': '/pve-cards/Tools/tool-prayingforrain-02-00.png',
-  // Plant
-  'pl-eyes-blossom': '/pve-cards/Chimeras/flowering-treant-01-00.png',
-  'pl-ears-leafy': '/pve-cards/Tools/tool-chimerathornyshield-02-00.png',
-  'pl-horn-cactus': '/pve-cards/Tools/tool-forestwrath-02-00.png',
-  'pl-mouth-herbivore': '/pve-cards/Tools/tool-chimerathornyattack-02-00.png',
-  'pl-back-pumpkin': '/pve-cards/Tools/tool-lumbershield-02-00.png',
-  'pl-tail-yam': '/pve-cards/Tools/tool-forestbreath-02-00.png',
-  // Mech
-  'me-eyes-scan': '/pve-cards/Tools/tool-detect1-02-00.png',
-  'me-ears-overdrive': '/pve-cards/Chimeras/machito-01-00.png',
-  'me-horn-piston': '/pve-cards/Chimeras/machito-02-00.png',
-  'me-mouth-saw': '/pve-cards/Tools/tool-shuriken-02-00.png',
-  'me-back-railgun': '/pve-cards/Tools/tool-chimeraalienbeam-02-00.png',
-  'me-tail-barrage': '/pve-cards/Tools/tool-chimeraexterminate-02-00.png',
-  // Dusk
-  'du-eyes-jinx': '/pve-cards/Tools/tool-chimeraapplyjinxndoubt-02-00.png',
-  'du-ears-veil': '/pve-cards/Chimeras/shilin-02-00.png',
-  'du-horn-eclipse': '/pve-cards/Tools/tool-void-02-00.png',
-  'du-mouth-venom': '/pve-cards/Chimeras/shilin-01-00.png',
-  'du-back-hex': '/pve-cards/Tools/tool-chimeraapplygoo-02-00.png',
-  'du-tail-nightfall': '/pve-cards/Chimeras/shilin-04-00.png',
-  // Bird
-  'bi-eyes-mavis': '/pve-cards/Tools/tool-chimerasummonmavis-02-00.png',
-  'bi-ears-owl': '/pve-cards/Tools/tool-mountainwind-02-00.png',
-  'bi-horn-eggshell': '/pve-cards/Tools/tool-featherdagger-02-00.png',
-  'bi-mouth-littleowl': '/pve-cards/Chimeras/dryad-ranger-01-00.png',
-  'bi-back-pigeon': '/pve-cards/Tools/tool-blackmail-02-00.png',
-  'bi-tail-postfight': '/pve-cards/Chimeras/dryad-ranger-04-00.png',
-  // Bug
-  'bu-eyes-neo': '/pve-cards/Tools/tool-chimeragooattack-02-00.png',
-  'bu-ears-larva': '/pve-cards/Tools/tool-chimerasleepshieldslime-02-00.png',
-  'bu-horn-parasite': '/pve-cards/Tools/tool-chimeraapplyweakndoubt-02-00.png',
-  'bu-mouth-cute': '/pve-cards/Tools/tool-chimeragrievousbite-02-00.png',
-  'bu-back-scarab': '/pve-cards/Tools/tool-basicshield-02-00.png',
-  'bu-tail-thorny': '/pve-cards/Tools/tool-burn-02-00.png',
-  // Reptile
-  're-eyes-gecko': '/pve-cards/Tools/tool-chimerathickbark-02-00.png',
-  're-ears-pogona': '/pve-cards/Tools/tool-chimeraelderprotection-02-00.png',
-  're-horn-incisor': '/pve-cards/Chimeras/werewolf-02-00.png',
-  're-mouth-tiny': '/pve-cards/Tools/tool-chimerabite-02-00.png',
-  're-back-bone': '/pve-cards/Chimeras/treant-02-00.png',
-  're-tail-gila': '/pve-cards/Tools/tool-venomburst-02-00.png',
-}
-
 for (const cards of Object.values(CLASS_CARDS)) {
   for (const card of cards) {
-    if (CARD_ART_BY_ID[card.id]) {
-      card.artUrl = CARD_ART_BY_ID[card.id]
-    }
+    card.artUrl = getCardArtByName(card.name, card.axieClass, card.partSlot)
   }
 }

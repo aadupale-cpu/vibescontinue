@@ -33,7 +33,22 @@ function normalizeToAssetUrl(path: string): string {
   if (clean.startsWith('/axie-atlas/')) {
     return `/assets/axie-mixer/atlas-single/${clean.slice('/axie-atlas/'.length)}`
   }
-  const prefixes = ['/vfx/', '/sfx/', '/catalogs/', '/backgrounds/', '/music/', '/battle-ui/', '/status-icons/']
+  const prefixes = [
+    '/vfx/',
+    '/sfx/',
+    '/catalogs/',
+    '/backgrounds/',
+    '/music/',
+    '/battle-ui/',
+    '/status-icons/',
+    '/starters/',
+    '/summoners/',
+    '/pve/',
+    '/axie-part-cards/',
+    '/axie-part-icon/',
+    '/axie-class-icon/',
+    '/mixer-v6/',
+  ]
   for (const p of prefixes) {
     if (clean.startsWith(p)) return `/assets${clean}`
   }
@@ -42,7 +57,7 @@ function normalizeToAssetUrl(path: string): string {
 
 export function assetUrl(path: string): string {
   const norm = normalizeToAssetUrl(path)
-  return blobUrlMap.get(norm) ?? path
+  return blobUrlMap.get(norm) ?? norm
 }
 
 function formatMb(bytes: number): string {

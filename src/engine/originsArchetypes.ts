@@ -44,8 +44,9 @@ export function computeArchetypeBonusDamage(
   state: BattleState,
 ): number {
   let bonus = 0
-  const feather = getStacks(attacker, 'feather')
-  if (feather > 0) bonus += feather * 6
+  // Two-Type Feather System: Orange Feather (max 20) adds flat bonus DMG to all attacks
+  const orangeFeather = getStacks(attacker, 'orange_feather')
+  if (orangeFeather > 0) bonus += orangeFeather
 
   if (card.nutScale || card.name.toLowerCase().includes('nut')) {
     bonus += side === 'player' ? state.nutBonus.player : state.nutBonus.enemy
@@ -91,12 +92,13 @@ export function tryDetonateBubbleBomb(
   const bubble = getStacks(owner, 'bubble')
   if (bubble < 3) return 0
   decayUnitStatus(owner, 'bubble', 3)
+  const bombBase = owner.rune?.id === 'bombshell-maker' ? 50 : 35
   let totalDealt = 0
   for (const enemy of enemiesAlive) {
     if (enemy.hp <= 0) continue
-    const blocked = Math.min(enemy.shield, 35)
+    const blocked = Math.min(enemy.shield, bombBase)
     enemy.shield = Math.max(0, enemy.shield - blocked)
-    const dmg = Math.max(0, 35 - blocked)
+    const dmg = Math.max(0, bombBase - blocked)
     enemy.hp = Math.max(0, enemy.hp - dmg)
     totalDealt += dmg
   }
@@ -106,20 +108,20 @@ export function tryDetonateBubbleBomb(
 export function applyOriginsHeal(
   unit: AxieUnit,
   amount: number,
-): { healed: number; shieldFromExcess: number } {
-  if (unit.hp <= 0 || amount <= 0) return { healed: 0, shieldFromExcess: 0 }
+): { healed: number; overheal: number; shieldFromExcess: number } {
+  if (unit.hp <= 0 || amount <= 0) return { healed: 0, overheal: 0, shieldFromExcess: 0 }
+  if (getStacks(unit, 'heal_block') > 0) return { healed: 0, overheal: 0, shieldFromExcess: 0 }
+  const doubtMult = getStacks(unit, 'doubt') > 0 ? 0.8 : 1
+  const effectiveAmount = Math.max(0, Math.round(amount * doubtMult))
   const before = unit.hp
-  unit.hp = Math.min(unit.maxHp, unit.hp + amount)
+  unit.hp = Math.min(unit.maxHp, unit.hp + effectiveAmount)
   const healed = unit.hp - before
-  const excess = Math.max(0, amount - healed)
-  const convertsExcess =
-    getStacks(unit, 'leaf') > 0 ||
-    unit.rune?.id === 'healing-pulse' ||
-    unit.rune?.id === 'leafy-shield'
+  const excess = Math.max(0, effectiveAmount - healed)
+  const convertsExcess = unit.rune?.id === 'leafy-shield'
   let shieldFromExcess = 0
   if (excess > 0 && convertsExcess) {
     unit.shield += excess
     shieldFromExcess = excess
   }
-  return { healed, shieldFromExcess }
+  return { healed, overheal: excess, shieldFromExcess }
 }

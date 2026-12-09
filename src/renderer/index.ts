@@ -1,5 +1,10 @@
 export { ArenaStage, type LayerMode } from './arenaStage'
-export { AdditiveAtlas, type Anchors, type PlayHandle } from './additiveVfx'
+export {
+  AdditiveAtlas,
+  playToxicBubbleBurstOnPixi,
+  type Anchors,
+  type PlayHandle,
+} from './additiveVfx'
 export {
   loadCatalog,
   loadClip,
@@ -20,6 +25,7 @@ export {
   createAxieSpineFromCombo,
   createChimeraSpine,
   createStarterDisplay,
+  createSummonDisplay,
   playAnim,
   IDLE,
   LAB_ANIMATIONS,

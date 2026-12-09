@@ -1,5 +1,6 @@
 import { CHARMS, RUNES, type AxieClass, type CustomAxieRecord, type RosterStore } from '../engine'
 import { BODIES, COLLECTIBLE_PRESETS, PARTS_BY_SLOT, getColorsForClass } from '../renderer/mixerCatalog'
+import { ensureAxieGenes } from '../systems/genetics'
 import { EXCLUSIVE_STARTER_NAMES } from './starters'
 
 export type GachaBannerId = 'lunacia-standard' | 'mystic-secret'
@@ -8,6 +9,7 @@ export type GachaRarity = 'Rare' | 'Epic' | 'SSR'
 export interface GachaWallet {
   shards: number
   tickets: number
+  darkFlames: number
   pity: number
   totalPulls: number
 }
@@ -87,6 +89,7 @@ export class GachaStore {
             return {
               shards: parsed.shards,
               tickets: parsed.tickets,
+              darkFlames: typeof parsed.darkFlames === 'number' ? parsed.darkFlames : 0,
               pity: parsed.pity ?? 0,
               totalPulls: parsed.totalPulls ?? 0,
             }
@@ -96,7 +99,7 @@ export class GachaStore {
         }
       }
     }
-    const starter: GachaWallet = { shards: 300, tickets: 2, pity: 0, totalPulls: 0 }
+    const starter: GachaWallet = { shards: 300, tickets: 2, darkFlames: 0, pity: 0, totalPulls: 0 }
     this.save(starter)
     return starter
   }
@@ -119,6 +122,20 @@ export class GachaStore {
     if (sandboxMode) return true
     if (this.wallet.shards < amount) return false
     this.wallet.shards -= amount
+    this.save()
+    return true
+  }
+
+  addDarkFlames(amount: number) {
+    if (amount <= 0) return
+    this.wallet.darkFlames = (this.wallet.darkFlames ?? 0) + Math.round(amount)
+    this.save()
+  }
+
+  spendDarkFlame(sandboxMode = false): boolean {
+    if (sandboxMode) return true
+    if ((this.wallet.darkFlames ?? 0) < 1) return false
+    this.wallet.darkFlames -= 1
     this.save()
     return true
   }
@@ -249,7 +266,7 @@ export class GachaStore {
     if (EXCLUSIVE_STARTER_NAMES.has(name.toLowerCase())) {
       name = `Altar ${axieClass} #${Math.floor(10 + Math.random() * 89)}`
     }
-    return {
+    const rec: CustomAxieRecord = {
       id: `gacha-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       name,
       axieClass,
@@ -257,8 +274,12 @@ export class GachaStore {
       runeId,
       charmIds,
       rarity,
+      parentIds: null,
+      breedCount: 0,
       createdAt: Date.now(),
     }
+    ensureAxieGenes(rec)
+    return rec
   }
 
   salvageNonTeamRares(rosterStore: RosterStore): { salvaged: number; shardsGained: number } {

@@ -1,8 +1,8 @@
 {
   "version": "axie-origins-v1",
-  "generatedAt": "2026-12-08T14:47:26.067Z",
-  "totalBytes": 549388639,
-  "fileCount": 1287,
+  "generatedAt": "2026-12-09T02:02:07.877Z",
+  "totalBytes": 591097514,
+  "fileCount": 1635,
   "files": [
     {
       "url": "/assets/axie-class-icon/aquatic.png",
@@ -1940,6 +1940,986 @@
       "category": "catalogs"
     },
     {
+      "url": "/assets/mixer-v6/agamo-00-lv2/back.png",
+      "bytes": 71342,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/agamo-00-lv2/horn.png",
+      "bytes": 26515,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/agamo-01-lv2/horn.png",
+      "bytes": 32045,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-02-lv2/back.png",
+      "bytes": 58378,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-02-lv2/eyes.png",
+      "bytes": 15576,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-02-lv2/horn.png",
+      "bytes": 32342,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-02-lv2/mouth.png",
+      "bytes": 11088,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-02-lv2/tail.png",
+      "bytes": 45126,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-04-lv2/back.png",
+      "bytes": 37301,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-04-lv2/eyes.png",
+      "bytes": 19459,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-04-lv2/horn.png",
+      "bytes": 35974,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-04-lv2/tail.png",
+      "bytes": 32824,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-06-lv2/back.png",
+      "bytes": 39877,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-06-lv2/horn.png",
+      "bytes": 29367,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-08-lv2/back.png",
+      "bytes": 39030,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-08-lv2/eyes.png",
+      "bytes": 16122,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-08-lv2/horn.png",
+      "bytes": 37753,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-08-lv2/mouth.png",
+      "bytes": 10558,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-08-lv2/tail.png",
+      "bytes": 43188,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-10-lv2/back.png",
+      "bytes": 51940,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-10-lv2/eyes.png",
+      "bytes": 32887,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-10-lv2/horn.png",
+      "bytes": 34647,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-10-lv2/mouth.png",
+      "bytes": 10896,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-10-lv2/tail.png",
+      "bytes": 37755,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-12-lv2/back.png",
+      "bytes": 40589,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-12-lv2/horn.png",
+      "bytes": 22513,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-12-lv2/tail.png",
+      "bytes": 40787,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-mystic-02-lv2/back.png",
+      "bytes": 80301,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-mystic-02-lv2/eyes.png",
+      "bytes": 20799,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-mystic-02-lv2/horn.png",
+      "bytes": 34521,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-mystic-02-lv2/mouth.png",
+      "bytes": 16571,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/aquatic-mystic-02-lv2/tail.png",
+      "bytes": 45813,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/axie-2d-v3-stuff-genes.json",
+      "bytes": 52516,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/axie-2d-v3-stuff-variant.json",
+      "bytes": 11094,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-02-lv2/eyes.png",
+      "bytes": 11141,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-02-lv2/horn.png",
+      "bytes": 28453,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-02-lv2/mouth.png",
+      "bytes": 5033,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-02-lv2/tail.png",
+      "bytes": 23501,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-04-lv2/back.png",
+      "bytes": 33127,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-04-lv2/horn.png",
+      "bytes": 12824,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-04-lv2/mouth.png",
+      "bytes": 10167,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-04-lv2/tail.png",
+      "bytes": 18973,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-06-lv2/horn.png",
+      "bytes": 43897,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-06-lv2/tail.png",
+      "bytes": 32134,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-08-lv2/back.png",
+      "bytes": 20796,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-08-lv2/eyes.png",
+      "bytes": 14275,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-08-lv2/horn.png",
+      "bytes": 32999,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-08-lv2/mouth.png",
+      "bytes": 5664,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-10-lv2/back.png",
+      "bytes": 80691,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-10-lv2/mouth.png",
+      "bytes": 3268,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-10-lv2/tail.png",
+      "bytes": 31088,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-12-lv2/horn.png",
+      "bytes": 23314,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-12-lv2/tail.png",
+      "bytes": 26997,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-mystic-02-lv2/horn.png",
+      "bytes": 43081,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-mystic-02-lv2/mouth.png",
+      "bytes": 7421,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/beast-mystic-02-lv2/tail.png",
+      "bytes": 37211,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-02-lv2/back.png",
+      "bytes": 57162,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-02-lv2/eyes.png",
+      "bytes": 13230,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-02-lv2/horn.png",
+      "bytes": 20491,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-02-lv2/mouth.png",
+      "bytes": 8184,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-02-lv2/tail.png",
+      "bytes": 22442,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-04-lv2/back.png",
+      "bytes": 64715,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-04-lv2/eyes.png",
+      "bytes": 15297,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-04-lv2/horn.png",
+      "bytes": 27076,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-04-lv2/mouth.png",
+      "bytes": 6257,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-04-lv2/tail.png",
+      "bytes": 31192,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-06-lv2/back.png",
+      "bytes": 63576,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-06-lv2/horn.png",
+      "bytes": 32411,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-08-lv2/back.png",
+      "bytes": 39101,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-08-lv2/eyes.png",
+      "bytes": 13339,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-08-lv2/tail.png",
+      "bytes": 30742,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-10-lv2/back.png",
+      "bytes": 56313,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-12-lv2/horn.png",
+      "bytes": 24280,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-12-lv2/tail.png",
+      "bytes": 32621,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-mystic-02-lv2/back.png",
+      "bytes": 59779,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-mystic-02-lv2/eyes.png",
+      "bytes": 19667,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-mystic-02-lv2/horn.png",
+      "bytes": 42674,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-mystic-02-lv2/mouth.png",
+      "bytes": 14611,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bird-mystic-02-lv2/tail.png",
+      "bytes": 33541,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-02-lv2/tail.png",
+      "bytes": 28405,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-04-lv2/back.png",
+      "bytes": 40900,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-04-lv2/eyes.png",
+      "bytes": 25481,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-04-lv2/horn.png",
+      "bytes": 25081,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-04-lv2/mouth.png",
+      "bytes": 9063,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-04-lv2/tail.png",
+      "bytes": 36975,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-06-lv2/back.png",
+      "bytes": 63607,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-06-lv2/horn.png",
+      "bytes": 37774,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-06-lv2/tail.png",
+      "bytes": 31509,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-08-lv2/back.png",
+      "bytes": 48946,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-08-lv2/eyes.png",
+      "bytes": 31662,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-08-lv2/horn.png",
+      "bytes": 25948,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-08-lv2/mouth.png",
+      "bytes": 6936,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-08-lv2/tail.png",
+      "bytes": 33897,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-10-lv2/back.png",
+      "bytes": 62915,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-10-lv2/mouth.png",
+      "bytes": 9096,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-10-lv2/tail.png",
+      "bytes": 21903,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-12-lv2/horn.png",
+      "bytes": 31889,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-12-lv2/tail.png",
+      "bytes": 36149,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-mystic-02-lv2/back.png",
+      "bytes": 76001,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-mystic-02-lv2/eyes.png",
+      "bytes": 44449,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-mystic-02-lv2/horn.png",
+      "bytes": 28980,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-mystic-02-lv2/mouth.png",
+      "bytes": 13285,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/bug-mystic-02-lv2/tail.png",
+      "bytes": 37240,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-01-lv2/back.png",
+      "bytes": 70540,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-01-lv2/eyes.png",
+      "bytes": 31391,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-01-lv2/horn.png",
+      "bytes": 24054,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-01-lv2/mouth.png",
+      "bytes": 14334,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-01-lv2/tail.png",
+      "bytes": 31430,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-02-lv2/back.png",
+      "bytes": 34732,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-02-lv2/eyes.png",
+      "bytes": 19686,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-02-lv2/horn.png",
+      "bytes": 52127,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-02-lv2/mouth.png",
+      "bytes": 11268,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-02-lv2/tail.png",
+      "bytes": 53867,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-03-lv2/back.png",
+      "bytes": 57230,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-03-lv2/eyes.png",
+      "bytes": 18303,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-03-lv2/horn.png",
+      "bytes": 35420,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-03-lv2/mouth.png",
+      "bytes": 6540,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/japan-03-lv2/tail.png",
+      "bytes": 35887,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-02-lv2/back.png",
+      "bytes": 48316,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-02-lv2/eyes.png",
+      "bytes": 7346,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-02-lv2/horn.png",
+      "bytes": 15787,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-02-lv2/mouth.png",
+      "bytes": 2891,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-02-lv2/tail.png",
+      "bytes": 28363,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-04-lv2/back.png",
+      "bytes": 50469,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-04-lv2/eyes.png",
+      "bytes": 16828,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-04-lv2/horn.png",
+      "bytes": 15493,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-04-lv2/mouth.png",
+      "bytes": 4652,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-04-lv2/tail.png",
+      "bytes": 32340,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-06-lv2/back.png",
+      "bytes": 47052,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-06-lv2/horn.png",
+      "bytes": 23189,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-06-lv2/tail.png",
+      "bytes": 32176,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-08-lv2/back.png",
+      "bytes": 42692,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-08-lv2/eyes.png",
+      "bytes": 22979,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-08-lv2/horn.png",
+      "bytes": 29546,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-08-lv2/mouth.png",
+      "bytes": 5809,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-08-lv2/tail.png",
+      "bytes": 30032,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-10-lv2/back.png",
+      "bytes": 36320,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-10-lv2/eyes.png",
+      "bytes": 10969,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-10-lv2/horn.png",
+      "bytes": 30839,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-10-lv2/tail.png",
+      "bytes": 33427,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-12-lv2/back.png",
+      "bytes": 55354,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-12-lv2/horn.png",
+      "bytes": 23915,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-12-lv2/tail.png",
+      "bytes": 27292,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-mystic-02-lv2/back.png",
+      "bytes": 63749,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-mystic-02-lv2/eyes.png",
+      "bytes": 8804,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-mystic-02-lv2/horn.png",
+      "bytes": 25119,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/plant-mystic-02-lv2/tail.png",
+      "bytes": 42189,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-02-lv2/back.png",
+      "bytes": 57434,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-02-lv2/eyes.png",
+      "bytes": 16588,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-02-lv2/horn.png",
+      "bytes": 24737,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-02-lv2/mouth.png",
+      "bytes": 10573,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-02-lv2/tail.png",
+      "bytes": 42676,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-04-lv2/eyes.png",
+      "bytes": 11506,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-04-lv2/horn.png",
+      "bytes": 21667,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-04-lv2/mouth.png",
+      "bytes": 2311,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-04-lv2/tail.png",
+      "bytes": 35091,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-06-lv2/back.png",
+      "bytes": 48713,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-08-lv2/back.png",
+      "bytes": 53152,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-08-lv2/eyes.png",
+      "bytes": 16130,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-08-lv2/mouth.png",
+      "bytes": 16915,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-08-lv2/tail.png",
+      "bytes": 34018,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-10-lv2/back.png",
+      "bytes": 63643,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-10-lv2/eyes.png",
+      "bytes": 24635,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-10-lv2/tail.png",
+      "bytes": 47478,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-12-lv2/tail.png",
+      "bytes": 35123,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-mystic-02-lv2/back.png",
+      "bytes": 51287,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-mystic-02-lv2/eyes.png",
+      "bytes": 19546,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-mystic-02-lv2/horn.png",
+      "bytes": 37662,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-mystic-02-lv2/mouth.png",
+      "bytes": 19772,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/reptile-mystic-02-lv2/tail.png",
+      "bytes": 54913,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-a-lv2/back.png",
+      "bytes": 46087,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-a-lv2/eyes.png",
+      "bytes": 11740,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-a-lv2/horn.png",
+      "bytes": 26005,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-a-lv2/mouth.png",
+      "bytes": 7824,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-a-lv2/tail.png",
+      "bytes": 44097,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-as-lv2/back.png",
+      "bytes": 48552,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-as-lv2/eyes.png",
+      "bytes": 11942,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-as-lv2/horn.png",
+      "bytes": 27453,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-as-lv2/mouth.png",
+      "bytes": 7399,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-as-lv2/tail.png",
+      "bytes": 44652,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-ta-lv2/back.png",
+      "bytes": 48765,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-ta-lv2/horn.png",
+      "bytes": 28911,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-tb-lv2/horn.png",
+      "bytes": 27281,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-tc-lv2/back.png",
+      "bytes": 46103,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-tc-lv2/horn.png",
+      "bytes": 28057,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/summer-td-lv2/horn.png",
+      "bytes": 26480,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-01-lv2/back.png",
+      "bytes": 45320,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-01-lv2/eyes.png",
+      "bytes": 28784,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-01-lv2/horn.png",
+      "bytes": 28904,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-01-lv2/mouth.png",
+      "bytes": 10976,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-01-lv2/tail.png",
+      "bytes": 35033,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-02-lv2/back.png",
+      "bytes": 54747,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-02-lv2/eyes.png",
+      "bytes": 10466,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-02-lv2/horn.png",
+      "bytes": 34432,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-02-lv2/mouth.png",
+      "bytes": 8518,
+      "category": "mixer-v6"
+    },
+    {
+      "url": "/assets/mixer-v6/xmas-02-lv2/tail.png",
+      "bytes": 35630,
+      "category": "mixer-v6"
+    },
+    {
       "url": "/assets/music/boss.wav",
       "bytes": 3926060,
       "category": "music"
@@ -3375,6 +4355,16 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/aquatic_bite_attack.wav",
+      "bytes": 196320,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_cast_attack.wav",
+      "bytes": 273202,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/aquatic_cast_attack.wav",
       "bytes": 273202,
       "category": "sfx"
@@ -3382,6 +4372,21 @@
     {
       "url": "/assets/sfx/aquatic_cast_hit.wav",
       "bytes": 195002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_cast_hit.wav",
+      "bytes": 195002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_gore_attack.wav",
+      "bytes": 166622,
       "category": "sfx"
     },
     {
@@ -3395,8 +4400,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/aquatic_projectile_attack.wav",
+      "bytes": 242776,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/aquatic_projectile_fly.wav",
       "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_projectile_hit.wav",
+      "bytes": 238012,
       "category": "sfx"
     },
     {
@@ -3410,8 +4430,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/aquatic_slash_attack.wav",
+      "bytes": 261812,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/aquatic_smash_attack.wav",
       "bytes": 241612,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_smash_attack.wav",
+      "bytes": 241612,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_throw_attack.wav",
+      "bytes": 335502,
       "category": "sfx"
     },
     {
@@ -3425,8 +4460,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/aquatic_throw_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/aquatic_throw_hit.wav",
       "bytes": 287580,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/aquatic_throw_hit.wav",
+      "bytes": 287580,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_bite_attack.wav",
+      "bytes": 151422,
       "category": "sfx"
     },
     {
@@ -3440,8 +4490,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/beast_cast_attack.wav",
+      "bytes": 310696,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/beast_cast_hit.wav",
       "bytes": 316806,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_cast_hit.wav",
+      "bytes": 316806,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_fly.wav",
+      "bytes": 210638,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_gore_attack.wav",
+      "bytes": 133376,
       "category": "sfx"
     },
     {
@@ -3455,8 +4525,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/beast_projectile_attack.wav",
+      "bytes": 183162,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/beast_projectile_fly.wav",
       "bytes": 210636,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_projectile_fly.wav",
+      "bytes": 210636,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_projectile_hit.wav",
+      "bytes": 116048,
       "category": "sfx"
     },
     {
@@ -3470,8 +4555,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/beast_slash_attack.wav",
+      "bytes": 169060,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/beast_smash_attack.wav",
       "bytes": 158226,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_smash_attack.wav",
+      "bytes": 158226,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_throw_attack.wav",
+      "bytes": 126120,
       "category": "sfx"
     },
     {
@@ -3485,8 +4585,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/beast_throw_fly.wav",
+      "bytes": 210636,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/beast_throw_hit.wav",
       "bytes": 197634,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/beast_throw_hit.wav",
+      "bytes": 197634,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_bite_attack.wav",
+      "bytes": 203912,
       "category": "sfx"
     },
     {
@@ -3500,8 +4615,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bird_cast_attack.wav",
+      "bytes": 200258,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bird_cast_hit.wav",
       "bytes": 224102,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_cast_hit.wav",
+      "bytes": 224102,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_fly.wav",
+      "bytes": 226096,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_gore_attack.wav",
+      "bytes": 154484,
       "category": "sfx"
     },
     {
@@ -3515,8 +4650,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bird_projectile_attack.wav",
+      "bytes": 282168,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bird_projectile_fly.wav",
       "bytes": 272974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_projectile_fly.wav",
+      "bytes": 272974,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_projectile_hit.wav",
+      "bytes": 205742,
       "category": "sfx"
     },
     {
@@ -3530,8 +4680,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bird_slash_attack.wav",
+      "bytes": 190418,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bird_smash_attack.wav",
       "bytes": 212002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_smash_attack.wav",
+      "bytes": 212002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_throw_attack.wav",
+      "bytes": 256004,
       "category": "sfx"
     },
     {
@@ -3545,8 +4710,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bird_throw_fly.wav",
+      "bytes": 272974,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bird_throw_hit.wav",
       "bytes": 212672,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bird_throw_hit.wav",
+      "bytes": 212672,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bleed.wav",
+      "bytes": 264044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bubble_bomb.wav",
+      "bytes": 276044,
       "category": "sfx"
     },
     {
@@ -3560,8 +4745,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bubble.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/buff.wav",
+      "bytes": 384044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bug_bite_attack.wav",
       "bytes": 177898,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_bite_attack.wav",
+      "bytes": 177898,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_cast_attack.wav",
+      "bytes": 78426,
       "category": "sfx"
     },
     {
@@ -3575,8 +4780,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bug_cast_hit.wav",
+      "bytes": 126878,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_fly.wav",
+      "bytes": 93974,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bug_gore_attack.wav",
       "bytes": 150828,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_gore_attack.wav",
+      "bytes": 150828,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_projectile_attack.wav",
+      "bytes": 115962,
       "category": "sfx"
     },
     {
@@ -3590,8 +4815,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bug_projectile_fly.wav",
+      "bytes": 93974,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bug_projectile_hit.wav",
       "bytes": 167006,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_projectile_hit.wav",
+      "bytes": 167006,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_slash_attack.wav",
+      "bytes": 125480,
       "category": "sfx"
     },
     {
@@ -3605,8 +4845,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bug_smash_attack.wav",
+      "bytes": 203894,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/bug_throw_attack.wav",
       "bytes": 221070,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_throw_attack.wav",
+      "bytes": 221070,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/bug_throw_fly.wav",
+      "bytes": 93974,
       "category": "sfx"
     },
     {
@@ -3620,8 +4875,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/bug_throw_hit.wav",
+      "bytes": 178174,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/cleanse.wav",
       "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/cleanse.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/cleanser.wav",
+      "bytes": 288044,
       "category": "sfx"
     },
     {
@@ -3635,8 +4905,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/cure.wav",
+      "bytes": 432044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/damage_boost.wav",
+      "bytes": 276044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dawn_bite_attack.wav",
       "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_bite_attack.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_cast_attack.wav",
+      "bytes": 219176,
       "category": "sfx"
     },
     {
@@ -3650,8 +4940,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dawn_cast_hit.wav",
+      "bytes": 133088,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_fly.wav",
+      "bytes": 250480,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dawn_gore_attack.wav",
       "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_gore_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_projectile_attack.wav",
+      "bytes": 211350,
       "category": "sfx"
     },
     {
@@ -3665,8 +4975,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dawn_projectile_fly.wav",
+      "bytes": 210634,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dawn_projectile_hit.wav",
       "bytes": 152654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_projectile_hit.wav",
+      "bytes": 152654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_slash_attack.wav",
+      "bytes": 172218,
       "category": "sfx"
     },
     {
@@ -3680,8 +5005,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dawn_smash_attack.wav",
+      "bytes": 191784,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dawn_throw_attack.wav",
       "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_throw_attack.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dawn_throw_fly.wav",
+      "bytes": 210634,
       "category": "sfx"
     },
     {
@@ -3695,8 +5035,38 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dawn_throw_hit.wav",
+      "bytes": 191784,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/death_mark.wav",
+      "bytes": 360044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/debuff.wav",
+      "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/disarm.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dispel.wav",
       "bytes": 258044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dispel.wav",
+      "bytes": 258044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/doubt.wav",
+      "bytes": 156044,
       "category": "sfx"
     },
     {
@@ -3710,8 +5080,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/drain.wav",
+      "bytes": 384044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dusk_bite_attack.wav",
       "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_bite_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_cast_attack.wav",
+      "bytes": 197654,
       "category": "sfx"
     },
     {
@@ -3725,8 +5110,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dusk_cast_hit.wav",
+      "bytes": 242654,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dusk_gore_attack.wav",
       "bytes": 250480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_gore_attack.wav",
+      "bytes": 250480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_projectile_attack.wav",
+      "bytes": 324834,
       "category": "sfx"
     },
     {
@@ -3740,8 +5145,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dusk_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dusk_projectile_hit.wav",
       "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_projectile_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_slash_attack.wav",
+      "bytes": 140914,
       "category": "sfx"
     },
     {
@@ -3755,8 +5175,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dusk_smash_attack.wav",
+      "bytes": 231178,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/dusk_throw_attack.wav",
       "bytes": 225592,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_throw_attack.wav",
+      "bytes": 225592,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/dusk_throw_fly.wav",
+      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -3770,8 +5205,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/dusk_throw_hit.wav",
+      "bytes": 172218,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/fear.wav",
       "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/fear.wav",
+      "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/feather.wav",
+      "bytes": 336044,
       "category": "sfx"
     },
     {
@@ -3785,8 +5235,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/heal_block.wav",
+      "bytes": 372044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/heal.wav",
       "bytes": 384044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/heal.wav",
+      "bytes": 384044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/hex.wav",
+      "bytes": 396044,
       "category": "sfx"
     },
     {
@@ -3800,8 +5265,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/leaf.wav",
+      "bytes": 288044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/mech_bite_attack.wav",
       "bytes": 148740,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_bite_attack.wav",
+      "bytes": 148740,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_cast_attack.wav",
+      "bytes": 258306,
       "category": "sfx"
     },
     {
@@ -3815,8 +5295,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/mech_cast_hit.wav",
+      "bytes": 137002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_fly.wav",
+      "bytes": 143952,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/mech_gore_attack.wav",
       "bytes": 160480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_gore_attack.wav",
+      "bytes": 160480,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_projectile_attack.wav",
+      "bytes": 273958,
       "category": "sfx"
     },
     {
@@ -3830,8 +5330,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/mech_projectile_fly.wav",
+      "bytes": 143952,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/mech_projectile_hit.wav",
       "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_projectile_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_slash_attack.wav",
+      "bytes": 152654,
       "category": "sfx"
     },
     {
@@ -3845,8 +5360,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/mech_smash_attack.wav",
+      "bytes": 168306,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/mech_throw_attack.wav",
       "bytes": 199356,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_throw_attack.wav",
+      "bytes": 199356,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/mech_throw_fly.wav",
+      "bytes": 143952,
       "category": "sfx"
     },
     {
@@ -3860,8 +5390,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/mech_throw_hit.wav",
+      "bytes": 168306,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/morph_aura_burst.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/plant_bite_attack.wav",
       "bytes": 182002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_bite_attack.wav",
+      "bytes": 182002,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_cast_attack.wav",
+      "bytes": 142872,
       "category": "sfx"
     },
     {
@@ -3875,8 +5425,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/plant_cast_hit.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/plant_gore_attack.wav",
       "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_gore_attack.wav",
+      "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_projectile_attack.wav",
+      "bytes": 191784,
       "category": "sfx"
     },
     {
@@ -3890,8 +5460,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/plant_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/plant_projectile_hit.wav",
       "bytes": 150698,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_projectile_hit.wav",
+      "bytes": 150698,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_slash_attack.wav",
+      "bytes": 203524,
       "category": "sfx"
     },
     {
@@ -3905,8 +5490,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/plant_smash_attack.wav",
+      "bytes": 146784,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/plant_throw_attack.wav",
       "bytes": 187872,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_throw_attack.wav",
+      "bytes": 187872,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/plant_throw_fly.wav",
+      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -3920,7 +5520,27 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/plant_throw_hit.wav",
+      "bytes": 180044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/poison.wav",
+      "bytes": 462044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/power_awaken.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/power_awaken.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/power_gain.wav",
       "bytes": 312044,
       "category": "sfx"
     },
@@ -3935,8 +5555,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/reflect_damage.wav",
+      "bytes": 264044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/reptile_bite_attack.wav",
       "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_bite_attack.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_cast_attack.wav",
+      "bytes": 225044,
       "category": "sfx"
     },
     {
@@ -3950,8 +5585,28 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/reptile_cast_hit.wav",
+      "bytes": 195266,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/reptile_gore_attack.wav",
       "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_gore_attack.wav",
+      "bytes": 140914,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_projectile_attack.wav",
+      "bytes": 219176,
       "category": "sfx"
     },
     {
@@ -3965,8 +5620,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/reptile_projectile_fly.wav",
+      "bytes": 339792,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/reptile_projectile_hit.wav",
       "bytes": 180104,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_projectile_hit.wav",
+      "bytes": 180104,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_slash_attack.wav",
+      "bytes": 180044,
       "category": "sfx"
     },
     {
@@ -3980,8 +5650,23 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/reptile_smash_attack.wav",
+      "bytes": 197654,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/reptile_throw_attack.wav",
       "bytes": 324834,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_throw_attack.wav",
+      "bytes": 324834,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/reptile_throw_fly.wav",
+      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -3995,8 +5680,33 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/reptile_throw_hit.wav",
+      "bytes": 156566,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/secret.wav",
+      "bytes": 342044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/shield.wav",
       "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/shield.wav",
+      "bytes": 324044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/silent.wav",
+      "bytes": 305642,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/sleep.wav",
+      "bytes": 438044,
       "category": "sfx"
     },
     {
@@ -4010,8 +5720,38 @@
       "category": "sfx"
     },
     {
+      "url": "/assets/sfx/stunned.wav",
+      "bytes": 312044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/summon_off.wav",
+      "bytes": 300044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/summon_on.wav",
+      "bytes": 300044,
+      "category": "sfx"
+    },
+    {
       "url": "/assets/sfx/taunt.wav",
       "bytes": 396044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/taunt.wav",
+      "bytes": 396044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/vunerable.wav",
+      "bytes": 240044,
+      "category": "sfx"
+    },
+    {
+      "url": "/assets/sfx/weak.wav",
+      "bytes": 312044,
       "category": "sfx"
     },
     {

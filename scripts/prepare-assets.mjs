@@ -38,6 +38,11 @@ const COPY_JOBS = [
     dest: path.resolve(ASSETS_OUT, 'sfx'),
   },
   {
+    category: 'sfx',
+    src: path.resolve(REPOS_ROOT, 'axie-origins-asset-kit/Assets/OriginsKit/Audio'),
+    dest: path.resolve(ASSETS_OUT, 'sfx'),
+  },
+  {
     category: 'catalogs',
     src: path.resolve(REPOS_ROOT, 'axie-origins-asset-kit/Assets/OriginsKit/Catalogs'),
     dest: path.resolve(ASSETS_OUT, 'catalogs'),
@@ -149,7 +154,96 @@ function walkFiles(dir, skipDirs = []) {
   return results
 }
 
-function copyFilteredAssets() {
+async function cacheMixerV6Stage2Assets(manifestFiles) {
+  const mixerDataDir = path.resolve(PROJECT_ROOT, 'node_modules/@axieinfinity/mixer/dist/data')
+  const outDir = path.resolve(ASSETS_OUT, 'mixer-v6')
+  fs.mkdirSync(outDir, { recursive: true })
+
+  for (const dataFile of ['axie-2d-v3-stuff-genes.json', 'axie-2d-v3-stuff-variant.json']) {
+    const src = path.resolve(mixerDataDir, dataFile)
+    const dst = path.resolve(outDir, dataFile)
+    if (fs.existsSync(src)) {
+      if (!fs.existsSync(dst) || fs.statSync(src).size !== fs.statSync(dst).size) {
+        fs.copyFileSync(src, dst)
+      }
+      manifestFiles.push({
+        url: `/assets/mixer-v6/${dataFile}`,
+        bytes: fs.statSync(dst).size,
+        category: 'mixer-v6',
+      })
+    }
+  }
+
+  const genesPath = path.resolve(mixerDataDir, 'axie-2d-v3-stuff-genes.json')
+  if (!fs.existsSync(genesPath)) return
+
+  const genes = JSON.parse(fs.readFileSync(genesPath, 'utf8'))
+  const relTargets = new Set()
+  const singleFileSlots = new Set(['eyes', 'horn', 'mouth', 'back', 'tail'])
+  for (const p of genes.items?.parts || []) {
+    if (!singleFileSlots.has(p.partType)) continue
+    for (const s2 of p.skinsLv2 || []) {
+      if (s2 && s2.endsWith('-lv2')) {
+        relTargets.add(`${s2}/${p.partType}.png`)
+      }
+    }
+  }
+
+  const targetList = Array.from(relTargets)
+  const missingToFetch = targetList.filter((rel) => !fs.existsSync(path.resolve(outDir, rel)))
+  let downloaded = 0
+  let offlineSkipped = 0
+  const BATCH = 12
+  for (let i = 0; i < missingToFetch.length; i += BATCH) {
+    const slice = missingToFetch.slice(i, i + BATCH)
+    await Promise.all(
+      slice.map(async (rel) => {
+        const dest = path.resolve(outDir, rel)
+        try {
+          const res = await fetch(`https://axiecdn.axieinfinity.com/mixer-stuffs/v6/${rel}`, {
+            signal: AbortSignal.timeout(2500),
+          })
+          if (res.ok) {
+            const buf = Buffer.from(await res.arrayBuffer())
+            if (buf.length > 0) {
+              fs.mkdirSync(path.dirname(dest), { recursive: true })
+              fs.writeFileSync(dest, buf)
+              downloaded++
+            }
+          } else {
+            offlineSkipped++
+          }
+        } catch {
+          offlineSkipped++
+        }
+      }),
+    )
+    if (i === 0 && downloaded === 0 && offlineSkipped === slice.length) {
+      break
+    }
+  }
+
+  const walkPngs = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name)
+      if (ent.isDirectory()) walkPngs(full)
+      else if (ent.name.endsWith('.png')) {
+        const rel = path.relative(PUBLIC_DIR, full).split(path.sep).join('/')
+        manifestFiles.push({
+          url: `/${rel}`,
+          bytes: fs.statSync(full).size,
+          category: 'mixer-v6',
+        })
+      }
+    }
+  }
+  walkPngs(outDir)
+  console.log(
+    `[prepare:assets] mixer-v6 Stage 2 cache: downloaded=${downloaded}, fallback-offline=${offlineSkipped > 0 ? 'local-v3-ready' : 'no'}`,
+  )
+}
+
+async function copyFilteredAssets() {
   let copied = 0
   let skipped = 0
   const manifestFiles = []
@@ -188,6 +282,8 @@ function copyFilteredAssets() {
       })
     }
   }
+
+  await cacheMixerV6Stage2Assets(manifestFiles)
 
   manifestFiles.sort((a, b) => a.url.localeCompare(b.url))
   const totalBytes = manifestFiles.reduce((sum, f) => sum + f.bytes, 0)
@@ -368,6 +464,8 @@ function verifyAssets() {
 
   // 9. Verify PvE Chimeras, Intents, Portraits, and Catalogs (excluding Starter-only machito/shilin)
   mustExist('catalogs/pve-chimeras.json', 'pve-chimeras.json')
+  mustExist('mixer-v6/axie-2d-v3-stuff-genes.json', 'mixer-v6 genes.json')
+  mustExist('mixer-v6/axie-2d-v3-stuff-variant.json', 'mixer-v6 variant.json')
   mustExist('catalogs/pve-cards.json', 'pve-cards.json')
   mustExist('catalogs/pve-intents.json', 'pve-intents.json')
   for (const intentFile of [
@@ -409,6 +507,50 @@ function verifyAssets() {
     mustExist(`pve/portraits/${cid}.png`, `Chimera ${cid} portrait`)
   }
 
+  // Validate 1-to-1 card art mapping for all 132 core Horn/Mouth/Back/Tail cards from cards.json
+  const officialCardsPath = path.resolve(
+    REPOS_ROOT,
+    'axie-origins-asset-kit/Assets/OriginsKit/Catalogs/cards.json',
+  )
+  let verifiedCoreCards = 0
+  if (fs.existsSync(officialCardsPath)) {
+    const cardsJson = JSON.parse(fs.readFileSync(officialCardsPath, 'utf8'))
+    const coreSlots = new Set(['Horn', 'Mouth', 'Back', 'Tail'])
+    const baseClasses = new Set(['Aquatic', 'Beast', 'Bird', 'Bug', 'Plant', 'Reptile'])
+    const byId = new Map()
+    for (const item of cardsJson.items || []) {
+      if (
+        item.stage === 1 &&
+        item.abilityId &&
+        coreSlots.has(item.partType) &&
+        baseClasses.has(item.partClass) &&
+        Number(item.partValue) % 2 === 0 &&
+        Number(item.partValue) >= 2 &&
+        Number(item.partValue) <= 12
+      ) {
+        byId.set(item.abilityId.toLowerCase(), item.name)
+      }
+    }
+    for (const [abilityId, name] of byId.entries()) {
+      const pngRel = `axie-part-cards/${abilityId}.png`
+      if (!fs.existsSync(path.resolve(ASSETS_OUT, pngRel))) {
+        errors.push(`Core card art mismatch/missing: ${name} -> ${pngRel}`)
+      } else {
+        verifiedCoreCards++
+      }
+    }
+    for (const [abilityId, expectedName] of [
+      ['aquatic-tail-04', 'Nimo'],
+      ['aquatic-tail-02', 'Koi'],
+      ['beast-tail-02', 'Cottontail'],
+    ]) {
+      const actual = byId.get(abilityId)
+      if (actual !== expectedName) {
+        errors.push(`Card mapping check failed for ${abilityId}: expected ${expectedName}, got ${actual}`)
+      }
+    }
+  }
+
   if (errors.length > 0) {
     console.error(`[verify:assets] FAILED with ${errors.length} missing/invalid asset(s):`)
     for (const e of errors.slice(0, 30)) console.error(`  - ${e}`)
@@ -417,11 +559,11 @@ function verifyAssets() {
   }
 
   console.log(
-    `[verify:assets] PASS — 0 missing assets (9 class icons, ${cardArtFiles.length} part cards, ${partIconFiles.length} part icons, ${sfxFiles.length} SFX, all skill-vfx.json clips & BattleUI verified).`,
+    `[verify:assets] PASS — 0 missing assets (9 class icons, ${cardArtFiles.length} part cards, ${verifiedCoreCards} core card->PNG mappings incl. Nimo->aquatic-tail-04.png, ${partIconFiles.length} part icons, ${sfxFiles.length} SFX, all skill-vfx.json clips & BattleUI verified).`,
   )
 }
 
 if (!VERIFY_ONLY) {
-  copyFilteredAssets()
+  await copyFilteredAssets()
 }
 verifyAssets()

@@ -27,7 +27,7 @@ function cacheKeyFor(record: CustomAxieRecord): string {
   if (record.starterAxieId) {
     return `starter:${record.starterAxieId}:${record.awakened ? 1 : 0}`
   }
-  return `combo:${JSON.stringify(record.combo)}`
+  return `combo:${JSON.stringify(record.combo)}:${JSON.stringify(record.partStages ?? {})}:${JSON.stringify(record.partVariants ?? {})}`
 }
 
 async function renderRecordInternal(record: CustomAxieRecord): Promise<string | null> {
@@ -38,9 +38,17 @@ async function renderRecordInternal(record: CustomAxieRecord): Promise<string | 
   try {
     const spine = record.starterAxieId
       ? await createStarterDisplay(record.starterAxieId, !!record.awakened).catch(() =>
-          createAxieSpineFromCombo(record.combo, { preferLocalFast: true }),
+          createAxieSpineFromCombo(record.combo, {
+            preferLocalFast: true,
+            partStages: record.partStages,
+            partVariants: record.partVariants,
+          }),
         )
-      : await createAxieSpineFromCombo(record.combo, { preferLocalFast: true })
+      : await createAxieSpineFromCombo(record.combo, {
+          preferLocalFast: true,
+          partStages: record.partStages,
+          partVariants: record.partVariants,
+        })
 
     const app = getPreviewApp()
     const container = new Container()
@@ -62,7 +70,7 @@ async function renderRecordInternal(record: CustomAxieRecord): Promise<string | 
     const dataUrl = canvas.toDataURL('image/png')
 
     app.stage.removeChild(container)
-    spine.destroy()
+    spine.destroy({ children: true, texture: false, baseTexture: false })
     container.destroy({ children: false })
     frame.destroy()
 

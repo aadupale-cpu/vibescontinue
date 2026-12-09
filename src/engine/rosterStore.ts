@@ -1,20 +1,24 @@
-import { AXIE_CLASSES, CHARMS, CLASS_CARDS, RUNES } from './constants'
+import { AXIE_CLASSES, CHARMS, ORIGINS_BASE_HP, RUNES, STAGE2_PART_HP_BONUS } from './constants'
+import { getAxieCollectibleTier } from '../data/collectibles'
+import { ensureAxieGenes } from '../systems/genetics'
+import { buildClassicCardsForAxie } from './cardsClassic'
+import { buildOriginsCardsForAxie, ORIGINS_SLOTS } from './cardsOrigins'
 import { getCharmById, getRuneById } from './runesCharms'
 import type {
   AxieClass,
   AxieComboSpec,
   AxieUnit,
+  BattleRuleset,
   CardDef,
   CharmDef,
   CustomAxieRecord,
-  PartSlot,
+  GridPosIndex,
+  PartStagesMap,
   RuneDef,
   TeamSide,
 } from './types'
 
 const STORAGE_KEY = 'vibeathon-origins-roster-v2'
-
-const SLOT_ORDER: PartSlot[] = ['Eyes', 'Ears', 'Horn', 'Mouth', 'Back', 'Tail']
 
 const PART_PREFIX_TO_CLASS: Record<string, AxieClass> = {
   aquatic: 'Aquatic',
@@ -33,39 +37,123 @@ export function inferPartClass(partKey: string, fallbackClass: AxieClass): AxieC
   return PART_PREFIX_TO_CLASS[prefix] ?? fallbackClass
 }
 
+export interface OriginsHpBreakdown {
+  baseHp: number
+  collectibleHp: number
+  stage2Count: number
+  stage2Hp: number
+  charmHp: number
+  runeHp: number
+  /** Exact unit maxHp before battle-start Rune hooks (Base 400 + Collectible + Stage 2 + Charms). */
+  totalHp: number
+  /** Full in-battle HP once battle-start HP Runes (Sturdy Fighter +50 / Leaf Cloak +45) activate. */
+  battleTotalHp: number
+}
+
+const RUNE_BATTLE_START_HP: Record<string, number> = {
+  'sturdy-fighter': 50,
+  'leaf-cloak': 45,
+}
+
+export function computeOriginsAxieHp(
+  record: Pick<
+    CustomAxieRecord,
+    'axieClass' | 'combo' | 'partStages' | 'partVariants' | 'awakened' | 'rarity' | 'charmIds' | 'cardCharms' | 'runeId'
+  >,
+): OriginsHpBreakdown {
+  const baseHp = ORIGINS_BASE_HP
+  const collectiblePerks = getAxieCollectibleTier(record as CustomAxieRecord)
+  const collectibleHp = collectiblePerks.hpBonus
+
+  let stage2Count = 0
+  for (const slot of ORIGINS_SLOTS) {
+    const slotKey = slot.toLowerCase() as 'eyes' | 'ears' | 'horn' | 'mouth' | 'back' | 'tail'
+    const partVal = record.combo?.[slotKey] ?? ''
+    if (
+      record.awakened ||
+      record.partStages?.[slot] === 2 ||
+      /-lv2$/i.test(partVal) ||
+      /^nas?-/i.test(partVal)
+    ) {
+      stage2Count += 1
+    }
+  }
+  const stage2Hp = stage2Count * STAGE2_PART_HP_BONUS
+
+  const cardCharmIds = record.cardCharms
+    ? Object.values(record.cardCharms).filter((v): v is string => !!v)
+    : []
+  const allCharmIds = cardCharmIds.length > 0 ? cardCharmIds : (record.charmIds ?? [])
+  let charmHp = 0
+  for (const id of allCharmIds) {
+    const cat = getCharmById(id)
+    if (cat?.modifiers.hpBonus) {
+      charmHp += cat.modifiers.hpBonus
+    } else if (id === 'sturdy-shell') {
+      charmHp += 15
+    }
+  }
+
+  const runeHp = record.runeId ? (RUNE_BATTLE_START_HP[record.runeId] ?? 0) : 0
+  const totalHp = baseHp + collectibleHp + stage2Hp + charmHp
+  return {
+    baseHp,
+    collectibleHp,
+    stage2Count,
+    stage2Hp,
+    charmHp,
+    runeHp,
+    totalHp,
+    battleTotalHp: totalHp + runeHp,
+  }
+}
+
 export function buildCardsForCombo(
   axieClass: AxieClass,
   combo?: AxieComboSpec,
   morph?: CustomAxieRecord['morph'],
+  partStages?: PartStagesMap,
+  ruleset: BattleRuleset = 'origins',
+  morphs?: CustomAxieRecord['morphs'],
+  awakened?: boolean,
 ): CardDef[] {
-  if (!combo) {
-    return [...(CLASS_CARDS[axieClass] ?? CLASS_CARDS.Aquatic)]
+  if (ruleset === 'classic') {
+    return buildClassicCardsForAxie(axieClass, combo)
   }
-  const slotToPartKey: Record<PartSlot, string> = {
-    Eyes: combo.eyes,
-    Ears: combo.ears,
-    Horn: combo.horn,
-    Mouth: combo.mouth,
-    Back: combo.back,
-    Tail: combo.tail,
+  return buildOriginsCardsForAxie(axieClass, combo, morph, partStages, morphs, awakened)
+}
+
+export function buildDeckForTeam(
+  team: AxieUnit[],
+  ruleset: BattleRuleset,
+): Array<{ ownerAxieId: string; def: CardDef }> {
+  const deck: Array<{ ownerAxieId: string; def: CardDef }> = []
+  for (const unit of team) {
+    const cards =
+      ruleset === 'classic'
+        ? buildClassicCardsForAxie(unit.axieClass, unit.combo)
+        : buildOriginsCardsForAxie(
+            unit.axieClass,
+            unit.combo,
+            unit.morph,
+            unit.partStages,
+            unit.morphs,
+            unit.awakened,
+          )
+    for (const def of cards) {
+      deck.push({ ownerAxieId: unit.id, def })
+    }
   }
-  return SLOT_ORDER.map((slot) => {
-    const partClass =
-      morph && morph.slot === slot && morph.battlesLeft > 0
-        ? morph.morphedClass
-        : inferPartClass(slotToPartKey[slot], axieClass)
-    const pool = CLASS_CARDS[partClass] ?? CLASS_CARDS[axieClass] ?? CLASS_CARDS.Aquatic
-    return pool.find((c) => c.partSlot === slot) ?? pool[0]
-  })
+  return deck
 }
 
 export function toAxieUnit(
   record: CustomAxieRecord,
   team: TeamSide,
   slot: 0 | 1 | 2,
+  posIndex?: GridPosIndex,
+  ruleset: BattleRuleset = 'origins',
 ): AxieUnit {
-  const baseHp = AXIE_CLASSES[record.axieClass]?.baseHp ?? 310
-
   const resolveCharm = (id: string): CharmDef | undefined => {
     const cat = getCharmById(id)
     if (cat) {
@@ -80,7 +168,21 @@ export function toAxieUnit(
   const allCharmIds = cardCharmIds.length > 0 ? cardCharmIds : record.charmIds
   const charms = allCharmIds.map(resolveCharm).filter((c): c is CharmDef => !!c)
 
-  const hpBonus = charms.some((c) => c.id === 'sturdy-shell') ? 15 : 0
+  const collectiblePerks = getAxieCollectibleTier(record)
+  const effectiveClass =
+    collectiblePerks.canClassMorph && record.classMorph ? record.classMorph : record.axieClass
+
+  const originsHp = computeOriginsAxieHp(record)
+  const maxHp =
+    ruleset === 'classic'
+      ? (AXIE_CLASSES[record.axieClass]?.baseHp ?? 310)
+      : originsHp.totalHp
+
+  const effectivePartStages: PartStagesMap | undefined = record.awakened
+    ? { Eyes: 2, Ears: 2, Horn: 2, Mouth: 2, Back: 2, Tail: 2, ...(record.partStages ?? {}) }
+    : record.partStages
+      ? { ...record.partStages }
+      : undefined
 
   let rune: RuneDef | null = null
   if (record.runeId) {
@@ -97,27 +199,32 @@ export function toAxieUnit(
     }
   }
 
-  const statuses =
-    rune?.id === 'endless-anger'
-      ? [{ id: 'rage' as const, name: 'Rage', stacks: 1, kind: 'buff' as const }]
-      : []
+  const statuses: AxieUnit['statuses'] = []
 
   return {
     id: `${team === 'player' ? 'p' : 'e'}-${['front', 'mid', 'back'][slot]}-${record.id}`,
     name: record.name,
-    axieClass: record.axieClass,
+    axieClass: effectiveClass,
     genes: '',
     combo: { ...record.combo },
     starterAxieId: record.starterAxieId,
     awakened: record.awakened,
+    partStages: effectivePartStages,
+    partVariants: record.partVariants ? { ...record.partVariants } : undefined,
+    nightmareAccessory: record.nightmareAccessory ?? null,
     morph: record.morph ? { ...record.morph } : null,
+    morphs: record.morphs ? record.morphs.map((m) => ({ ...m })) : undefined,
+    classMorph: record.classMorph ?? null,
     team,
     slot,
-    hp: baseHp + hpBonus,
-    maxHp: baseHp + hpBonus,
+    posIndex,
+    hp: maxHp,
+    maxHp,
+    charmHpApplied: ruleset === 'origins',
     shield: 0,
     rune,
     charms,
+    cardCharms: record.cardCharms ? { ...record.cardCharms } : undefined,
     statuses,
     secrets: [],
     powers: [],
@@ -146,7 +253,7 @@ const BEGINNER_RUNES: Record<'Beast' | 'Plant' | 'Bird', string> = {
 export function createRandomBeginnerAxie(): CustomAxieRecord {
   const axieClass = pickRandom(BEGINNER_CLASSES) as 'Beast' | 'Plant' | 'Bird'
   const randPart = () => `${pickRandom(BEGINNER_PART_CLASSES)}-${pickRandom(BEGINNER_PART_NUMS)}`
-  return {
+  const rec: CustomAxieRecord = {
     id: `beginner-${axieClass.toLowerCase()}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     name: `${axieClass} Buddy`,
     axieClass,
@@ -162,18 +269,26 @@ export function createRandomBeginnerAxie(): CustomAxieRecord {
     },
     runeId: BEGINNER_RUNES[axieClass],
     charmIds: [],
+    parentIds: null,
+    breedCount: 0,
     createdAt: Date.now(),
   }
+  ensureAxieGenes(rec)
+  return rec
 }
 
 function defaultSeeds(): CustomAxieRecord[] {
   return [createRandomBeginnerAxie()]
 }
 
+const DEFAULT_GRID_POSITIONS: [GridPosIndex, GridPosIndex, GridPosIndex] = [1, 0, 4]
+
 type PersistedPayload = {
   records: CustomAxieRecord[]
   playerTeamIds: [string, string, string]
   enemyTeamIds: [string, string, string]
+  playerPositions?: [GridPosIndex, GridPosIndex, GridPosIndex]
+  enemyPositions?: [GridPosIndex, GridPosIndex, GridPosIndex]
 }
 
 export class RosterStore {
@@ -199,6 +314,9 @@ export class RosterStore {
         try {
           const parsed = JSON.parse(raw) as PersistedPayload
           if (Array.isArray(parsed.records) && parsed.records.length >= 1) {
+            for (const rec of parsed.records) {
+              ensureAxieGenes(rec)
+            }
             return parsed
           }
         } catch {
@@ -211,12 +329,14 @@ export class RosterStore {
       records: seeds,
       playerTeamIds: [seeds[0].id, '', ''],
       enemyTeamIds: [seeds[0].id, '', ''],
+      playerPositions: [...DEFAULT_GRID_POSITIONS],
+      enemyPositions: [...DEFAULT_GRID_POSITIONS],
     }
     this.save(payload)
     return payload
   }
 
-  private save(payload = this.data) {
+  save(payload = this.data) {
     this.data = payload
     const store = this.getStorage()
     if (store) {
@@ -237,7 +357,25 @@ export class RosterStore {
       ...record,
       combo: { ...record.combo },
       charmIds: [...record.charmIds],
+      partStages: record.partStages ? { ...record.partStages } : undefined,
+      partVariants: record.partVariants ? { ...record.partVariants } : undefined,
+      morphs: record.morphs ? record.morphs.map((m) => ({ ...m })) : undefined,
+      genes: record.genes
+        ? {
+            eyes: { ...record.genes.eyes },
+            ears: { ...record.genes.ears },
+            horn: { ...record.genes.horn },
+            mouth: { ...record.genes.mouth },
+            back: { ...record.genes.back },
+            tail: { ...record.genes.tail },
+            bodyShape: { ...record.genes.bodyShape },
+            color: { ...record.genes.color },
+          }
+        : undefined,
+      parentIds: record.parentIds ? [record.parentIds[0], record.parentIds[1]] : null,
+      breedCount: typeof record.breedCount === 'number' ? record.breedCount : 0,
     }
+    ensureAxieGenes(copy)
     const idx = this.data.records.findIndex((r) => r.id === copy.id)
     if (idx >= 0) {
       this.data.records[idx] = copy
@@ -293,6 +431,28 @@ export class RosterStore {
     return side === 'player' ? [...this.data.playerTeamIds] : [...this.data.enemyTeamIds]
   }
 
+  getTeamPositions(side: TeamSide): [GridPosIndex, GridPosIndex, GridPosIndex] {
+    const raw = side === 'player' ? this.data.playerPositions : this.data.enemyPositions
+    if (Array.isArray(raw) && raw.length === 3) {
+      return [...raw] as [GridPosIndex, GridPosIndex, GridPosIndex]
+    }
+    return [...DEFAULT_GRID_POSITIONS]
+  }
+
+  setTeamSlotPosition(side: TeamSide, slot: 0 | 1 | 2, posIndex: GridPosIndex) {
+    const cur = this.getTeamPositions(side)
+    const prevPos = cur[slot]
+    if (prevPos === posIndex) return
+    const otherSlot = cur.findIndex((p, idx) => idx !== slot && p === posIndex)
+    if (otherSlot >= 0) {
+      cur[otherSlot] = prevPos
+    }
+    cur[slot] = posIndex
+    if (side === 'player') this.data.playerPositions = cur
+    else this.data.enemyPositions = cur
+    this.save()
+  }
+
   setTeamSlot(side: TeamSide, slot: 0 | 1 | 2, axieId: string) {
     if (axieId && !this.get(axieId)) return
     const arr = side === 'player' ? this.data.playerTeamIds : this.data.enemyTeamIds
@@ -309,7 +469,11 @@ export class RosterStore {
   }
 
   buildBattleTeams(): { playerTeam: AxieUnit[]; enemyTeam: AxieUnit[] } {
-    const resolve = (ids: [string, string, string], side: TeamSide): AxieUnit[] => {
+    const resolve = (
+      ids: [string, string, string],
+      positions: [GridPosIndex, GridPosIndex, GridPosIndex],
+      side: TeamSide,
+    ): AxieUnit[] => {
       const units: AxieUnit[] = []
       const seen = new Set<string>()
       ids.forEach((id, i) => {
@@ -317,16 +481,16 @@ export class RosterStore {
         const rec = this.get(id)
         if (!rec) return
         seen.add(id)
-        units.push(toAxieUnit(rec, side, i as 0 | 1 | 2))
+        units.push(toAxieUnit(rec, side, i as 0 | 1 | 2, positions[i] ?? DEFAULT_GRID_POSITIONS[i]))
       })
       if (units.length === 0 && this.data.records[0]) {
-        units.push(toAxieUnit(this.data.records[0], side, 0))
+        units.push(toAxieUnit(this.data.records[0], side, 0, positions[0] ?? 1))
       }
       return units
     }
     return {
-      playerTeam: resolve(this.data.playerTeamIds, 'player'),
-      enemyTeam: resolve(this.data.enemyTeamIds, 'enemy'),
+      playerTeam: resolve(this.data.playerTeamIds, this.getTeamPositions('player'), 'player'),
+      enemyTeam: resolve(this.data.enemyTeamIds, this.getTeamPositions('enemy'), 'enemy'),
     }
   }
 

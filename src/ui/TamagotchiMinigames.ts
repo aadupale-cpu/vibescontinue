@@ -226,12 +226,12 @@ export class TamagotchiArcade {
 
   private runPacman(
     stage: HTMLElement,
-    _canvas: HTMLCanvasElement,
+    canvas: HTMLCanvasElement,
     ctx: CanvasRenderingContext2D,
     scoreEl: HTMLElement,
     done: (score: number) => void,
   ) {
-    // 10x7 grid (32px tiles -> 320x224)
+    // 10x7 grid (32px tiles -> 320x224) — direct tap & swipe steering (zero D-pad buttons)
     const maze = [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
       [1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
@@ -250,57 +250,146 @@ export class TamagotchiArcade {
     let px = 1
     let py = 1
     let facingRight = true
+    let curDir: [number, number] = [0, 0]
+    let queuedDir: [number, number] | null = null
     let gx = 8
     let gy = 5
     let score = 0
     let frame = 0
 
-    const dpad = document.createElement('div')
-    dpad.className = 'mg-dpad'
-    dpad.innerHTML = `
-      <button type="button" data-dir="0,-1">▲</button>
-      <div>
-        <button type="button" data-dir="-1,0">◀</button>
-        <button type="button" data-dir="1,0">▶</button>
-      </div>
-      <button type="button" data-dir="0,1">▼</button>
-    `
-    stage.appendChild(dpad)
+    const hint = document.createElement('div')
+    hint.className = 'mg-hint'
+    hint.textContent = 'Tap direction or swipe on maze to steer'
+    stage.appendChild(hint)
 
-    const tryMove = (dx: number, dy: number) => {
-      if (dx !== 0) facingRight = dx > 0
-      const nx = px + dx
-      const ny = py + dy
-      if (maze[ny]?.[nx] === 0) {
-        px = nx
-        py = ny
-        const k = `${px},${py}`
-        if (dots.delete(k)) {
-          score++
-          scoreEl.textContent = `Score: ${score}`
-          if (dots.size === 0) done(score + 10)
+    const canStep = (x: number, y: number, dx: number, dy: number) =>
+      (dx !== 0 || dy !== 0) && maze[y + dy]?.[x + dx] === 0
+
+    const advanceOneTile = () => {
+      if (queuedDir && canStep(px, py, queuedDir[0], queuedDir[1])) {
+        curDir = queuedDir
+        queuedDir = null
+      }
+      if (!canStep(px, py, curDir[0], curDir[1])) return
+      if (curDir[0] !== 0) facingRight = curDir[0] > 0
+      px += curDir[0]
+      py += curDir[1]
+      const k = `${px},${py}`
+      if (dots.delete(k)) {
+        score++
+        scoreEl.textContent = `Score: ${score}`
+        if (dots.size === 0) {
+          done(score + 10)
         }
       }
     }
 
-    dpad.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const [dx, dy] = b.dataset.dir!.split(',').map(Number)
-        tryMove(dx, dy)
-      })
-    })
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowUp') tryMove(0, -1)
-      else if (e.key === 'ArrowDown') tryMove(0, 1)
-      else if (e.key === 'ArrowLeft') tryMove(-1, 0)
-      else if (e.key === 'ArrowRight') tryMove(1, 0)
+    const queueDirection = (dx: number, dy: number) => {
+      if (dx === 0 && dy === 0) return
+      queuedDir = [dx, dy]
+      // Immediate responsive step when stationary or reversing into an open tile
+      if ((curDir[0] === 0 && curDir[1] === 0) || (curDir[0] === -dx && curDir[1] === -dy)) {
+        if (canStep(px, py, dx, dy)) {
+          curDir = [dx, dy]
+          queuedDir = null
+          advanceOneTile()
+        }
+      }
     }
+
+    // Direct touch/pointer tap relative to Axie + 18px swipe steering on the canvas
+    let pointerActive = false
+    let startClientX = 0
+    let startClientY = 0
+    let swiped = false
+
+    const onPointerDown = (e: PointerEvent) => {
+      pointerActive = true
+      swiped = false
+      startClientX = e.clientX
+      startClientY = e.clientY
+      try {
+        canvas.setPointerCapture(e.pointerId)
+      } catch {
+        /* ignore */
+      }
+    }
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!pointerActive || swiped) return
+      const dx = e.clientX - startClientX
+      const dy = e.clientY - startClientY
+      if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {
+        swiped = true
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          queueDirection(dx < 0 ? -1 : 1, 0)
+        } else {
+          queueDirection(0, dy < 0 ? -1 : 1)
+        }
+      }
+    }
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!pointerActive) return
+      pointerActive = false
+      if (swiped) return
+      const rect = canvas.getBoundingClientRect()
+      if (rect.width <= 0 || rect.height <= 0) return
+      const tapX = ((e.clientX - rect.left) / rect.width) * canvas.width
+      const tapY = ((e.clientY - rect.top) / rect.height) * canvas.height
+      const axieX = px * 32 + 16
+      const axieY = py * 32 + 16
+      const dx = tapX - axieX
+      const dy = tapY - axieY
+      if (Math.hypot(dx, dy) < 6) return
+      if (Math.abs(dx) >= Math.abs(dy)) {
+        queueDirection(dx < 0 ? -1 : 1, 0)
+      } else {
+        queueDirection(0, dy < 0 ? -1 : 1)
+      }
+    }
+
+    const onPointerCancel = () => {
+      pointerActive = false
+      swiped = false
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault()
+        queueDirection(0, -1)
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        e.preventDefault()
+        queueDirection(0, 1)
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault()
+        queueDirection(-1, 0)
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault()
+        queueDirection(1, 0)
+      }
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown)
+    canvas.addEventListener('pointermove', onPointerMove)
+    canvas.addEventListener('pointerup', onPointerUp)
+    canvas.addEventListener('pointercancel', onPointerCancel)
     window.addEventListener('keydown', onKey)
-    this.cleanupFn = () => window.removeEventListener('keydown', onKey)
+    this.cleanupFn = () => {
+      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerup', onPointerUp)
+      canvas.removeEventListener('pointercancel', onPointerCancel)
+      window.removeEventListener('keydown', onKey)
+    }
 
     const loop = () => {
       if (this.activeGame !== 'pacman') return
       frame++
+      if (frame % 11 === 0) {
+        advanceOneTile()
+        if (this.activeGame !== 'pacman') return
+      }
       if (frame % 26 === 0) {
         const dirs = [
           [1, 0],

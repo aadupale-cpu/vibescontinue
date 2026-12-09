@@ -4,10 +4,14 @@ import { assetUrl } from '../loader/AssetLoader'
 import {
   CHARMS_CATALOG,
   RUNES_CATALOG,
+  getRankedFloorReward,
+  getRankedTier,
   type AxieUnit,
   type BattleRuleset,
+  type RankedTowerStore,
   type RosterStore,
 } from '../engine'
+import { getUpcomingTowerRuneUnlocks } from '../systems'
 import type { GachaStore } from '../meta'
 import type { GameMode } from '../net'
 import { BGM_TRACKS, createAxieSpineFromCombo, createStarterDisplay, IDLE, playAnim } from '../renderer'
@@ -33,6 +37,7 @@ export class LobbyView {
   private playFormationSwapIdx: 0 | 1 | 2 | null = null
 
   onPlay?: (arenaFile?: string, ruleset?: BattleRuleset) => void
+  onStartRanked?: (floor: number, arenaFile?: string, ruleset?: BattleRuleset) => void
   onBoss?: () => void
   onOpenAdventure?: () => void
   onOpenLab?: () => void
@@ -40,6 +45,8 @@ export class LobbyView {
   onOpenGacha?: () => void
   onOpenSanctuary?: () => void
   onOpenShop?: () => void
+  onOpenProfiles?: () => void
+  onSaveGame?: () => { ok: boolean; message: string }
   onSelectMode?: (mode: GameMode) => void
   onAudioSettings?: (opts: { bgmEnabled?: boolean; bgmTrack?: string; bgmVol?: number; sfxVol?: number; sfxMuted?: boolean }) => void
   onSandboxCode?: (code: string) => { ok: boolean; enabled: boolean }
@@ -49,6 +56,7 @@ export class LobbyView {
     private root: HTMLElement,
     private roster: RosterStore,
     private gacha: GachaStore,
+    private ranked?: RankedTowerStore,
   ) {
     this.root.innerHTML = this.template()
     this.pedestalHost = this.q('#lobby-pixi-host')
@@ -101,6 +109,8 @@ export class LobbyView {
             <span id="lobby-sandbox-badge" class="res-pill hidden">🛠️ SANDBOX</span>
             <span id="lobby-shards" class="res-pill">🌙 300</span>
             <span id="lobby-tickets" class="res-pill">🎫 2</span>
+            <button type="button" id="lobby-save-btn" class="wood-pill save-btn-pill" title="Save all Axies &amp; Progress">💾 Save</button>
+            <button type="button" id="lobby-profile-btn" class="wood-pill" title="Switch or Create Save Profile">👤 Profile</button>
             <button type="button" id="lobby-settings-btn" class="wood-pill" title="Audio & Settings">⚙️</button>
           </div>
         </header>
@@ -184,6 +194,21 @@ export class LobbyView {
               </select>
             </label>
             <img id="play-arena-preview" class="play-arena-preview" src="${assetUrl(`/backgrounds/${ARENA_BACKGROUNDS[0].file}`)}" alt="Arena Preview" />
+            <div class="ranked-climb-box">
+              <div class="ranked-climb-head">
+                <strong>🏆 Ranked Climb (100 Floors)</strong>
+                <span id="ranked-tier-badge" class="ranked-tier-pill">Boar · F1</span>
+              </div>
+              <small id="ranked-meta-text">Best: F1 · Reward: +30 🌙</small>
+              <div id="ranked-rune-milestones" class="ranked-rune-milestones"></div>
+              <div class="ranked-climb-row">
+                <div id="ranked-sandbox-jump" class="pedestal-order-btns hidden">
+                  <input id="ranked-jump-input" type="number" min="1" max="100" value="1" style="width:62px" />
+                  <button type="button" id="ranked-jump-btn" class="wood-pill">Jump</button>
+                </div>
+                <button id="play-ranked-btn" type="button" class="glossy-btn is-play">🏆 Fight Floor</button>
+              </div>
+            </div>
             <div class="play-modal-actions">
               <button id="play-adventure-btn" type="button" class="wood-pill">🗺️ PvE Adventure</button>
               <button id="play-start-btn" type="button" class="glossy-btn is-play">Start Battle</button>
@@ -252,7 +277,19 @@ export class LobbyView {
     this.q('#lobby-play-btn').addEventListener('click', () => {
       this.playFormationSwapIdx = null
       this.renderPlayFormation()
+      this.renderRankedBox()
       this.playModal.classList.remove('hidden')
+    })
+    this.q('#ranked-jump-btn').addEventListener('click', () => {
+      if (!this.ranked || !this.isSandbox?.()) return
+      const v = Number(this.q<HTMLInputElement>('#ranked-jump-input').value)
+      this.ranked.setCurrentFloor(v)
+      this.renderRankedBox()
+    })
+    this.q('#play-ranked-btn').addEventListener('click', () => {
+      const floor = this.ranked?.state.currentFloor ?? 1
+      this.playModal.classList.add('hidden')
+      this.onStartRanked?.(floor, this.selectedArenaFile, this.selectedRuleset)
     })
     this.q('#play-modal-close').addEventListener('click', () => {
       this.playModal.classList.add('hidden')
@@ -307,6 +344,17 @@ export class LobbyView {
     this.q('#lobby-btn-sanctuary').addEventListener('click', () => this.onOpenSanctuary?.())
     this.q('#lobby-btn-shop').addEventListener('click', () => this.onOpenShop?.())
     this.q('#lobby-btn-gacha').addEventListener('click', () => this.onOpenGacha?.())
+    this.q('#lobby-profile-btn').addEventListener('click', () => this.onOpenProfiles?.())
+    this.q('#lobby-save-btn').addEventListener('click', () => {
+      const btn = this.q<HTMLButtonElement>('#lobby-save-btn')
+      this.onSaveGame?.()
+      btn.textContent = '✓ Saved!'
+      btn.classList.add('is-saved-flash')
+      setTimeout(() => {
+        btn.textContent = '💾 Save'
+        btn.classList.remove('is-saved-flash')
+      }, 1800)
+    })
 
     this.q('#set-sandbox-apply').addEventListener('click', () => {
       const code = this.q<HTMLInputElement>('#set-sandbox-code').value
@@ -372,6 +420,36 @@ export class LobbyView {
       `,
       ).join('')
     }
+  }
+
+  private renderRankedBox() {
+    if (!this.ranked) return
+    const cur = this.ranked.state.currentFloor
+    const best = this.ranked.state.bestFloor
+    const tier = getRankedTier(cur)
+    const rew = getRankedFloorReward(cur)
+    const badge = this.q('#ranked-tier-badge')
+    badge.textContent = `${tier.name} · F${cur}/100`
+    badge.style.background = tier.color
+    badge.style.color = '#ffffff'
+    this.q('#ranked-meta-text').textContent =
+      `Best: F${best} · First Clear: +${rew.shards} 🌙${rew.tickets > 0 ? ` +${rew.tickets} 🎫` : ''}`
+    const upcomingRunes = getUpcomingTowerRuneUnlocks(cur, 3)
+    const milestonesEl = this.q('#ranked-rune-milestones')
+    milestonesEl.innerHTML =
+      upcomingRunes.length > 0
+        ? upcomingRunes
+            .map((r) => {
+              const fl = r.unlockCondition.type === 'tower' ? r.unlockCondition.floor : 0
+              const isNow = fl === cur
+              return `<span class="rune-milestone-chip is-${r.rarity.toLowerCase()}${isNow ? ' is-now' : ''}">◆ F${fl}: ${r.name} (${r.cls})</span>`
+            })
+            .join('')
+        : '<span class="rune-milestone-chip is-epic">★ All Tower Runes Cleared!</span>'
+    this.q('#play-ranked-btn').textContent = `🏆 Fight Floor ${cur}`
+    const jumpWrap = this.q('#ranked-sandbox-jump')
+    jumpWrap.classList.toggle('hidden', !this.isSandbox?.())
+    this.q<HTMLInputElement>('#ranked-jump-input').value = String(cur)
   }
 
   private renderPlayFormation() {
@@ -459,6 +537,10 @@ export class LobbyView {
     this.modeBadgeEl.textContent = `${modeLabel} · ${ruleTag}`
   }
 
+  setProfileName(name: string) {
+    this.q('#lobby-profile-btn').textContent = `👤 ${name}`
+  }
+
   refreshResources() {
     const sandbox = this.isSandbox?.() ?? false
     this.shardsEl.textContent = sandbox ? '🌙 ∞' : `🌙 ${this.gacha.wallet.shards}`
@@ -501,9 +583,17 @@ export class LobbyView {
       playerTeam.map((u: AxieUnit) =>
         u.starterAxieId
           ? createStarterDisplay(u.starterAxieId, !!u.awakened).catch(() =>
-              createAxieSpineFromCombo(u.combo ?? fallbackCombo, { preferLocalFast: true }),
+              createAxieSpineFromCombo(u.combo ?? fallbackCombo, {
+                preferLocalFast: true,
+                partStages: u.partStages,
+                partVariants: u.partVariants,
+              }),
             )
-          : createAxieSpineFromCombo(u.combo ?? fallbackCombo, { preferLocalFast: true }),
+          : createAxieSpineFromCombo(u.combo ?? fallbackCombo, {
+              preferLocalFast: true,
+              partStages: u.partStages,
+              partVariants: u.partVariants,
+            }),
       ),
     )
     applySpines(fastBuilt)
@@ -513,9 +603,17 @@ export class LobbyView {
         playerTeam.map((u: AxieUnit) =>
           u.starterAxieId
             ? createStarterDisplay(u.starterAxieId, !!u.awakened).catch(() =>
-                createAxieSpineFromCombo(u.combo ?? fallbackCombo, { preferLocalFast: false }),
+                createAxieSpineFromCombo(u.combo ?? fallbackCombo, {
+                  preferLocalFast: false,
+                  partStages: u.partStages,
+                  partVariants: u.partVariants,
+                }),
               )
-            : createAxieSpineFromCombo(u.combo ?? fallbackCombo, { preferLocalFast: false }),
+            : createAxieSpineFromCombo(u.combo ?? fallbackCombo, {
+                preferLocalFast: false,
+                partStages: u.partStages,
+                partVariants: u.partVariants,
+              }),
         ),
       )
         .then((hdBuilt) => applySpines(hdBuilt))

@@ -1,5 +1,6 @@
 import { AXIE_CLASSES, type RosterStore } from '../engine'
 import { SHOP_REFRESH_COST, type GachaStore, type ProgressionStore, type ShopStore } from '../meta'
+import { DARK_FLAME_SHOP_COST } from '../systems'
 import { getBodyDisplayName, getPartDisplayName, renderAxiePreviewDataUrl } from '../renderer'
 
 export class ShopView {
@@ -19,6 +20,7 @@ export class ShopView {
   render() {
     const sandbox = this.progression.isSandbox()
     const shardsLabel = sandbox ? '∞' : `${this.gacha.wallet.shards}`
+    const darkFlames = this.gacha.wallet.darkFlames ?? 0
     const items = this.shop.state.items
 
     this.root.innerHTML = `
@@ -30,10 +32,24 @@ export class ShopView {
           </div>
           <div class="shop-wallet-bar">
             <span class="res-pill">🌙 ${shardsLabel}</span>
+            <span class="res-pill is-dark-flame-pill">🔥 ${darkFlames} Dark Flame${darkFlames === 1 ? '' : 's'}</span>
             <button type="button" id="shop-refresh-btn" class="wood-pill">
               🔄 Refresh (${sandbox ? 'Free' : `${SHOP_REFRESH_COST} 🌙`})
             </button>
           </div>
+        </div>
+
+        <div class="shop-consumable-bar">
+          <div class="shop-consumable-info">
+            <span class="shop-consumable-icon">🔥</span>
+            <div>
+              <strong>Dark Flame <small class="nm-badge-inline">Wings of Nightmare</small></strong>
+              <p>Devolve a Stage 2 part back to Stage 1 to re-roll Nightmare / Shiny Nightmare. Devolving Nightmare parts has a 15% chance (5-pity) to awaken the Nightmare Body! Also awarded at Tower F50, F75, &amp; F100.</p>
+            </div>
+          </div>
+          <button type="button" id="shop-buy-darkflame-btn" class="glossy-btn is-play shop-df-btn">
+            Buy 🔥 Dark Flame · ${sandbox ? 'Free (1337)' : `${DARK_FLAME_SHOP_COST} 🌙`}
+          </button>
         </div>
 
         <div class="shop-grid">
@@ -67,6 +83,12 @@ export class ShopView {
 
     this.root.querySelector('#shop-refresh-btn')?.addEventListener('click', () => {
       if (this.shop.manualRefresh(this.gacha, sandbox)) {
+        this.onBalanceChanged?.()
+        this.render()
+      }
+    })
+    this.root.querySelector('#shop-buy-darkflame-btn')?.addEventListener('click', () => {
+      if (this.shop.buyDarkFlame(this.gacha, sandbox)) {
         this.onBalanceChanged?.()
         this.render()
       }

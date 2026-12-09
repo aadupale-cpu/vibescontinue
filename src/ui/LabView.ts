@@ -7,8 +7,10 @@ import {
   RUNES_CATALOG,
   buildCardsForCombo,
   calculateAxiePP,
+  computeOriginsAxieHp,
   getCharmById,
   type AxieClass,
+  type BattleRuleset,
   type CardDef,
   type CustomAxieRecord,
   type OriginsCharm,
@@ -16,7 +18,6 @@ import {
   type RosterStore,
 } from '../engine'
 import {
-  ALL_COLORS,
   BODIES,
   CLASS_INFO,
   COLLECTIBLE_PRESETS,
@@ -28,6 +29,7 @@ import {
   playAnim,
   type MixerSlot,
 } from '../renderer'
+import { openPartPickerSheet, renderPartButtonInner } from './partPickerSheet'
 
 const SLOT_LABELS: { key: MixerSlot; label: string }[] = [
   { key: 'eyes', label: 'Eyes (Skill / Secret / Power)' },
@@ -59,14 +61,15 @@ export class LabView {
   private renderSeq = 0
   private debounceTimer?: ReturnType<typeof setTimeout>
   private resizeObserver?: ResizeObserver
-  private activeMobileTab: 'parts' | 'gear' | 'roster' = 'parts'
+  private activeMobileTab: 'body' | 'parts' | 'gear' | 'cards' = 'body'
+  private deckPreviewMode: BattleRuleset = 'origins'
 
   private savedSelect!: HTMLSelectElement
   private nameInput!: HTMLInputElement
   private classGrid!: HTMLElement
+  private bodyPills!: HTMLElement
   private colorRow!: HTMLElement
-  private bodySelect!: HTMLSelectElement
-  private partSelects = new Map<MixerSlot, HTMLSelectElement>()
+  private partButtons = new Map<MixerSlot, HTMLButtonElement>()
   private runeSelect!: HTMLSelectElement
   private ppMeterEl!: HTMLElement
   private deckPreview!: HTMLElement
@@ -149,65 +152,56 @@ export class LabView {
             <button type="button" id="lab-rand-btn" class="lab-preset-btn wood-pill">Randomize</button>
           </div>
 
+          <div class="lab-toolbar">
+            <label>Saved Axie <select id="lab-saved-select"></select></label>
+            <label>Name <input id="lab-name-input" type="text" maxlength="28" /></label>
+            <div class="lab-crud-btns">
+              <button type="button" id="lab-save-btn" class="glossy-btn is-play lan-sm-btn">Save / Rename</button>
+              <button type="button" id="lab-clone-btn" class="wood-pill">Clone</button>
+              <button type="button" id="lab-delete-btn" class="wood-pill">Delete</button>
+            </div>
+          </div>
+
           <div class="lab-mobile-tabs">
-            <button type="button" class="wood-pill is-active" data-labtab="parts">Class &amp; Parts</button>
-            <button type="button" class="wood-pill" data-labtab="gear">Rune &amp; Charms</button>
-            <button type="button" class="wood-pill" data-labtab="roster">Roster &amp; IO</button>
+            <button type="button" class="wood-pill is-active" data-labtab="body">Body &amp; Class</button>
+            <button type="button" class="wood-pill" data-labtab="parts">6 Parts</button>
+            <button type="button" class="wood-pill" data-labtab="gear">Runes &amp; Charms</button>
+            <button type="button" class="wood-pill" data-labtab="cards">6 Cards</button>
           </div>
         </div>
 
         <div class="lab-controls-col">
-          <div class="lab-panel-group" data-panel="roster">
-            <div class="lab-toolbar">
-              <label>Saved Axie <select id="lab-saved-select"></select></label>
-              <label>Name <input id="lab-name-input" type="text" maxlength="28" /></label>
-              <div class="lab-crud-btns">
-                <button type="button" id="lab-save-btn" class="glossy-btn is-play lan-sm-btn">Save</button>
-                <button type="button" id="lab-clone-btn" class="wood-pill">Clone</button>
-                <button type="button" id="lab-delete-btn" class="wood-pill">Delete</button>
-              </div>
-            </div>
-
-            <div class="lab-section">
-              <h4>Export / Import Roster JSON</h4>
-              <div class="lab-io-row">
-                <button type="button" id="lab-export-btn" class="wood-pill">Export JSON</button>
-                <button type="button" id="lab-import-btn" class="wood-pill">Import JSON</button>
-              </div>
-              <textarea id="lab-io-text" rows="2" placeholder="Paste roster JSON here to import, or click Export JSON…"></textarea>
-            </div>
-          </div>
-
-          <div class="lab-panel-group is-active" data-panel="parts">
+          <div class="lab-panel-group is-active" data-panel="body">
             <div class="lab-section">
               <h4>Class (9 Classes incl. Mech / Dawn / Dusk)</h4>
               <div id="lab-class-grid" class="lab-class-grid"></div>
             </div>
 
             <div class="lab-section">
+              <h4>Body (12 Bodies)</h4>
+              <div id="lab-body-pills" class="lab-body-pills"></div>
+            </div>
+
+            <div class="lab-section">
               <h4>Color Palette</h4>
               <div id="lab-color-row" class="lab-color-row"></div>
             </div>
+          </div>
 
+          <div class="lab-panel-group" data-panel="parts">
             <div class="lab-section lab-parts-grid">
-              <label>
-                Body (12 Bodies)
-                <select id="lab-body-select">
-                  ${BODIES.map((b) => `<option value="${b.value}">${b.label}</option>`).join('')}
-                </select>
-              </label>
-              ${SLOT_LABELS.map(
-                ({ key, label }) => `
-                <label>
-                  ${label}
-                  <select id="lab-part-${key}">
-                    ${PARTS_BY_SLOT[key]
-                      .map((p) => `<option value="${p.value}">${p.label}</option>`)
-                      .join('')}
-                  </select>
-                </label>
-              `,
-              ).join('')}
+              ${SLOT_LABELS.map(({ key, label }) => {
+                const capSlot = (key.charAt(0).toUpperCase() + key.slice(1)) as PartSlot
+                return `
+                <div class="lab-part-field">
+                  <div class="lab-part-head">
+                    <span class="lab-part-label">${label}</span>
+                    <button type="button" id="lab-stage-btn-${key}" class="wood-pill stage-toggle-btn" data-slot="${capSlot}">S1</button>
+                  </div>
+                  <button type="button" id="lab-part-btn-${key}" class="part-picker-btn" data-slot="${key}"></button>
+                </div>
+              `
+              }).join('')}
             </div>
           </div>
 
@@ -223,8 +217,25 @@ export class LabView {
               </label>
             </div>
 
+            <div class="lab-section">
+              <h4>Export / Import Roster JSON</h4>
+              <div class="lab-io-row">
+                <button type="button" id="lab-export-btn" class="wood-pill">Export JSON</button>
+                <button type="button" id="lab-import-btn" class="wood-pill">Import JSON</button>
+              </div>
+              <textarea id="lab-io-text" rows="2" placeholder="Paste roster JSON here to import, or click Export JSON…"></textarea>
+            </div>
+          </div>
+
+          <div class="lab-panel-group" data-panel="cards">
             <div class="lab-deck-section">
-              <h3>6-Card Origins Deck (Tap any card to equip Charm)</h3>
+              <div class="lab-pp-head">
+                <h3 id="lab-deck-title">6-Card Origins Deck (Tap any card to equip Charm)</h3>
+                <div class="ruleset-toggle">
+                  <button type="button" class="wood-pill is-active" data-labdeckmode="origins">Origins (6)</button>
+                  <button type="button" class="wood-pill" data-labdeckmode="classic">Classic (4)</button>
+                </div>
+              </div>
               <div id="lab-deck-preview" class="lab-deck-preview"></div>
             </div>
           </div>
@@ -247,8 +258,8 @@ export class LabView {
     this.savedSelect = this.q('#lab-saved-select')
     this.nameInput = this.q('#lab-name-input')
     this.classGrid = this.q('#lab-class-grid')
+    this.bodyPills = this.q('#lab-body-pills')
     this.colorRow = this.q('#lab-color-row')
-    this.bodySelect = this.q('#lab-body-select')
     this.runeSelect = this.q('#lab-rune-select')
     this.ppMeterEl = this.q('#lab-pp-meter')
     this.deckPreview = this.q('#lab-deck-preview')
@@ -262,10 +273,10 @@ export class LabView {
       this.charmModal.classList.add('hidden')
     })
 
-    // Portrait mobile tab switcher
+    // Portrait mobile 4-tab switcher
     this.root.querySelectorAll<HTMLButtonElement>('[data-labtab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.activeMobileTab = btn.dataset.labtab as 'parts' | 'gear' | 'roster'
+        this.activeMobileTab = btn.dataset.labtab as 'body' | 'parts' | 'gear' | 'cards'
         this.root.querySelectorAll('[data-labtab]').forEach((b) =>
           b.classList.toggle('is-active', b === btn),
         )
@@ -275,20 +286,46 @@ export class LabView {
       })
     })
 
+    this.root.querySelectorAll<HTMLButtonElement>('[data-labdeckmode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.deckPreviewMode = btn.dataset.labdeckmode === 'classic' ? 'classic' : 'origins'
+        this.root.querySelectorAll('[data-labdeckmode]').forEach((b) =>
+          b.classList.toggle('is-active', b === btn),
+        )
+        this.renderDeckPreview()
+      })
+    })
+
     for (const { key } of SLOT_LABELS) {
-      const sel = this.q<HTMLSelectElement>(`#lab-part-${key}`)
-      this.partSelects.set(key, sel)
-      sel.addEventListener('change', () => {
-        this.current.combo[key] = sel.value
+      const btn = this.q<HTMLButtonElement>(`#lab-part-btn-${key}`)
+      this.partButtons.set(key, btn)
+      btn.addEventListener('click', () => {
+        openPartPickerSheet({
+          slot: key,
+          currentValue: this.current.combo[key],
+          onSelect: (val) => {
+            this.current.combo[key] = val
+            this.syncControlsFromCurrent()
+            this.renderDeckPreview()
+            this.refreshSpine()
+          },
+        })
+      })
+      const capSlot = (key.charAt(0).toUpperCase() + key.slice(1)) as PartSlot
+      const stageBtn = this.q<HTMLButtonElement>(`#lab-stage-btn-${key}`)
+      stageBtn.addEventListener('click', () => {
+        const curStage = this.current.partStages?.[capSlot] === 2 ? 2 : 1
+        this.current.partStages = {
+          ...(this.current.partStages ?? {}),
+          [capSlot]: curStage === 2 ? 1 : 2,
+        }
+        this.syncControlsFromCurrent()
         this.renderDeckPreview()
         this.refreshSpine()
       })
     }
 
-    this.bodySelect.addEventListener('change', () => {
-      this.current.combo.body = this.bodySelect.value
-      this.refreshSpine()
-    })
+    this.renderBodyPills()
 
     this.nameInput.addEventListener('input', () => {
       this.current.name = this.nameInput.value.trim() || 'Custom Axie'
@@ -296,6 +333,7 @@ export class LabView {
 
     this.runeSelect.addEventListener('change', () => {
       this.current.runeId = this.runeSelect.value || null
+      this.renderDeckPreview()
     })
 
     this.savedSelect.addEventListener('change', () => {
@@ -304,12 +342,21 @@ export class LabView {
     })
 
     this.q('#lab-save-btn').addEventListener('click', () => {
+      const nextName = this.nameInput.value.trim() || 'Custom Axie'
+      this.current.name = nextName
       if (!this.canSaveToRoster()) {
+        const existing = this.store.get(this.current.id)
+        if (existing) {
+          this.store.upsert({ ...existing, name: nextName })
+          this.renderSavedList()
+          this.statusEl.textContent = `Renamed Axie to "${nextName}" (part edits locked to Sandbox 1337)`
+          this.onRosterChanged?.()
+          return
+        }
         this.statusEl.textContent =
           '🔒 Preview Only — Unlock Axies via Shop, Tamagotchi Missions, or Summon Altar (Code 1337 in Settings).'
         return
       }
-      this.current.name = this.nameInput.value.trim() || 'Custom Axie'
       this.store.upsert(this.current)
       this.renderSavedList()
       this.statusEl.textContent = `Saved "${this.current.name}"`
@@ -498,12 +545,35 @@ export class LabView {
     })
   }
 
+  private renderBodyPills() {
+    this.bodyPills.innerHTML = BODIES.map(
+      (b) => `
+      <button type="button" class="wood-pill lab-body-pill${this.current.combo.body === b.value ? ' is-active' : ''}" data-body="${b.value}">
+        ${b.label.replace(/ \((Standard|Collectible)\)$/, '')}${b.collectible ? ' ✨' : ''}
+      </button>
+    `,
+    ).join('')
+    this.bodyPills.querySelectorAll<HTMLButtonElement>('.lab-body-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.current.combo.body = btn.dataset.body ?? 'body-normal'
+        this.renderBodyPills()
+        this.renderDeckPreview()
+        this.refreshSpine()
+      })
+    })
+  }
+
   private syncControlsFromCurrent() {
     this.nameInput.value = this.current.name
-    this.bodySelect.value = this.current.combo.body
+    this.renderBodyPills()
     for (const { key } of SLOT_LABELS) {
-      const sel = this.partSelects.get(key)
-      if (sel) sel.value = this.current.combo[key]
+      const btn = this.partButtons.get(key)
+      if (btn) btn.innerHTML = renderPartButtonInner(key, this.current.combo[key])
+      const capSlot = (key.charAt(0).toUpperCase() + key.slice(1)) as PartSlot
+      const stBtn = this.q<HTMLButtonElement>(`#lab-stage-btn-${key}`)
+      const isS2 = this.current.partStages?.[capSlot] === 2
+      stBtn.textContent = isS2 ? '★ Stage 2' : 'Stage 1'
+      stBtn.classList.toggle('is-stage2-btn', isS2)
     }
     this.runeSelect.value = this.current.runeId ?? ''
   }
@@ -580,36 +650,107 @@ export class LabView {
   }
 
   private renderDeckPreview() {
-    const cards = buildCardsForCombo(this.current.axieClass, this.current.combo)
+    const isClassic = this.deckPreviewMode === 'classic'
+    const hpInfo = computeOriginsAxieHp(this.current)
+    const classicHp = AXIE_CLASSES[this.current.axieClass]?.baseHp ?? 310
+    const titleEl = this.root.querySelector<HTMLElement>('#lab-deck-title')
+    if (titleEl) {
+      if (isClassic) {
+        titleEl.textContent = `4-Card Classic v2 Deck · ❤️ ${classicHp} HP (${this.current.axieClass})`
+      } else {
+        const hpParts = [`400 Base`]
+        if (hpInfo.collectibleHp > 0) hpParts.push(`+${hpInfo.collectibleHp} Col`)
+        if (hpInfo.stage2Hp > 0) hpParts.push(`+${hpInfo.stage2Hp} S2 (${hpInfo.stage2Count}/6)`)
+        if (hpInfo.charmHp > 0) hpParts.push(`+${hpInfo.charmHp} Charm`)
+        if (hpInfo.runeHp > 0) hpParts.push(`+${hpInfo.runeHp} Rune`)
+        titleEl.textContent = `6-Card Origins · ❤️ ${hpInfo.battleTotalHp} HP (${hpParts.join(' · ')})`
+      }
+    }
+    const cards = buildCardsForCombo(
+      this.current.axieClass,
+      this.current.combo,
+      this.current.morph,
+      this.current.partStages,
+      this.deckPreviewMode,
+      this.current.morphs,
+      this.current.awakened,
+    )
+    const stage1Baseline = isClassic
+      ? []
+      : buildCardsForCombo(
+          this.current.axieClass,
+          this.current.combo,
+          this.current.morph,
+          undefined,
+          'origins',
+          this.current.morphs,
+          false,
+        )
     const { totalPP } = calculateAxiePP({ axieClass: this.current.axieClass, combo: this.current.combo })
     const usedPP = this.getUsedPP()
-    this.ppMeterEl.textContent = `PP: ${usedPP} / ${totalPP}`
-    this.ppMeterEl.classList.toggle('is-over-pp', usedPP > totalPP)
+    this.ppMeterEl.textContent = isClassic
+      ? `Classic HP: ${classicHp}`
+      : `❤️ ${hpInfo.battleTotalHp} HP · PP: ${usedPP}/${totalPP}`
+    this.ppMeterEl.classList.toggle('is-over-pp', !isClassic && usedPP > totalPP)
 
     this.deckPreview.innerHTML = ''
-    for (const c of cards) {
+    cards.forEach((c, idx) => {
       const color = AXIE_CLASSES[c.axieClass]?.color ?? '#f59e0b'
-      const charmId = this.current.cardCharms?.[c.partSlot as PartSlot]
+      const charmId = isClassic ? undefined : this.current.cardCharms?.[c.partSlot as PartSlot]
       const charm = charmId ? getCharmById(charmId) : undefined
+      const isS2 = !isClassic && c.stage === 2
+      const baseCard = stage1Baseline[idx]
+
+      const statPills: string[] = []
+      const fmtStat = (icon: string, val: number, baseVal: number, charmBonus = 0) => {
+        const total = val + charmBonus
+        const s2Diff = isS2 && baseCard ? val - baseVal : 0
+        const extra =
+          s2Diff > 0 && charmBonus > 0
+            ? ` (+${s2Diff} S2, +${charmBonus})`
+            : s2Diff > 0
+              ? ` (+${s2Diff})`
+              : charmBonus > 0
+                ? ` (+${charmBonus})`
+                : ''
+        return `<span class="lab-stat-pill${s2Diff > 0 ? ' is-boosted' : ''}">${icon}${total}${extra}</span>`
+      }
+      if (c.damage > 0) {
+        statPills.push(fmtStat('⚔️', c.damage, baseCard?.damage ?? c.damage, charm?.modifiers.atkBonus ?? 0))
+      }
+      if (c.shield > 0) {
+        statPills.push(fmtStat('🛡️', c.shield, baseCard?.shield ?? c.shield, charm?.modifiers.shdBonus ?? 0))
+      }
+      if (c.heal > 0) {
+        statPills.push(fmtStat('💚', c.heal, baseCard?.heal ?? c.heal, charm?.modifiers.healBonus ?? 0))
+      }
+      if (statPills.length === 0) {
+        statPills.push(`<span class="lab-stat-pill">${isS2 ? '✨ Stage 2 Skill' : 'Skill'}</span>`)
+      }
 
       const btn = document.createElement('button')
       btn.type = 'button'
-      btn.className = 'lab-card-mini'
+      btn.className = `lab-card-mini${isS2 ? ' is-stage2' : ''}`
       btn.style.borderTopColor = color
       btn.innerHTML = `
         <div class="lab-card-mini-head">
           <span class="card-cost">${c.cost}</span>
-          <span>${c.partSlot}</span>
+          ${isS2 ? '<span class="stage2-badge">STAGE 2 ★</span>' : `<span>${c.partSlot}</span>`}
         </div>
         <img class="lab-card-art" src="${assetUrl(c.artUrl)}" alt="" />
         <strong>${c.name}</strong>
-        <small>${c.axieClass}${c.tags.length ? ` · ${c.tags.join(', ')}` : ''}</small>
+        <div class="lab-card-stats">${statPills.join('')}</div>
+        <small>${c.axieClass}${!isClassic && c.tags.length ? ` · ${c.tags.join(', ')}` : ''}</small>
         <p>${c.description}</p>
-        <div class="lab-charm-slot">${charm ? `✦ ${charm.name} (${charm.ppCost} PP)` : '+ Tap to equip Charm'}</div>
+        ${
+          isClassic
+            ? '<div class="lab-charm-slot">Classic v2 (No Runes/Charms)</div>'
+            : `<div class="lab-charm-slot">${charm ? `✦ ${charm.name} (${charm.ppCost} PP)` : '+ Tap to equip Charm'}</div>`
+        }
       `
-      btn.addEventListener('click', () => this.openCharmPicker(c))
+      if (!isClassic) btn.addEventListener('click', () => this.openCharmPicker(c))
       this.deckPreview.appendChild(btn)
-    }
+    })
   }
 
   resizeNow() {
@@ -642,7 +783,7 @@ export class LabView {
   private mountSpine(next: Spine, tintHex?: string) {
     if (this.spine) {
       this.app.stage.removeChild(this.spine as never)
-      this.spine.destroy()
+      this.spine.destroy({ children: true, texture: false, baseTexture: false })
     }
     this.spine = next
     if (tintHex) {
@@ -665,21 +806,27 @@ export class LabView {
   private async runHybridPreview() {
     const seq = ++this.renderSeq
     const comboSnap = { ...this.current.combo }
-    const colorOpt = ALL_COLORS.find((c) => c.index === comboSnap.colorVariant)
+    const stagesSnap = this.current.partStages ? { ...this.current.partStages } : undefined
 
     try {
-      const fastSpine = await createAxieSpineFromCombo(comboSnap, { preferLocalFast: true })
+      const fastSpine = await createAxieSpineFromCombo(comboSnap, {
+        preferLocalFast: true,
+        partStages: stagesSnap,
+      })
       if (seq !== this.renderSeq) {
-        fastSpine.destroy()
+        fastSpine.destroy({ children: true, texture: false, baseTexture: false })
         return
       }
-      this.mountSpine(fastSpine, colorOpt?.primaryHex)
+      this.mountSpine(fastSpine)
       this.statusEl.textContent = `${this.current.name} · ${this.current.axieClass} (${comboSnap.body})`
 
       if (navigator.onLine) {
-        const hdSpine = await createAxieSpineFromCombo(comboSnap, { preferLocalFast: false })
+        const hdSpine = await createAxieSpineFromCombo(comboSnap, {
+          preferLocalFast: false,
+          partStages: stagesSnap,
+        })
         if (seq !== this.renderSeq) {
-          hdSpine.destroy()
+          hdSpine.destroy({ children: true, texture: false, baseTexture: false })
           return
         }
         this.mountSpine(hdSpine)
