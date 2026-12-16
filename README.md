@@ -1,4 +1,4 @@
-# Axie Origins (`vibescontinue`)
+# ᜋᜃ᜔ᜐᜒ (`vibescontinue`)
 
 An offline-first tactical card-battler and Sanctuary Tamagotchi web/Android game built with TypeScript, PixiJS (`pixi.js` + `pixi-spine`), Vite, and Capacitor.
 
