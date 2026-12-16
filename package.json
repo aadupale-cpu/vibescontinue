@@ -1,7 +1,7 @@
 {
   "name": "vibeathon-origins",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js --configLoader native",
@@ -9,7 +9,8 @@
     "preview": "node ./node_modules/vite/bin/vite.js preview --configLoader native",
     "prepare:assets": "node scripts/prepare-assets.mjs",
     "verify:assets": "node scripts/prepare-assets.mjs --verify-only",
-    "test:engine": "node scripts/test-engine.mjs"
+    "test:engine": "node scripts/test-engine.mjs",
+    "cap:sync": "node scripts/sync-dist-public.mjs && node ./node_modules/@capacitor/cli/bin/capacitor sync android"
   },
   "dependencies": {
     "@axieinfinity/mixer": "1.4.9",

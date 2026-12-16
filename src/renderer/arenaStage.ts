@@ -1,6 +1,10 @@
 import { Application, Container, Graphics, Sprite, Text, TextStyle, Texture } from 'pixi.js'
 import type { Spine } from 'pixi-spine'
 import { assetUrl } from '../loader/AssetLoader'
+import {
+  AnimatedStageBackdrop,
+  resolveStageNumFromFile,
+} from './animatedStageBg'
 import type {
   AxieUnit,
   GridPosIndex,
@@ -164,7 +168,7 @@ type SummonVisual = {
 }
 
 const HP_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 11,
   fontWeight: '700',
   fill: '#ffffff',
@@ -173,7 +177,7 @@ const HP_STYLE = new TextStyle({
 })
 
 const BADGE_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 10,
   fontWeight: '700',
   fill: '#e2e8f0',
@@ -182,7 +186,7 @@ const BADGE_STYLE = new TextStyle({
 })
 
 const POWER_BADGE_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 9.5,
   fontWeight: '800',
   fill: '#facc15',
@@ -191,7 +195,7 @@ const POWER_BADGE_STYLE = new TextStyle({
 })
 
 const STACK_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 9,
   fontWeight: '900',
   fill: '#ffffff',
@@ -200,7 +204,7 @@ const STACK_STYLE = new TextStyle({
 })
 
 const FLOAT_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 20,
   fontWeight: '900',
   fill: '#ffffff',
@@ -244,6 +248,7 @@ export class ArenaStage {
   private resizeObserver?: ResizeObserver
   private resizeDebounceTimer: ReturnType<typeof setTimeout> | null = null
   private boundViewportChange?: () => void
+  private stageBackdrop = new AnimatedStageBackdrop()
 
   onEvent?: (evt: ClipEvent & { time: number }) => void
   onStatus?: (msg: string) => void
@@ -261,6 +266,8 @@ export class ArenaStage {
     })
     host.appendChild(this.app.view as HTMLCanvasElement)
     this.app.stage.sortableChildren = true
+    this.app.stage.addChild(this.stageBackdrop.container)
+    this.app.ticker.add((delta) => this.stageBackdrop.tick(delta / 60))
     this.shadowLayer.zIndex = -30
     this.ringLayer.zIndex = -20
     this.summonSlotLayer.zIndex = -10
@@ -521,46 +528,45 @@ export class ArenaStage {
       // Portrait: 2 staggered vertical columns x 3 rows per team (Top 64% Arena)
       // Bottom row nudged to y=79% so below-foot HP bars & status badges sit cleanly above the divider
       const p1Portrait: Record<number, [number, number]> = {
-        3: [0.16, 0.19], // Back Top
-        4: [0.16, 0.45], // Back Mid
-        5: [0.16, 0.71], // Back Bottom
-        0: [0.38, 0.28], // Front Top (staggered downward)
-        1: [0.38, 0.54], // Front Mid
-        2: [0.38, 0.79], // Front Bottom
+        3: [0.16, 0.46], // Back Top
+        4: [0.16, 0.62], // Back Mid
+        5: [0.16, 0.77], // Back Bottom
+        0: [0.38, 0.51], // Front Top (staggered downward)
+        1: [0.38, 0.67], // Front Mid
+        2: [0.38, 0.82], // Front Bottom
       }
       const p2Portrait: Record<number, [number, number]> = {
-        0: [0.63, 0.19], // Front Top
-        1: [0.63, 0.45], // Front Mid
-        2: [0.63, 0.71], // Front Bottom
-        3: [0.85, 0.28], // Back Top (staggered downward)
-        4: [0.85, 0.54], // Back Mid
-        5: [0.85, 0.79], // Back Bottom
+        0: [0.63, 0.46], // Front Top
+        1: [0.63, 0.62], // Front Mid
+        2: [0.63, 0.77], // Front Bottom
+        3: [0.85, 0.51], // Back Top (staggered downward)
+        4: [0.85, 0.67], // Back Mid
+        5: [0.85, 0.82], // Back Bottom
       }
       const [xFrac, yFrac] =
-        (side === 'player' ? p1Portrait[pos] : p2Portrait[pos]) ?? [side === 'player' ? 0.38 : 0.63, 0.54]
+        (side === 'player' ? p1Portrait[pos] : p2Portrait[pos]) ?? [side === 'player' ? 0.38 : 0.63, 0.67]
       return { x: w * xFrac, y: h * yFrac }
     }
 
-    // Landscape: 3 staggered horizontal columns x 2 rows per team (Top 68% Arena)
-    // Lower row nudged to y=65% so below-foot HP bars & status badges sit cleanly above the divider
+    // Landscape: 3 staggered horizontal columns x 2 rows per team on grounded terrain plane
     const p1Landscape: Record<number, [number, number]> = {
-      0: [0.36, 0.34], // Upper Front
-      1: [0.41, 0.65], // Lower Front (staggered forward)
-      2: [0.24, 0.34], // Upper Mid
-      3: [0.29, 0.65], // Lower Mid (staggered forward)
-      4: [0.12, 0.34], // Upper Back
-      5: [0.17, 0.65], // Lower Back (staggered forward)
+      0: [0.36, 0.50], // Upper Front
+      1: [0.41, 0.74], // Lower Front (staggered forward)
+      2: [0.24, 0.50], // Upper Mid
+      3: [0.29, 0.74], // Lower Mid (staggered forward)
+      4: [0.12, 0.50], // Upper Back
+      5: [0.17, 0.74], // Lower Back (staggered forward)
     }
     const p2Landscape: Record<number, [number, number]> = {
-      0: [0.63, 0.34], // Upper Front
-      1: [0.58, 0.65], // Lower Front (staggered forward)
-      2: [0.75, 0.34], // Upper Mid
-      3: [0.70, 0.65], // Lower Mid (staggered forward)
-      4: [0.87, 0.34], // Upper Back
-      5: [0.82, 0.65], // Lower Back (staggered forward)
+      0: [0.63, 0.50], // Upper Front
+      1: [0.58, 0.74], // Lower Front (staggered forward)
+      2: [0.75, 0.50], // Upper Mid
+      3: [0.70, 0.74], // Lower Mid (staggered forward)
+      4: [0.87, 0.50], // Upper Back
+      5: [0.82, 0.74], // Lower Back (staggered forward)
     }
     const [xFrac, yFrac] =
-      (side === 'player' ? p1Landscape[pos] : p2Landscape[pos]) ?? [side === 'player' ? 0.36 : 0.63, 0.50]
+      (side === 'player' ? p1Landscape[pos] : p2Landscape[pos]) ?? [side === 'player' ? 0.36 : 0.63, 0.62]
     return { x: w * xFrac, y: h * yFrac }
   }
 
@@ -576,7 +582,7 @@ export class ArenaStage {
           : side === 'player'
             ? 0.08
             : 0.92
-      const yFrac = slot === 'front' ? 0.66 : 0.44
+      const yFrac = slot === 'front' ? 0.64 : 0.54
       return { x: w * xFrac, y: h * yFrac }
     }
     const xFrac =
@@ -587,8 +593,12 @@ export class ArenaStage {
         : side === 'player'
           ? 0.06
           : 0.94
-    const yFrac = slot === 'front' ? 0.56 : 0.53
+    const yFrac = slot === 'front' ? 0.66 : 0.60
     return { x: w * xFrac, y: h * yFrac }
+  }
+
+  setStageFromBgFile(file: string) {
+    this.stageBackdrop.setStage(resolveStageNumFromFile(file))
   }
 
   setArenaCastHighlight(active: boolean) {
@@ -605,16 +615,17 @@ export class ArenaStage {
     const w = Math.max(320, this.host.clientWidth || this.app.screen.width || window.innerWidth)
     const h = Math.max(200, this.host.clientHeight || this.app.screen.height || window.innerHeight)
     const isPortrait = this.isPortraitViewport(w, h)
+    this.stageBackdrop.resize(w, h)
 
     // Landscape: full 1.0x MAX_SIZE on PC (1280x720), auto-clamped proportionally by arena height on mobile landscape (904x406)
     const landscapeScale = Math.max(
       0.056,
       Math.min(MAX_SIZE, (w * 0.125) / MIXER_BODY, (h * 0.145) / 600),
     )
-    // Portrait: ~0.64x-0.68x of desktop/landscape size, clamped to arena bounds so top heads & bottom feet never clip
+    // Portrait: ~0.62x of desktop/landscape size, clamped to arena bounds so grounded 3-row sprites & HP bars never clip
     const portraitScale = Math.max(
-      0.056,
-      Math.min(MAX_SIZE * 0.66, (w * 0.192) / MIXER_BODY, (h * 0.095) / 600),
+      0.054,
+      Math.min(MAX_SIZE * 0.62, (w * 0.186) / MIXER_BODY, (h * 0.086) / 600),
     )
     const size = isPortrait ? portraitScale : landscapeScale
     const isCompactLandscape = !isPortrait && h < 340

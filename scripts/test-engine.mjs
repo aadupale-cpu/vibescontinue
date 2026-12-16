@@ -805,8 +805,8 @@ try {
   const fearRes = statusEng.playCard('player', 'fr-card', e0.id)
   assert.strictEqual(fearRes.targets[0].damageDealt, 80, 'Fear must reduce outgoing attack damage by -20%')
   assert(
-    statusEng.state.playerDeck.discardPile.some((c) => c.def.id === 'curse-confused'),
-    'Fear must add a Confused Curse to Discard Pile when attacking',
+    statusEng.state.playerDeck.drawPile.some((c) => c.def.id === 'curse-confused'),
+    'Fear must shuffle a Confused Curse into Draw Pile when playing a card',
   )
 
   // Heal Block prevents healing
@@ -2375,6 +2375,92 @@ try {
   )
   assert.strictEqual(ebEng.state.playerBurst.level, 1)
   assert.strictEqual(ebEng.state.playerEnergy, 2, '3 - 1 (card) = 2 Energy (Burst applies next turn)!')
+
+  // 19. Official Origins Mechanics: Bleed (12 HP, no decay if triggered, -1 if not), Vulnerable, Hex, Fear, Weak Shield, Bubble Bomb undispellable
+  const mechTeams = createStarterTeams()
+  for (const u of [...mechTeams.playerTeam, ...mechTeams.enemyTeam]) {
+    u.rune = null; u.charms = []; u.statuses = []; u.hp = 400; u.maxHp = 400; u.shield = 0
+  }
+  const mechEng = new BattleEngine(7777, mechTeams, 'origins')
+  const mP0 = mechEng.state.playerTeam[0]
+  const mE0 = mechEng.state.enemyTeam[0]
+  const mSkill = {
+    id: 'm-skill', name: 'Test Shield', axieClass: 'Plant', partSlot: 'Back',
+    artUrl: '', cost: 0, damage: 0, shield: 50, heal: 0, vfxId: 'plant_cast',
+    targetType: 'self', tags: [], description: 'Gain 50 Shield.',
+  }
+  const mAtk = {
+    id: 'm-atk', name: 'Test Hit', axieClass: 'Beast', partSlot: 'Horn',
+    artUrl: '', cost: 0, damage: 50, shield: 0, heal: 0, vfxId: 'beast_smash',
+    targetType: 'enemy', tags: [], description: 'Deal 50 DMG.',
+  }
+  // Bleed: 12 HP on play, stacks preserved through turn end when triggered
+  addSt(mP0, 'bleed', 3)
+  mechEng.state.playerDeck.hand = [
+    { uid: 'b-1', def: mSkill, ownerAxieId: mP0.id },
+    { uid: 'b-2', def: mSkill, ownerAxieId: mP0.id },
+  ]
+  mechEng.playCard('player', 'b-1', mP0.id)
+  assert.strictEqual(mP0.hp, 388, 'Bleed must deal 12 Pure HP loss on card play')
+  assert.strictEqual(getStatusStacks(mP0, 'bleed'), 3, 'Playing a card must NOT reduce Bleed stacks')
+  mechEng.endTurn('player')
+  assert.strictEqual(getStatusStacks(mP0, 'bleed'), 3, 'Bleed must NOT decay at turn end if Axie lost HP from Bleed')
+  mechEng.endTurn('enemy')
+  // Turn 2: mP0 plays nothing -> Bleed decays by -1 at turn end
+  mechEng.endTurn('player')
+  assert.strictEqual(getStatusStacks(mP0, 'bleed'), 2, 'Bleed must decay -1 at turn end when no Bleed HP loss occurred')
+  mechEng.endTurn('enemy')
+
+  // Vulnerable persists across multiple hits in a turn
+  addSt(mE0, 'vulnerable', 2)
+  mechEng.state.playerDeck.hand = [
+    { uid: 'v-1', def: mAtk, ownerAxieId: mP0.id },
+    { uid: 'v-2', def: mAtk, ownerAxieId: mP0.id },
+  ]
+  const v1 = mechEng.playCard('player', 'v-1', mE0.id)
+  const v2 = mechEng.playCard('player', 'v-2', mE0.id)
+  assert.strictEqual(v1.targets[0].damageDealt, 60)
+  assert.strictEqual(v2.targets[0].damageDealt, 60, 'Vulnerable must persist across all hits in a turn')
+  assert.strictEqual(getStatusStacks(mE0, 'vulnerable'), 2)
+
+  // Hex shuffles Confused into Draw Pile on non-Attack; Fear caps at 6 & triggers on Skill
+  addSt(mP0, 'hex', 1)
+  addSt(mP0, 'fear', 10)
+  assert.strictEqual(getStatusStacks(mP0, 'fear'), 6, 'Fear must cap at 6 stacks')
+  const drawBefore = mechEng.state.playerDeck.drawPile.length
+  mechEng.state.playerDeck.hand = [{ uid: 'hf-1', def: mSkill, ownerAxieId: mP0.id }]
+  mechEng.playCard('player', 'hf-1', mP0.id)
+  assert.strictEqual(getStatusStacks(mP0, 'fear'), 5, 'Fear must decrement by 1 on any card play')
+  assert.strictEqual(mechEng.state.playerDeck.drawPile.length, drawBefore + 2, 'Hex + Fear on Skill must shuffle 2 Confused into Draw Pile')
+
+  // Weak grants -20% Shield; Bubble Bomb is undispellable
+  mP0.shield = 0
+  addSt(mP0, 'weak', 1)
+  mechEng.state.playerDeck.hand = [{ uid: 'w-1', def: mSkill, ownerAxieId: mP0.id }]
+  mechEng.playCard('player', 'w-1', mP0.id)
+  assert.strictEqual(mP0.shield, 40, 'Weak must reduce Shield granted by -20% (50 -> 40)')
+  addSt(mP0, 'bubble_bomb', 2)
+  dispelUnitBuffs(mP0, 5)
+  assert.strictEqual(getStatusStacks(mP0, 'bubble_bomb'), 2, 'Bubble Bomb must be undispellable')
+
+  // 20. All 19 Starter Axie Kits (Origins + Stage 2 + Classic + buildDeckForTeam)
+  const { STARTER_CARD_KITS, getStarterCardsForAxie, buildCardsForCombo: buildComboStarter } = require(path.join(ENG_DIR, 'index.js'))
+  const starterIds = [1, 2, 3, 5, 7, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  for (const sid of starterIds) {
+    assert(STARTER_CARD_KITS[sid], `Missing STARTER_CARD_KITS entry for ${sid}`)
+    const kit = getStarterCardsForAxie(sid, 'origins')
+    assert.strictEqual(kit.length, 6, `Starter ${sid} must have 6 cards`)
+    const slots = new Set(kit.map((c) => c.partSlot))
+    assert.strictEqual(slots.size, 6, `Starter ${sid} must cover all 6 PartSlots`)
+    const s2 = getStarterCardsForAxie(sid, 'origins', { awakened: true })
+    assert(s2.every((c) => c.stage === 2), `Starter ${sid} awakened must upgrade all 6 cards to Stage 2`)
+    const viaCombo = buildComboStarter('Beast', undefined, undefined, undefined, 'origins', undefined, false, sid)
+    assert.strictEqual(viaCombo[0].id, kit[0].id, `buildCardsForCombo must return Starter ${sid} kit`)
+  }
+  const starterDeckUnit = { ...mechTeams.playerTeam[0], starterAxieId: 1 }
+  const starterDeck = buildDeckForTeam([starterDeckUnit], 'origins')
+  assert.strictEqual(starterDeck.length, 6)
+  assert.strictEqual(starterDeck[0].def.name, 'Sparky', 'Buba deck must use Sparky Starter card')
 
   console.log(
     '[test:engine] PASS',

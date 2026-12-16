@@ -1,8 +1,8 @@
 {
   "version": "axie-origins-v1",
   "generatedAt": "2026-12-09T02:02:07.877Z",
-  "totalBytes": 591097514,
-  "fileCount": 1635,
+  "totalBytes": 563197681,
+  "fileCount": 1521,
   "files": [
     {
       "url": "/assets/axie-class-icon/aquatic.png",
@@ -4355,23 +4355,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/aquatic_bite_attack.wav",
-      "bytes": 196320,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/aquatic_cast_attack.wav",
       "bytes": 273202,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_cast_attack.wav",
-      "bytes": 273202,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_cast_hit.wav",
-      "bytes": 195002,
       "category": "sfx"
     },
     {
@@ -4390,23 +4375,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/aquatic_gore_attack.wav",
-      "bytes": 166622,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/aquatic_projectile_attack.wav",
       "bytes": 242776,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_projectile_attack.wav",
-      "bytes": 242776,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_projectile_fly.wav",
-      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -4420,23 +4390,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/aquatic_projectile_hit.wav",
-      "bytes": 238012,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/aquatic_slash_attack.wav",
       "bytes": 261812,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_slash_attack.wav",
-      "bytes": 261812,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_smash_attack.wav",
-      "bytes": 241612,
       "category": "sfx"
     },
     {
@@ -4450,23 +4405,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/aquatic_throw_attack.wav",
-      "bytes": 335502,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/aquatic_throw_fly.wav",
       "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_throw_fly.wav",
-      "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/aquatic_throw_hit.wav",
-      "bytes": 287580,
       "category": "sfx"
     },
     {
@@ -4480,23 +4420,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/beast_bite_attack.wav",
-      "bytes": 151422,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/beast_cast_attack.wav",
       "bytes": 310696,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_cast_attack.wav",
-      "bytes": 310696,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_cast_hit.wav",
-      "bytes": 316806,
       "category": "sfx"
     },
     {
@@ -4515,23 +4440,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/beast_gore_attack.wav",
-      "bytes": 133376,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/beast_projectile_attack.wav",
       "bytes": 183162,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_projectile_attack.wav",
-      "bytes": 183162,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_projectile_fly.wav",
-      "bytes": 210636,
       "category": "sfx"
     },
     {
@@ -4545,23 +4455,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/beast_projectile_hit.wav",
-      "bytes": 116048,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/beast_slash_attack.wav",
       "bytes": 169060,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_slash_attack.wav",
-      "bytes": 169060,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_smash_attack.wav",
-      "bytes": 158226,
       "category": "sfx"
     },
     {
@@ -4575,23 +4470,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/beast_throw_attack.wav",
-      "bytes": 126120,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/beast_throw_fly.wav",
       "bytes": 210636,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_throw_fly.wav",
-      "bytes": 210636,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/beast_throw_hit.wav",
-      "bytes": 197634,
       "category": "sfx"
     },
     {
@@ -4605,23 +4485,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bird_bite_attack.wav",
-      "bytes": 203912,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bird_cast_attack.wav",
       "bytes": 200258,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_cast_attack.wav",
-      "bytes": 200258,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_cast_hit.wav",
-      "bytes": 224102,
       "category": "sfx"
     },
     {
@@ -4640,23 +4505,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bird_gore_attack.wav",
-      "bytes": 154484,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bird_projectile_attack.wav",
       "bytes": 282168,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_projectile_attack.wav",
-      "bytes": 282168,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_projectile_fly.wav",
-      "bytes": 272974,
       "category": "sfx"
     },
     {
@@ -4670,23 +4520,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bird_projectile_hit.wav",
-      "bytes": 205742,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bird_slash_attack.wav",
       "bytes": 190418,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_slash_attack.wav",
-      "bytes": 190418,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_smash_attack.wav",
-      "bytes": 212002,
       "category": "sfx"
     },
     {
@@ -4700,23 +4535,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bird_throw_attack.wav",
-      "bytes": 256004,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bird_throw_fly.wav",
       "bytes": 272974,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_throw_fly.wav",
-      "bytes": 272974,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bird_throw_hit.wav",
-      "bytes": 212672,
       "category": "sfx"
     },
     {
@@ -4735,16 +4555,6 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bubble_bomb.wav",
-      "bytes": 276044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bubble.wav",
-      "bytes": 312044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bubble.wav",
       "bytes": 312044,
       "category": "sfx"
@@ -4760,23 +4570,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bug_bite_attack.wav",
-      "bytes": 177898,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bug_cast_attack.wav",
       "bytes": 78426,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_cast_attack.wav",
-      "bytes": 78426,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_cast_hit.wav",
-      "bytes": 126878,
       "category": "sfx"
     },
     {
@@ -4795,23 +4590,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bug_gore_attack.wav",
-      "bytes": 150828,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bug_projectile_attack.wav",
       "bytes": 115962,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_projectile_attack.wav",
-      "bytes": 115962,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_projectile_fly.wav",
-      "bytes": 93974,
       "category": "sfx"
     },
     {
@@ -4825,23 +4605,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bug_projectile_hit.wav",
-      "bytes": 167006,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bug_slash_attack.wav",
       "bytes": 125480,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_slash_attack.wav",
-      "bytes": 125480,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_smash_attack.wav",
-      "bytes": 203894,
       "category": "sfx"
     },
     {
@@ -4855,23 +4620,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/bug_throw_attack.wav",
-      "bytes": 221070,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/bug_throw_fly.wav",
       "bytes": 93974,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_throw_fly.wav",
-      "bytes": 93974,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/bug_throw_hit.wav",
-      "bytes": 178174,
       "category": "sfx"
     },
     {
@@ -4885,23 +4635,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/cleanse.wav",
-      "bytes": 312044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/cleanser.wav",
       "bytes": 288044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/cleanser.wav",
-      "bytes": 288044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/cure.wav",
-      "bytes": 432044,
       "category": "sfx"
     },
     {
@@ -4920,23 +4655,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dawn_bite_attack.wav",
-      "bytes": 172218,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dawn_cast_attack.wav",
       "bytes": 219176,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_cast_attack.wav",
-      "bytes": 219176,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_cast_hit.wav",
-      "bytes": 133088,
       "category": "sfx"
     },
     {
@@ -4955,23 +4675,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dawn_gore_attack.wav",
-      "bytes": 156566,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dawn_projectile_attack.wav",
       "bytes": 211350,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_projectile_attack.wav",
-      "bytes": 211350,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_projectile_fly.wav",
-      "bytes": 210634,
       "category": "sfx"
     },
     {
@@ -4985,23 +4690,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dawn_projectile_hit.wav",
-      "bytes": 152654,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dawn_slash_attack.wav",
       "bytes": 172218,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_slash_attack.wav",
-      "bytes": 172218,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_smash_attack.wav",
-      "bytes": 191784,
       "category": "sfx"
     },
     {
@@ -5015,23 +4705,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dawn_throw_attack.wav",
-      "bytes": 172218,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dawn_throw_fly.wav",
       "bytes": 210634,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_throw_fly.wav",
-      "bytes": 210634,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dawn_throw_hit.wav",
-      "bytes": 191784,
       "category": "sfx"
     },
     {
@@ -5060,23 +4735,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dispel.wav",
-      "bytes": 258044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/doubt.wav",
       "bytes": 156044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/doubt.wav",
-      "bytes": 156044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/drain.wav",
-      "bytes": 384044,
       "category": "sfx"
     },
     {
@@ -5090,23 +4750,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dusk_bite_attack.wav",
-      "bytes": 156566,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dusk_cast_attack.wav",
       "bytes": 197654,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_cast_attack.wav",
-      "bytes": 197654,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_cast_hit.wav",
-      "bytes": 242654,
       "category": "sfx"
     },
     {
@@ -5125,23 +4770,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dusk_gore_attack.wav",
-      "bytes": 250480,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dusk_projectile_attack.wav",
       "bytes": 324834,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_projectile_attack.wav",
-      "bytes": 324834,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_projectile_fly.wav",
-      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -5155,23 +4785,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dusk_projectile_hit.wav",
-      "bytes": 180044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dusk_slash_attack.wav",
       "bytes": 140914,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_slash_attack.wav",
-      "bytes": 140914,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_smash_attack.wav",
-      "bytes": 231178,
       "category": "sfx"
     },
     {
@@ -5185,23 +4800,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/dusk_throw_attack.wav",
-      "bytes": 225592,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/dusk_throw_fly.wav",
       "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_throw_fly.wav",
-      "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/dusk_throw_hit.wav",
-      "bytes": 172218,
       "category": "sfx"
     },
     {
@@ -5215,23 +4815,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/fear.wav",
-      "bytes": 324044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/feather.wav",
       "bytes": 336044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/feather.wav",
-      "bytes": 336044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/heal_block.wav",
-      "bytes": 372044,
       "category": "sfx"
     },
     {
@@ -5245,23 +4830,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/heal.wav",
-      "bytes": 384044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/hex.wav",
       "bytes": 396044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/hex.wav",
-      "bytes": 396044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/leaf.wav",
-      "bytes": 288044,
       "category": "sfx"
     },
     {
@@ -5275,23 +4845,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/mech_bite_attack.wav",
-      "bytes": 148740,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/mech_cast_attack.wav",
       "bytes": 258306,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_cast_attack.wav",
-      "bytes": 258306,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_cast_hit.wav",
-      "bytes": 137002,
       "category": "sfx"
     },
     {
@@ -5310,23 +4865,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/mech_gore_attack.wav",
-      "bytes": 160480,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/mech_projectile_attack.wav",
       "bytes": 273958,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_projectile_attack.wav",
-      "bytes": 273958,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_projectile_fly.wav",
-      "bytes": 143952,
       "category": "sfx"
     },
     {
@@ -5340,23 +4880,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/mech_projectile_hit.wav",
-      "bytes": 180044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/mech_slash_attack.wav",
       "bytes": 152654,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_slash_attack.wav",
-      "bytes": 152654,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_smash_attack.wav",
-      "bytes": 168306,
       "category": "sfx"
     },
     {
@@ -5370,23 +4895,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/mech_throw_attack.wav",
-      "bytes": 199356,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/mech_throw_fly.wav",
       "bytes": 143952,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_throw_fly.wav",
-      "bytes": 143952,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/mech_throw_hit.wav",
-      "bytes": 168306,
       "category": "sfx"
     },
     {
@@ -5405,23 +4915,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/plant_bite_attack.wav",
-      "bytes": 182002,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/plant_cast_attack.wav",
       "bytes": 142872,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_cast_attack.wav",
-      "bytes": 142872,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_cast_hit.wav",
-      "bytes": 156566,
       "category": "sfx"
     },
     {
@@ -5440,23 +4935,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/plant_gore_attack.wav",
-      "bytes": 140914,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/plant_projectile_attack.wav",
       "bytes": 191784,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_projectile_attack.wav",
-      "bytes": 191784,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_projectile_fly.wav",
-      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -5470,23 +4950,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/plant_projectile_hit.wav",
-      "bytes": 150698,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/plant_slash_attack.wav",
       "bytes": 203524,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_slash_attack.wav",
-      "bytes": 203524,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_smash_attack.wav",
-      "bytes": 146784,
       "category": "sfx"
     },
     {
@@ -5500,23 +4965,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/plant_throw_attack.wav",
-      "bytes": 187872,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/plant_throw_fly.wav",
       "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_throw_fly.wav",
-      "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/plant_throw_hit.wav",
-      "bytes": 180044,
       "category": "sfx"
     },
     {
@@ -5535,23 +4985,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/power_awaken.wav",
-      "bytes": 312044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/power_gain.wav",
       "bytes": 312044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/power_gain.wav",
-      "bytes": 312044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reflect_damage.wav",
-      "bytes": 264044,
       "category": "sfx"
     },
     {
@@ -5565,23 +5000,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/reptile_bite_attack.wav",
-      "bytes": 156566,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/reptile_cast_attack.wav",
       "bytes": 225044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_cast_attack.wav",
-      "bytes": 225044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_cast_hit.wav",
-      "bytes": 195266,
       "category": "sfx"
     },
     {
@@ -5600,23 +5020,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/reptile_gore_attack.wav",
-      "bytes": 140914,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/reptile_projectile_attack.wav",
       "bytes": 219176,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_projectile_attack.wav",
-      "bytes": 219176,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_projectile_fly.wav",
-      "bytes": 339792,
       "category": "sfx"
     },
     {
@@ -5630,23 +5035,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/reptile_projectile_hit.wav",
-      "bytes": 180104,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/reptile_slash_attack.wav",
       "bytes": 180044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_slash_attack.wav",
-      "bytes": 180044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_smash_attack.wav",
-      "bytes": 197654,
       "category": "sfx"
     },
     {
@@ -5660,23 +5050,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/reptile_throw_attack.wav",
-      "bytes": 324834,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/reptile_throw_fly.wav",
       "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_throw_fly.wav",
-      "bytes": 339792,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/reptile_throw_hit.wav",
-      "bytes": 156566,
       "category": "sfx"
     },
     {
@@ -5695,11 +5070,6 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/shield.wav",
-      "bytes": 324044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/silent.wav",
       "bytes": 305642,
       "category": "sfx"
@@ -5707,16 +5077,6 @@
     {
       "url": "/assets/sfx/sleep.wav",
       "bytes": 438044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/sleep.wav",
-      "bytes": 438044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/stunned.wav",
-      "bytes": 312044,
       "category": "sfx"
     },
     {
@@ -5740,18 +5100,8 @@
       "category": "sfx"
     },
     {
-      "url": "/assets/sfx/taunt.wav",
-      "bytes": 396044,
-      "category": "sfx"
-    },
-    {
       "url": "/assets/sfx/vunerable.wav",
       "bytes": 240044,
-      "category": "sfx"
-    },
-    {
-      "url": "/assets/sfx/weak.wav",
-      "bytes": 312044,
       "category": "sfx"
     },
     {
@@ -8178,6 +7528,86 @@
       "url": "/assets/vfx/weak/clip.json",
       "bytes": 1171,
       "category": "vfx"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_01.webp",
+      "bytes": 31400,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_02.webp",
+      "bytes": 66256,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_03.webp",
+      "bytes": 68502,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_04.webp",
+      "bytes": 70436,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_05.webp",
+      "bytes": 49904,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_06.webp",
+      "bytes": 46650,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_07.webp",
+      "bytes": 93166,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_08.webp",
+      "bytes": 85496,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_09.webp",
+      "bytes": 59460,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/backgrounds/stages/stage_10.webp",
+      "bytes": 67248,
+      "category": "backgrounds"
+    },
+    {
+      "url": "/assets/ui/btn-gold.webp",
+      "bytes": 4330,
+      "category": "ui"
+    },
+    {
+      "url": "/assets/ui/btn-wood.webp",
+      "bytes": 734,
+      "category": "ui"
+    },
+    {
+      "url": "/assets/ui/btn-danger.webp",
+      "bytes": 3716,
+      "category": "ui"
+    },
+    {
+      "url": "/assets/ui/panel-frame.webp",
+      "bytes": 2300,
+      "category": "ui"
+    },
+    {
+      "url": "/assets/icons/icon-192.png",
+      "bytes": 87749,
+      "category": "icons"
+    },
+    {
+      "url": "/assets/icons/icon-512.png",
+      "bytes": 524402,
+      "category": "icons"
     }
   ]
 }

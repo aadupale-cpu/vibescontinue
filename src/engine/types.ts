@@ -383,6 +383,7 @@ export interface AxieUnit {
   furyActive?: boolean
   furyDrewThisTurn?: boolean
   featherDescendUsedThisTurn?: boolean
+  bleedTriggeredThisTurn?: boolean
   spikeDmgAccumulator?: number
   littleOwlBonusHits?: number
   turnipRocket?: { turns: number; dmg: number }

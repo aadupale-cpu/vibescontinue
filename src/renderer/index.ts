@@ -1,5 +1,12 @@
 export { ArenaStage, type LayerMode } from './arenaStage'
 export {
+  AnimatedStageBackdrop,
+  STAGE_BACKGROUNDS,
+  getStageFileForTowerFloor,
+  resolveStageNumFromFile,
+  type StageBgEntry,
+} from './animatedStageBg'
+export {
   AdditiveAtlas,
   playToxicBubbleBurstOnPixi,
   type Anchors,

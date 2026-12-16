@@ -65,10 +65,14 @@ export function computeArchetypeBonusDamage(
 export function triggerBleedOnCardPlay(unit: AxieUnit): number {
   const bleed = getStacks(unit, 'bleed')
   if (bleed <= 0 || unit.hp <= 0) return 0
-  const dmg = 15
+  const prevHp = unit.hp
+  const dmg = 12
   unit.hp = Math.max(0, unit.hp - dmg)
-  decayUnitStatus(unit, 'bleed', 1)
-  return dmg
+  const lost = prevHp - unit.hp
+  if (lost > 0) {
+    unit.bleedTriggeredThisTurn = true
+  }
+  return lost
 }
 
 export function tryTriggerFuryForm(

@@ -78,6 +78,7 @@ import {
 import { createAxieSpineFromCombo, createStarterDisplay, IDLE, playAnim } from '../renderer'
 import { TamagotchiArcade } from './TamagotchiMinigames'
 import { CareerGoalsStore } from '../meta/careerGoals'
+import { GameIcon } from './gamePrimitives'
 import { CareerGoalsModal } from './CareerGoalsModal'
 import { renderGeneScannerHtml } from './geneScannerPanel'
 import {
@@ -87,7 +88,7 @@ import {
 } from './sanctuaryDecor'
 
 const FLOAT_STYLE = new TextStyle({
-  fontFamily: 'Inter, system-ui, sans-serif',
+  fontFamily: 'Nunito, Fredoka, system-ui, sans-serif',
   fontSize: 16,
   fontWeight: '800',
   fill: '#f43f5e',
@@ -133,6 +134,7 @@ export class SanctuaryView {
   private hatchPreviewApp: Application | null = null
   private equipTab: 'evo' | 'genes' = 'evo'
   private careerGoals = new CareerGoalsStore()
+  private lastMainSelectSig = ''
   private careerGoalsModal!: CareerGoalsModal
 
   destroy() {
@@ -221,10 +223,10 @@ export class SanctuaryView {
             <button type="button" id="sanc-claim-btn" class="glossy-btn is-play">Claim 0 🌙</button>
           </div>
           <div class="sanc-top-actions">
-            <select id="sanc-main-select" class="wood-pill" title="Select Main Sanctuary Axie"></select>
+            <select id="sanc-main-select" class="hidden" aria-hidden="true" title="Select Main Sanctuary Axie"></select>
             <button type="button" id="sanc-slots-btn" class="wood-pill">Biomes (2/9)</button>
             <button type="button" id="sanc-missions-btn" class="wood-pill">Missions</button>
-            <button type="button" id="sanc-goals-btn" class="wood-pill wood-pill-gold">🎯 Goals</button>
+            <button type="button" id="sanc-goals-btn" class="wood-pill wood-pill-gold">${GameIcon('target', 13)} Goals</button>
           </div>
         </div>
 
@@ -257,12 +259,13 @@ export class SanctuaryView {
         <div class="tama-controls">
           <div class="tama-dpad-decor" aria-hidden="true">✚</div>
           <div class="tama-dock-btns">
-            <button type="button" id="sanc-feed-btn" class="glossy-btn">🍎 Feed</button>
-            <button type="button" id="sanc-pet-btn" class="glossy-btn">💖 Pet</button>
-            <button type="button" id="sanc-rest-btn" class="wood-pill">✨ Nap</button>
-            <button type="button" id="sanc-decor-btn" class="wood-pill">🪴 Decorate</button>
-            <button type="button" id="sanc-equip-btn" class="glossy-btn">★ Evolve</button>
-            <button type="button" id="sanc-games-btn" class="glossy-btn is-play">🎮 Games</button>
+            <button type="button" id="sanc-feed-btn" class="glossy-btn">${GameIcon('apple', 14)} Feed</button>
+            <button type="button" id="sanc-pet-btn" class="glossy-btn">${GameIcon('heart', 14)} Pet</button>
+            <button type="button" id="sanc-rest-btn" class="wood-pill">${GameIcon('sparkles', 14)} Nap</button>
+            <button type="button" id="sanc-care-open-btn" class="wood-pill">${GameIcon('dna', 14)} Care</button>
+            <button type="button" id="sanc-decor-btn" class="wood-pill">${GameIcon('leaf', 14)} Decor</button>
+            <button type="button" id="sanc-equip-btn" class="glossy-btn">${GameIcon('star', 14)} Evolve</button>
+            <button type="button" id="sanc-games-btn" class="glossy-btn is-play">${GameIcon('gamepad', 14)} Arcade</button>
           </div>
           <div class="tama-ab-decor">
             <button type="button" id="tama-btn-a" class="tama-ab-btn" title="Open Minigames">A</button>
@@ -295,13 +298,16 @@ export class SanctuaryView {
           <div id="sanc-decor-grid" class="sanc-decor-grid"></div>
         </section>
 
-        <section class="sanc-cards-section">
-          <div class="sanc-cards-head">
-            <strong id="sanc-cards-title">🐾 Lunacian Meadow Axies · Bond &amp; Evolution</strong>
-            <small id="sanc-rate-summary">0.67 🌙/hr per happy Axie (up to 6.0 🌙/hr across 9 Axies) · +10% Bond in matching Biome</small>
+        <div id="sanc-care-sheet" class="pile-modal hidden">
+          <div class="wood-modal-card">
+            <div class="pile-modal-head">
+              <h3 id="sanc-cards-title">Lunacian Meadow Axies · Bond &amp; Care</h3>
+              <button type="button" id="sanc-care-close" class="wood-pill">Close</button>
+            </div>
+            <small id="sanc-rate-summary">0.67 🌙/hr per happy Axie · +10% Bond in matching Biome</small>
+            <div id="sanc-axie-cards" class="sanc-axie-cards" style="max-height:58dvh;overflow-y:auto"></div>
           </div>
-          <div id="sanc-axie-cards" class="sanc-axie-cards"></div>
-        </section>
+        </div>
 
         <div id="sanc-slots-modal" class="pile-modal hidden">
           <div class="wood-modal-card">
@@ -474,6 +480,12 @@ export class SanctuaryView {
       this.q('#sanc-missions-modal').classList.add('hidden')
     })
 
+    this.q('#sanc-care-open-btn').addEventListener('click', () => {
+      this.q('#sanc-care-sheet').classList.remove('hidden')
+    })
+    this.q('#sanc-care-close').addEventListener('click', () => {
+      this.q('#sanc-care-sheet').classList.add('hidden')
+    })
     this.q('#sanc-goals-btn').addEventListener('click', () => {
       this.careerGoalsModal.open()
     })
@@ -517,6 +529,7 @@ export class SanctuaryView {
     const toggleDecorate = (force?: boolean) => {
       this.decorateMode = typeof force === 'boolean' ? force : !this.decorateMode
       this.decorLayer.setDecorateMode(this.decorateMode)
+      this.q('.tama-shell').classList.toggle('is-decorating', this.decorateMode)
       this.q('#sanc-decor-drawer').classList.toggle('hidden', !this.decorateMode)
       this.q('#sanc-decor-btn').classList.toggle('is-active-decor', this.decorateMode)
       if (!this.decorateMode) {
@@ -524,6 +537,7 @@ export class SanctuaryView {
       } else {
         this.renderDecorDrawer()
       }
+      requestAnimationFrame(() => this.resizeNow())
     }
     this.q('#sanc-decor-btn').addEventListener('click', () => toggleDecorate())
     this.q('#sanc-decor-done').addEventListener('click', () => toggleDecorate(false))
@@ -1300,8 +1314,13 @@ export class SanctuaryView {
       return
     }
     const w = Math.max(240, this.host.clientWidth || 360)
-    const clampedX = Math.max(92, Math.min(w - 92, pos.x))
-    const clampedY = Math.max(28, pos.y - 68)
+    const h = Math.max(180, this.host.clientHeight || 260)
+    const clampedX = Math.max(96, Math.min(w - 96, pos.x))
+    const placeBelow = pos.y < 86
+    const clampedY = placeBelow
+      ? Math.min(h - 40, pos.y + 42)
+      : Math.max(40, pos.y - 54)
+    toolbar.classList.toggle('is-below', placeBelow)
     toolbar.style.left = `${clampedX}px`
     toolbar.style.top = `${clampedY}px`
     toolbar.classList.remove('hidden')
@@ -1763,7 +1782,7 @@ export class SanctuaryView {
     const accUnlocked = hasUnlockedNightmareAccessories(rec, sandbox)
 
     const hpInfo = computeOriginsAxieHp(rec)
-    const s1Cards = buildCardsForCombo(rec.axieClass, rec.combo, rec.morph, undefined, 'origins', rec.morphs, false)
+    const s1Cards = buildCardsForCombo(rec.axieClass, rec.combo, rec.morph, undefined, 'origins', rec.morphs, false, rec.starterAxieId)
     const s2Cards = buildCardsForCombo(
       rec.axieClass,
       rec.combo,
@@ -1772,6 +1791,7 @@ export class SanctuaryView {
       'origins',
       rec.morphs,
       false,
+      rec.starterAxieId,
     )
     const fmtEvoDiff = (slotIdx: number, isS2: boolean) => {
       const c1 = s1Cards[slotIdx]
@@ -2442,14 +2462,27 @@ export class SanctuaryView {
     const totalSlots = this.sanctuary.getTotalUnlockedSlots(sandbox)
     const deployedCount = this.sanctuary.getAllDeployedAxieIds(sandbox).length
     const mainId = this.sanctuary.getMainAxieId()
+    const mainVal = mainId ?? ''
     const select = this.q<HTMLSelectElement>('#sanc-main-select')
     const allOwned = this.roster.list()
-    select.innerHTML = allOwned
-      .map((r) => {
-        const lv = this.sanctuary.getBondLevel(r.id)
-        return `<option value="${r.id}" ${r.id === mainId ? 'selected' : ''}>⭐ Main: ${r.name} (Lv ${lv})</option>`
-      })
-      .join('')
+    const sig =
+      allOwned.map((r) => `${r.id}:${r.name}:${this.sanctuary.getBondLevel(r.id)}`).join('|') +
+      '|' +
+      mainVal
+    if (document.activeElement === select || sig === this.lastMainSelectSig) {
+      if (document.activeElement !== select && select.value !== mainVal) {
+        select.value = mainVal
+      }
+    } else {
+      this.lastMainSelectSig = sig
+      select.innerHTML = allOwned
+        .map((r) => {
+          const lv = this.sanctuary.getBondLevel(r.id)
+          return `<option value="${r.id}" ${r.id === mainVal ? 'selected' : ''}>⭐ Main: ${r.name} (Lv ${lv})</option>`
+        })
+        .join('')
+      select.value = mainVal
+    }
     this.q('#sanc-slots-btn').textContent = `Biomes (${deployedCount}/${totalSlots})`
     this.q('#sanc-harvest-meta').textContent =
       `${preview.ratePerHour} 🌙/hr (${preview.axieCount} Axies) · ${preview.elapsedHours}h/12h · +${preview.totalClaimableBondXp} XP`

@@ -34,7 +34,6 @@ export const TURN_DECAY_STATUS_IDS: readonly StatusId[] = [
   'fragile',
   'doubt',
   'heal_block',
-  'bleed',
   'death_mark',
   'hex',
   'fear',
@@ -87,6 +86,7 @@ export const STATUS_METADATA: Record<StatusId, StatusMetadataEntry> = {
     name: 'Bubble Bomb',
     iconFile: 'buff_bubble_bomb.png',
     kind: 'buff',
+    undispellable: true,
     describe: (s, u) => {
       const per = u?.rune?.id === 'bombshell-maker' ? 35 : 20
       return `Next Attack detonates all bombs for ${s * per} AoE DMG to all enemies.`
@@ -104,6 +104,7 @@ export const STATUS_METADATA: Record<StatusId, StatusMetadataEntry> = {
     iconFile: 'counter_feather_dmg.png',
     kind: 'buff',
     maxStacks: MAX_ORANGE_FEATHER_STACKS,
+    undispellable: true,
     describe: (s) => `+${s} bonus Attack DMG on all attacks (resets if Base Feather hits 0).`,
   },
   leaf: {
@@ -147,14 +148,15 @@ export const STATUS_METADATA: Record<StatusId, StatusMetadataEntry> = {
     iconFile: 'debuff_bleed.png',
     kind: 'debuff',
     isTurnBased: true,
-    describe: () => 'Takes 15 Pure HP loss whenever this Axie plays a card.',
+    describe: () =>
+      'Lose 12 HP whenever this Axie plays a card. At end of turn, if this Axie did not lose HP from Bleed, -1 Bleed.',
   },
   weak: {
     name: 'Weak',
     iconFile: 'debuff_weak.png',
     kind: 'debuff',
     isTurnBased: true,
-    describe: () => 'Deals -20% Attack DMG.',
+    describe: () => 'Deals -20% Attack DMG and grants -20% Shield.',
   },
   vulnerable: {
     name: 'Vulnerable',
@@ -202,15 +204,17 @@ export const STATUS_METADATA: Record<StatusId, StatusMetadataEntry> = {
     name: 'Fear',
     iconFile: 'debuff_fear.png',
     kind: 'debuff',
+    maxStacks: 6,
     isTurnBased: true,
-    describe: () => '-20% Attack DMG and adds a Confused Curse on attack.',
+    describe: () =>
+      '-20% Attack DMG. Whenever this Axie plays a card, shuffle 1 Confused into Draw Pile, then -1 Fear.',
   },
   hex: {
     name: 'Hex',
     iconFile: 'debuff_hex.png',
     kind: 'debuff',
     isTurnBased: true,
-    describe: () => 'Cursed aura; decays at end of turn.',
+    describe: () => 'Whenever this Axie plays a non-Attack card, shuffle 1 Confused into Draw Pile.',
   },
   death_mark: {
     name: 'Death Mark',
@@ -787,6 +791,10 @@ export function tickTurnEndStatuses(
     if (hadMeditate > 0 && getStatusStacks(unit, 'meditate') === 0) {
       onMeditateExpire?.(unit)
     }
+    if (getStatusStacks(unit, 'bleed') > 0 && !unit.bleedTriggeredThisTurn) {
+      decayStatus(unit, 'bleed', 1)
+    }
+    unit.bleedTriggeredThisTurn = false
     if (isInFuryForm(unit)) {
       removeStatus(unit, 'fury')
     }

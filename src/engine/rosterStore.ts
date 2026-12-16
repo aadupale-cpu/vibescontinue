@@ -3,6 +3,7 @@ import { getAxieCollectibleTier } from '../data/collectibles'
 import { ensureAxieGenes } from '../systems/genetics'
 import { buildClassicCardsForAxie } from './cardsClassic'
 import { buildOriginsCardsForAxie, ORIGINS_SLOTS } from './cardsOrigins'
+import { getStarterCardsForAxie } from './starterCards'
 import { getCharmById, getRuneById } from './runesCharms'
 import type {
   AxieClass,
@@ -116,7 +117,17 @@ export function buildCardsForCombo(
   ruleset: BattleRuleset = 'origins',
   morphs?: CustomAxieRecord['morphs'],
   awakened?: boolean,
+  starterAxieId?: number,
 ): CardDef[] {
+  if (starterAxieId != null) {
+    const starterCards = getStarterCardsForAxie(starterAxieId, ruleset, {
+      partStages,
+      awakened,
+      morph,
+      morphs,
+    })
+    if (starterCards) return starterCards
+  }
   if (ruleset === 'classic') {
     return buildClassicCardsForAxie(axieClass, combo)
   }
@@ -129,8 +140,18 @@ export function buildDeckForTeam(
 ): Array<{ ownerAxieId: string; def: CardDef }> {
   const deck: Array<{ ownerAxieId: string; def: CardDef }> = []
   for (const unit of team) {
+    const starterCards =
+      unit.starterAxieId != null
+        ? getStarterCardsForAxie(unit.starterAxieId, ruleset, {
+            partStages: unit.partStages,
+            awakened: unit.awakened,
+            morph: unit.morph,
+            morphs: unit.morphs,
+          })
+        : null
     const cards =
-      ruleset === 'classic'
+      starterCards ??
+      (ruleset === 'classic'
         ? buildClassicCardsForAxie(unit.axieClass, unit.combo)
         : buildOriginsCardsForAxie(
             unit.axieClass,
@@ -139,7 +160,7 @@ export function buildDeckForTeam(
             unit.partStages,
             unit.morphs,
             unit.awakened,
-          )
+          ))
     for (const def of cards) {
       deck.push({ ownerAxieId: unit.id, def })
     }

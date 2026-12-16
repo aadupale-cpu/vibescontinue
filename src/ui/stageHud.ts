@@ -49,6 +49,16 @@ export type HudElements = {
 }
 
 export const ARENA_BACKGROUNDS = [
+  { label: 'Stage 1 · Sunlit Meadow', file: 'stages/stage_01.webp' },
+  { label: 'Stage 2 · Emerald Forest', file: 'stages/stage_02.webp' },
+  { label: 'Stage 3 · Tidepool Reef', file: 'stages/stage_03.webp' },
+  { label: 'Stage 4 · Autumn Shrine', file: 'stages/stage_04.webp' },
+  { label: 'Stage 5 · Lava Caldera', file: 'stages/stage_05.webp' },
+  { label: 'Stage 6 · Crystal Cavern', file: 'stages/stage_06.webp' },
+  { label: 'Stage 7 · Sky Sanctuary', file: 'stages/stage_07.webp' },
+  { label: 'Stage 8 · Moonlit Sakura', file: 'stages/stage_08.webp' },
+  { label: 'Stage 9 · Frostpeak Ridge', file: 'stages/stage_09.webp' },
+  { label: 'Stage 10 · Crimson Eclipse', file: 'stages/stage_10.webp' },
   { label: 'Aquatic Arena', file: 'class/bg-aquatic.jpg' },
   { label: 'Beast Arena', file: 'class/bg-beast.jpg' },
   { label: 'Bird Arena', file: 'class/bg-bird.jpg' },
@@ -91,7 +101,7 @@ export class StageHud {
       <main id="tab-battle" class="main-shell">
         <section class="stage-col">
           <div class="arena-card">
-            <img id="arena-bg" class="arena-bg" src="/backgrounds/class/bg-aquatic.jpg" alt="Origins Arena" />
+            <img id="arena-bg" class="arena-bg" src="/assets/backgrounds/stages/stage_01.webp" alt="Origins Arena" />
             <div id="pixi-host" class="arena-layer"></div>
             <canvas id="vfx-overlay" class="arena-layer arena-overlay"></canvas>
 
@@ -358,9 +368,9 @@ export class StageHud {
     this.els.turnPill.textContent = `Turn ${s.turn} · ${phaseLabel}`
 
     this.els.bloodmoonBanner.classList.toggle('hidden', !s.bloodmoon.active)
-    this.els.bloodmoonBanner.textContent = `BLOODMOON CURSE ACTIVE (Turn ${s.turn}) — -${s.bloodmoon.damagePerTurn} HP to all Axies!`
+    this.els.bloodmoonBanner.textContent = `BLOODMOON CURSE ACTIVE (Turn ${s.turn}) — -${s.bloodmoon.damagePerTurn}% Max HP to all Axies!`
     this.els.bloodmoonPill.textContent = s.bloodmoon.active
-      ? `BLOODMOON -${s.bloodmoon.damagePerTurn} HP`
+      ? `BLOODMOON -${s.bloodmoon.damagePerTurn}% HP`
       : `Bloodmoon T${s.bloodmoon.startsAtTurn}`
     this.els.bloodmoonPill.classList.toggle('is-danger', s.bloodmoon.active)
 

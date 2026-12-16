@@ -16,6 +16,7 @@ import type { GachaStore } from '../meta'
 import type { GameMode } from '../net'
 import { BGM_TRACKS, createAxieSpineFromCombo, createStarterDisplay, IDLE, playAnim } from '../renderer'
 import { ARENA_BACKGROUNDS } from './stageHud'
+import { GameIcon } from './gamePrimitives'
 
 export class LobbyView {
   private app: Application
@@ -34,6 +35,8 @@ export class LobbyView {
   private settingsModal!: HTMLElement
   private selectedArenaFile = ARENA_BACKGROUNDS[0].file
   private selectedRuleset: BattleRuleset = 'origins'
+  private selectedArenaIdx = 0
+  private selectedBgmIdx = 0
   private playFormationSwapIdx: 0 | 1 | 2 | null = null
 
   onPlay?: (arenaFile?: string, ruleset?: BattleRuleset) => void
@@ -85,71 +88,69 @@ export class LobbyView {
   }
 
   private template(): string {
+    const curArena = ARENA_BACKGROUNDS[this.selectedArenaIdx] ?? ARENA_BACKGROUNDS[0]
+    const curBgm = BGM_TRACKS[this.selectedBgmIdx] ?? BGM_TRACKS[0]
     return `
       <div class="lobby-screen">
-        <img class="lobby-bg" src="${assetUrl('/backgrounds/class/bg-plant.jpg')}" alt="Lunacia Meadow" />
+        <img class="lobby-bg" src="${assetUrl('/backgrounds/stages/stage_01.webp')}" alt="Lunacia Meadow" />
         <div id="lobby-pixi-host" class="lobby-pixi-host"></div>
 
-        <header class="lobby-topbar">
-          <div class="lobby-crest">
-            <img src="${assetUrl('/assets/axie-class-icon/hidden_2.png')}" class="crest-ico" alt="" />
-            <div>
-              <strong>AXIE INFINITY: ORIGINS</strong>
-              <small id="lobby-mode-badge">Solo vs AI</small>
-            </div>
+        <header class="lobby-hud-top">
+          <div class="lobby-hud-left">
+            <button type="button" id="lobby-profile-btn" class="lobby-profile-pill" title="Switch or Create Save Profile">
+              ${GameIcon('crown', 18)}
+              <div class="lobby-profile-meta">
+                <strong id="lobby-profile-name">Profile</strong>
+                <small id="lobby-mode-badge">Solo vs AI</small>
+              </div>
+            </button>
+            <span id="lobby-sandbox-badge" class="g-badge g-badge-gold hidden">${GameIcon('gear', 13)}<span>SANDBOX</span></span>
           </div>
 
-          <div class="lobby-mode-pills">
-            <button type="button" class="wood-pill is-active" data-mode="solo-ai">Solo</button>
-            <button type="button" class="wood-pill" data-mode="pass-and-play">2P Pass</button>
-            <button type="button" class="wood-pill" data-mode="lan-p2p">LAN P2P</button>
-          </div>
-
-          <div class="lobby-resources">
-            <span id="lobby-sandbox-badge" class="res-pill hidden">🛠️ SANDBOX</span>
-            <span id="lobby-shards" class="res-pill">🌙 300</span>
-            <span id="lobby-tickets" class="res-pill">🎫 2</span>
-            <button type="button" id="lobby-save-btn" class="wood-pill save-btn-pill" title="Save all Axies &amp; Progress">💾 Save</button>
-            <button type="button" id="lobby-profile-btn" class="wood-pill" title="Switch or Create Save Profile">👤 Profile</button>
-            <button type="button" id="lobby-settings-btn" class="wood-pill" title="Audio & Settings">⚙️</button>
+          <div class="lobby-hud-right">
+            <span id="lobby-shards" class="g-badge">${GameIcon('moonshard', 15)}<span>300</span></span>
+            <span id="lobby-tickets" class="g-badge">${GameIcon('ticket', 15)}<span>2</span></span>
+            <button type="button" id="lobby-save-btn" class="g-btn g-btn-gold g-btn-sm save-btn-pill" title="Save all Axies &amp; Progress">${GameIcon('save', 15)}</button>
+            <button type="button" id="lobby-settings-btn" class="g-btn g-btn-glass g-btn-sm" title="Audio &amp; Settings">${GameIcon('gear', 15)}</button>
           </div>
         </header>
 
-        <nav class="lobby-rail" aria-label="Game Menu">
-          <button type="button" class="rail-btn" id="lobby-btn-lab">
-            <img src="${assetUrl('/assets/axie-class-icon/beast.png')}" alt="" />
-            <span>Axies / Lab</span>
+        <nav class="lobby-side-rail" aria-label="Quick Menu">
+          <button type="button" class="lobby-rail-item" id="lobby-btn-shop">
+            <div class="lobby-rail-circle">${GameIcon('shop', 20)}</div>
+            <span>Shop</span>
           </button>
-          <button type="button" class="rail-btn" id="lobby-btn-teams">
-            <img src="${assetUrl('/assets/axie-class-icon/aquatic.png')}" alt="" />
-            <span>Teams</span>
+          <button type="button" class="lobby-rail-item" id="lobby-btn-codex">
+            <div class="lobby-rail-circle">${GameIcon('book', 20)}</div>
+            <span>Codex</span>
           </button>
-          <button type="button" class="rail-btn" id="lobby-btn-codex">
-            <img src="${assetUrl('/assets/status-icons/rune_neutral_hybrid_1.png')}" alt="" />
-            <span>Runes &amp; Charms</span>
+          <button type="button" class="lobby-rail-item" id="lobby-btn-sanctuary">
+            <div class="lobby-rail-circle">${GameIcon('leaf', 20)}</div>
+            <span>Sanctuary</span>
           </button>
-          <button type="button" class="rail-btn" id="lobby-btn-adventure">
-            <img src="${assetUrl('/assets/pve/intents/AttackMelee.png')}" alt="" />
-            <span>🗺️ Adventure</span>
-          </button>
-          <button type="button" class="rail-btn" id="lobby-btn-sanctuary">
-            <img src="${assetUrl('/assets/axie-class-icon/plant.png')}" alt="" />
-            <span>🌿 Sanctuary</span>
-          </button>
-          <button type="button" class="rail-btn" id="lobby-btn-shop">
-            <img src="${assetUrl('/assets/axie-class-icon/bird.png')}" alt="" />
-            <span>🏪 Shop</span>
-          </button>
-          <button type="button" class="rail-btn" id="lobby-btn-gacha">
-            <img src="${assetUrl('/assets/axie-class-icon/hidden_1.png')}" alt="" />
-            <span>Summon Altar</span>
+          <button type="button" class="lobby-rail-item" id="lobby-btn-gacha">
+            <div class="lobby-rail-circle">${GameIcon('egg', 20)}</div>
+            <span>Summon</span>
           </button>
         </nav>
 
-        <div class="lobby-cta-dock">
-          <button type="button" id="lobby-boss-btn" class="glossy-btn is-crimson">Chimera Boss</button>
-          <button type="button" id="lobby-play-btn" class="glossy-btn is-play">PLAY</button>
-        </div>
+        <footer class="lobby-bottom-dock">
+          <div class="lobby-nav-group">
+            <button type="button" class="g-btn g-btn-wood" id="lobby-btn-teams">${GameIcon('teams', 16)}<span>Teams</span></button>
+            <button type="button" class="g-btn g-btn-wood" id="lobby-btn-lab">${GameIcon('lab', 16)}<span>Lab</span></button>
+            <button type="button" class="g-btn g-btn-wood" id="lobby-btn-adventure">${GameIcon('map', 16)}<span>Adventure</span></button>
+          </div>
+
+          <div class="lobby-play-cluster">
+            <div class="lobby-mode-pills">
+              <button type="button" class="wood-pill is-active" data-mode="solo-ai">Solo</button>
+              <button type="button" class="wood-pill" data-mode="pass-and-play">2P</button>
+              <button type="button" class="wood-pill" data-mode="lan-p2p">LAN</button>
+            </div>
+            <button type="button" id="lobby-boss-btn" class="g-btn g-btn-danger">${GameIcon('skull', 16)}<span>Boss</span></button>
+            <button type="button" id="lobby-play-btn" class="g-btn g-btn-primary lobby-play-cta">${GameIcon('play', 20)}<span>PLAY</span></button>
+          </div>
+        </footer>
 
         <div id="codex-modal" class="pile-modal hidden">
           <div class="wood-modal-card">
@@ -187,30 +188,29 @@ export class LobbyView {
               </div>
               <div id="play-formation-list" class="play-formation-list"></div>
             </div>
-            <label class="settings-row">
-              <span>Arena Background</span>
-              <select id="play-arena-select">
-                ${ARENA_BACKGROUNDS.map((b) => `<option value="${b.file}">${b.label}</option>`).join('')}
-              </select>
-            </label>
-            <img id="play-arena-preview" class="play-arena-preview" src="${assetUrl(`/backgrounds/${ARENA_BACKGROUNDS[0].file}`)}" alt="Arena Preview" />
+            <div class="play-arena-carousel">
+              <button type="button" id="play-arena-prev" class="g-btn g-btn-wood g-btn-sm">${GameIcon('chevron-left', 15)}</button>
+              <strong id="play-arena-label">${curArena.label}</strong>
+              <button type="button" id="play-arena-next" class="g-btn g-btn-wood g-btn-sm">${GameIcon('chevron-right', 15)}</button>
+            </div>
+            <img id="play-arena-preview" class="play-arena-preview" src="${assetUrl(`/backgrounds/${curArena.file}`)}" alt="Arena Preview" />
             <div class="ranked-climb-box">
               <div class="ranked-climb-head">
-                <strong>🏆 Ranked Climb (100 Floors)</strong>
+                <strong>${GameIcon('trophy', 15)} Ranked Climb (100 Floors)</strong>
                 <span id="ranked-tier-badge" class="ranked-tier-pill">Boar · F1</span>
               </div>
-              <small id="ranked-meta-text">Best: F1 · Reward: +30 🌙</small>
+              <small id="ranked-meta-text">Best: F1 · Reward: +30</small>
               <div id="ranked-rune-milestones" class="ranked-rune-milestones"></div>
               <div class="ranked-climb-row">
                 <div id="ranked-sandbox-jump" class="pedestal-order-btns hidden">
                   <input id="ranked-jump-input" type="number" min="1" max="100" value="1" style="width:62px" />
                   <button type="button" id="ranked-jump-btn" class="wood-pill">Jump</button>
                 </div>
-                <button id="play-ranked-btn" type="button" class="glossy-btn is-play">🏆 Fight Floor</button>
+                <button id="play-ranked-btn" type="button" class="glossy-btn is-play">Fight Floor</button>
               </div>
             </div>
             <div class="play-modal-actions">
-              <button id="play-adventure-btn" type="button" class="wood-pill">🗺️ PvE Adventure</button>
+              <button id="play-adventure-btn" type="button" class="wood-pill">${GameIcon('map', 14)} PvE Adventure</button>
               <button id="play-start-btn" type="button" class="glossy-btn is-play">Start Battle</button>
             </div>
           </div>
@@ -226,12 +226,14 @@ export class LobbyView {
               <span>Background Music (BGM)</span>
               <input id="set-bgm-on" type="checkbox" />
             </label>
-            <label class="settings-row">
+            <div class="settings-row">
               <span>BGM Track</span>
-              <select id="set-bgm-track">
-                ${BGM_TRACKS.map((t) => `<option value="${t.id}">${t.label}</option>`).join('')}
-              </select>
-            </label>
+              <div class="pedestal-order-btns">
+                <button type="button" id="set-bgm-prev" class="g-btn g-btn-wood g-btn-sm">${GameIcon('chevron-left', 14)}</button>
+                <strong id="set-bgm-label" style="min-width:110px;text-align:center;font-size:12px">${curBgm.label}</strong>
+                <button type="button" id="set-bgm-next" class="g-btn g-btn-wood g-btn-sm">${GameIcon('chevron-right', 14)}</button>
+              </div>
+            </div>
             <label class="settings-row">
               <span>BGM Volume</span>
               <input id="set-bgm-vol" type="range" min="0" max="1" step="0.05" value="0.35" />
@@ -245,11 +247,12 @@ export class LobbyView {
               <input id="set-sfx-vol" type="range" min="0" max="1" step="0.05" value="0.75" />
             </label>
             <div class="settings-row">
-              <span>Sandbox Code</span>
-              <div class="pedestal-order-btns">
-                <input id="set-sandbox-code" type="text" placeholder="Enter code…" style="width:92px" />
-                <button type="button" id="set-sandbox-apply" class="wood-pill">Apply</button>
-              </div>
+              <span>Developer / Sandbox</span>
+              <button type="button" id="set-sandbox-toggle" class="wood-pill">Enter Code</button>
+            </div>
+            <div id="set-sandbox-drawer" class="settings-row hidden">
+              <input id="set-sandbox-code" type="text" placeholder="Enter code…" style="width:110px" />
+              <button type="button" id="set-sandbox-apply" class="wood-pill">Apply</button>
             </div>
             <small id="set-sandbox-status" class="ruleset-hint"></small>
           </div>
@@ -267,12 +270,17 @@ export class LobbyView {
     this.playModal = this.q('#play-modal')
     this.settingsModal = this.q('#settings-modal')
 
-    const arenaSelect = this.q<HTMLSelectElement>('#play-arena-select')
     const arenaPreview = this.q<HTMLImageElement>('#play-arena-preview')
-    arenaSelect.addEventListener('change', () => {
-      this.selectedArenaFile = arenaSelect.value
-      arenaPreview.src = assetUrl(`/backgrounds/${this.selectedArenaFile}`)
-    })
+    const arenaLabel = this.q('#play-arena-label')
+    const stepArena = (delta: -1 | 1) => {
+      this.selectedArenaIdx = (this.selectedArenaIdx + delta + ARENA_BACKGROUNDS.length) % ARENA_BACKGROUNDS.length
+      const item = ARENA_BACKGROUNDS[this.selectedArenaIdx]
+      this.selectedArenaFile = item.file
+      arenaLabel.textContent = item.label
+      arenaPreview.src = assetUrl(`/backgrounds/${item.file}`)
+    }
+    this.q('#play-arena-prev').addEventListener('click', () => stepArena(-1))
+    this.q('#play-arena-next').addEventListener('click', () => stepArena(1))
 
     this.q('#lobby-play-btn').addEventListener('click', () => {
       this.playFormationSwapIdx = null
@@ -322,16 +330,28 @@ export class LobbyView {
     })
 
     const bgmOn = this.q<HTMLInputElement>('#set-bgm-on')
-    const bgmTrack = this.q<HTMLSelectElement>('#set-bgm-track')
+    const bgmLabel = this.q('#set-bgm-label')
     const bgmVol = this.q<HTMLInputElement>('#set-bgm-vol')
     const sfxMute = this.q<HTMLInputElement>('#set-sfx-mute')
     const sfxVol = this.q<HTMLInputElement>('#set-sfx-vol')
 
+    const stepBgm = (delta: -1 | 1) => {
+      this.selectedBgmIdx = (this.selectedBgmIdx + delta + BGM_TRACKS.length) % BGM_TRACKS.length
+      const t = BGM_TRACKS[this.selectedBgmIdx]
+      bgmLabel.textContent = t.label
+      this.onAudioSettings?.({ bgmTrack: t.id })
+    }
+    this.q('#set-bgm-prev').addEventListener('click', () => stepBgm(-1))
+    this.q('#set-bgm-next').addEventListener('click', () => stepBgm(1))
+
     bgmOn.addEventListener('change', () => this.onAudioSettings?.({ bgmEnabled: bgmOn.checked }))
-    bgmTrack.addEventListener('change', () => this.onAudioSettings?.({ bgmTrack: bgmTrack.value }))
     bgmVol.addEventListener('input', () => this.onAudioSettings?.({ bgmVol: Number(bgmVol.value) }))
     sfxMute.addEventListener('change', () => this.onAudioSettings?.({ sfxMuted: sfxMute.checked }))
     sfxVol.addEventListener('input', () => this.onAudioSettings?.({ sfxVol: Number(sfxVol.value) }))
+
+    this.q('#set-sandbox-toggle').addEventListener('click', () => {
+      this.q('#set-sandbox-drawer').classList.toggle('hidden')
+    })
 
     this.q('#lobby-boss-btn').addEventListener('click', () => this.onBoss?.())
     this.q('#lobby-btn-adventure').addEventListener('click', () => this.onOpenAdventure?.())
@@ -348,10 +368,10 @@ export class LobbyView {
     this.q('#lobby-save-btn').addEventListener('click', () => {
       const btn = this.q<HTMLButtonElement>('#lobby-save-btn')
       this.onSaveGame?.()
-      btn.textContent = '✓ Saved!'
+      btn.innerHTML = GameIcon('check', 15)
       btn.classList.add('is-saved-flash')
       setTimeout(() => {
-        btn.textContent = '💾 Save'
+        btn.innerHTML = GameIcon('save', 15)
         btn.classList.remove('is-saved-flash')
       }, 1800)
     })
@@ -396,26 +416,24 @@ export class LobbyView {
 
   private renderCodex(tab: 'runes' | 'charms') {
     if (tab === 'runes') {
+      this.codexList.className = 'codex-tile-grid'
       this.codexList.innerHTML = RUNES_CATALOG.map(
         (r) => `
-        <div class="codex-item">
-          <div class="codex-item-head">
-            <strong>${r.name}</strong>
-            <span>${r.cls} · ${r.rarity}${r.uniquePerTeam ? ' · Unique' : ''}</span>
-          </div>
-          <small>${r.desc}</small>
+        <div class="codex-tile is-${r.rarity.toLowerCase()}" title="${r.desc}">
+          <span class="codex-tile-cls">${r.cls}</span>
+          <strong>${r.name}</strong>
+          <small>${r.rarity}${r.uniquePerTeam ? ' · Solo' : ''}</small>
         </div>
       `,
       ).join('')
     } else {
+      this.codexList.className = 'codex-tile-grid'
       this.codexList.innerHTML = CHARMS_CATALOG.map(
         (c) => `
-        <div class="codex-item">
-          <div class="codex-item-head">
-            <strong>${c.name}</strong>
-            <span>${c.cls} · ${c.ppCost} PP · ${c.cardTypes}</span>
-          </div>
-          <small>${c.desc}</small>
+        <div class="codex-tile is-rare" title="${c.desc}">
+          <span class="codex-tile-cls">${c.cls}</span>
+          <strong>${c.name}</strong>
+          <small>${c.ppCost} PP · ${c.cardTypes}</small>
         </div>
       `,
       ).join('')
@@ -538,13 +556,13 @@ export class LobbyView {
   }
 
   setProfileName(name: string) {
-    this.q('#lobby-profile-btn').textContent = `👤 ${name}`
+    this.q('#lobby-profile-name').textContent = name
   }
 
   refreshResources() {
     const sandbox = this.isSandbox?.() ?? false
-    this.shardsEl.textContent = sandbox ? '🌙 ∞' : `🌙 ${this.gacha.wallet.shards}`
-    this.ticketsEl.textContent = sandbox ? '🎫 ∞' : `🎫 ${this.gacha.wallet.tickets}`
+    this.shardsEl.innerHTML = `${GameIcon('moonshard', 15)}<span>${sandbox ? '∞' : this.gacha.wallet.shards}</span>`
+    this.ticketsEl.innerHTML = `${GameIcon('ticket', 15)}<span>${sandbox ? '∞' : this.gacha.wallet.tickets}</span>`
     this.q('#lobby-sandbox-badge').classList.toggle('hidden', !sandbox)
   }
 

@@ -1,3 +1,4 @@
+
 export type MinigameId = 'flappy' | 'pacman' | 'catch' | 'hop' | 'memory'
 
 export interface MinigameDef {

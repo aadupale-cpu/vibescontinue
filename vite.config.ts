@@ -16,6 +16,7 @@ const MIME_TYPES: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.wav': 'audio/wav',
   '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg',
@@ -52,7 +53,22 @@ const ASSET_MOUNTS: Mount[] = [
   },
   {
     prefix: '/backgrounds/',
-    roots: [path.resolve(REPOS_ROOT, 'axie-origins-asset-kit/Assets/OriginsKit/PvE/Backgrounds')],
+    roots: [
+      path.resolve(PUBLIC_ROOT, 'assets/backgrounds'),
+      path.resolve(REPOS_ROOT, 'axie-origins-asset-kit/Assets/OriginsKit/PvE/Backgrounds'),
+    ],
+  },
+  {
+    prefix: '/fonts/',
+    roots: [path.resolve(PUBLIC_ROOT, 'fonts')],
+  },
+  {
+    prefix: '/icons/',
+    roots: [path.resolve(PUBLIC_ROOT, 'icons')],
+  },
+  {
+    prefix: '/ui/',
+    roots: [path.resolve(PUBLIC_ROOT, 'ui')],
   },
   {
     prefix: '/axie-atlas/',

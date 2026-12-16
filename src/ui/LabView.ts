@@ -1,4 +1,5 @@
 import { Application, Graphics } from 'pixi.js'
+import { GameIcon, escapeHtml } from './gamePrimitives'
 import type { Spine } from 'pixi-spine'
 import { assetUrl } from '../loader/AssetLoader'
 import {
@@ -61,16 +62,15 @@ export class LabView {
   private renderSeq = 0
   private debounceTimer?: ReturnType<typeof setTimeout>
   private resizeObserver?: ResizeObserver
-  private activeMobileTab: 'body' | 'parts' | 'gear' | 'cards' = 'body'
+  private activeMobileTab: 'class' | 'body' | 'parts' | 'gear' | 'cards' = 'class'
   private deckPreviewMode: BattleRuleset = 'origins'
 
-  private savedSelect!: HTMLSelectElement
   private nameInput!: HTMLInputElement
   private classGrid!: HTMLElement
   private bodyPills!: HTMLElement
   private colorRow!: HTMLElement
   private partButtons = new Map<MixerSlot, HTMLButtonElement>()
-  private runeSelect!: HTMLSelectElement
+  private runeGridEl!: HTMLElement
   private ppMeterEl!: HTMLElement
   private deckPreview!: HTMLElement
   private statusEl!: HTMLElement
@@ -127,118 +127,137 @@ export class LabView {
 
   private template(): string {
     return `
-      <div class="lab-layout">
-        <div class="lab-preview-col">
-          <div class="lab-stage-card">
-            <div id="lab-pixi-host" class="lab-pixi-host"></div>
+      <div class="lab-dressing-room">
+        <section class="lab-pinned-stage">
+          <div class="lab-stage-pedestal-glow"></div>
+          <div id="lab-pixi-host" class="lab-pixi-host"></div>
+
+          <div class="lab-stage-top">
+            <div class="lab-name-cluster">
+              <span id="lab-name-badge" class="g-badge">${escapeHtml(this.current.name)}</span>
+              <button type="button" id="lab-rename-open-btn" class="g-btn g-btn-wood g-btn-sm" title="Rename Axie">${GameIcon('edit', 14)}</button>
+              <button type="button" id="lab-save-btn" class="g-btn g-btn-gold g-btn-sm">${GameIcon('save', 14)}<span>Save</span></button>
+            </div>
+            <button type="button" id="lab-tools-open-btn" class="g-btn g-btn-glass g-btn-sm" title="Axie Tools &amp; JSON">${GameIcon('gear', 16)}</button>
+          </div>
+
+          <button type="button" id="lab-prev-axie" class="g-btn g-btn-glass g-btn-sm lab-stage-arrow is-left" aria-label="Previous Axie">${GameIcon('chevron-left', 18)}</button>
+          <button type="button" id="lab-next-axie" class="g-btn g-btn-glass g-btn-sm lab-stage-arrow is-right" aria-label="Next Axie">${GameIcon('chevron-right', 18)}</button>
+
+          <div class="lab-stage-bottom">
+            <div class="lab-anim-bar">
+              ${LAB_ANIMATIONS.map(
+                (a) => `<button type="button" class="lab-anim-btn wood-pill" data-anim="${a.id}">${a.label}</button>`,
+              ).join('')}
+            </div>
             <div id="lab-status" class="lab-status">Loading Spine preview…</div>
           </div>
+        </section>
 
-          <div class="lab-anim-bar">
-            ${LAB_ANIMATIONS.map(
-              (a) =>
-                `<button type="button" class="lab-anim-btn wood-pill" data-anim="${a.id}">${a.label}</button>`,
-            ).join('')}
+        <section class="lab-drawer">
+          <div class="lab-drawer-tabs">
+            <button type="button" class="wood-pill is-active" data-labtab="class">${GameIcon('star', 14)}<span>Class</span></button>
+            <button type="button" class="wood-pill" data-labtab="body">${GameIcon('dna', 14)}<span>Body</span></button>
+            <button type="button" class="wood-pill" data-labtab="parts">${GameIcon('lab', 14)}<span>Parts</span></button>
+            <button type="button" class="wood-pill" data-labtab="gear">${GameIcon('shield', 14)}<span>Runes</span></button>
+            <button type="button" class="wood-pill" data-labtab="cards">${GameIcon('book', 14)}<span>Cards</span></button>
           </div>
 
+          <div class="lab-drawer-body">
+            <div class="lab-panel-group is-active" data-panel="class">
+              <div class="lab-section">
+                <h4>Class (9 Classes incl. Mech / Dawn / Dusk)</h4>
+                <div id="lab-class-grid" class="lab-class-grid"></div>
+              </div>
+            </div>
+
+            <div class="lab-panel-group" data-panel="body">
+              <div class="lab-section">
+                <h4>Body (12 Bodies)</h4>
+                <div id="lab-body-pills" class="lab-body-pills"></div>
+              </div>
+              <div class="lab-section">
+                <h4>Color Palette</h4>
+                <div id="lab-color-row" class="lab-color-row"></div>
+              </div>
+            </div>
+
+            <div class="lab-panel-group" data-panel="parts">
+              <div class="lab-section lab-parts-grid">
+                ${SLOT_LABELS.map(({ key, label }) => {
+                  const capSlot = (key.charAt(0).toUpperCase() + key.slice(1)) as PartSlot
+                  return `
+                  <div class="lab-part-field">
+                    <div class="lab-part-head">
+                      <span class="lab-part-label">${label}</span>
+                      <button type="button" id="lab-stage-btn-${key}" class="wood-pill stage-toggle-btn" data-slot="${capSlot}">S1</button>
+                    </div>
+                    <button type="button" id="lab-part-btn-${key}" class="part-picker-btn" data-slot="${key}"></button>
+                  </div>
+                `
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="lab-panel-group" data-panel="gear">
+              <div class="lab-section">
+                <div class="lab-pp-head">
+                  <h4>Equipped Rune (Max 1 · Class-Matched)</h4>
+                  <span id="lab-pp-meter" class="wood-plaque">PP: 0 / 15</span>
+                </div>
+                <div id="lab-rune-grid" class="lab-rune-grid"></div>
+              </div>
+            </div>
+
+            <div class="lab-panel-group" data-panel="cards">
+              <div class="lab-deck-section">
+                <div class="lab-pp-head">
+                  <h3 id="lab-deck-title">6-Card Origins Deck (Tap card for Charm)</h3>
+                  <div class="ruleset-toggle">
+                    <button type="button" class="wood-pill is-active" data-labdeckmode="origins">Origins (6)</button>
+                    <button type="button" class="wood-pill" data-labdeckmode="classic">Classic (4)</button>
+                  </div>
+                </div>
+                <div id="lab-deck-preview" class="lab-deck-preview"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="lab-rename-modal" class="pile-modal hidden">
+        <div class="wood-modal-card">
+          <div class="pile-modal-head">
+            <h3>Rename Axie</h3>
+            <button type="button" id="lab-rename-close" class="wood-pill">Close</button>
+          </div>
+          <input id="lab-name-input" type="text" maxlength="28" class="cg-input" placeholder="Axie Name…" />
+          <button type="button" id="lab-rename-confirm" class="glossy-btn is-play">Apply Name</button>
+        </div>
+      </div>
+
+      <div id="lab-tools-modal" class="pile-modal hidden">
+        <div class="wood-modal-card">
+          <div class="pile-modal-head">
+            <h3>Axie Tools &amp; Roster JSON</h3>
+            <button type="button" id="lab-tools-close" class="wood-pill">Close</button>
+          </div>
+          <div class="lab-crud-btns">
+            <button type="button" id="lab-clone-btn" class="wood-pill">${GameIcon('copy', 14)} Clone</button>
+            <button type="button" id="lab-delete-btn" class="wood-pill">${GameIcon('trash', 14)} Delete</button>
+            <button type="button" id="lab-rand-btn" class="wood-pill">${GameIcon('dice', 14)} Randomize</button>
+          </div>
           <div class="lab-presets-bar">
             <span>Collectible Sets:</span>
             ${Object.keys(COLLECTIBLE_PRESETS)
-              .map(
-                (p) =>
-                  `<button type="button" class="lab-preset-btn wood-pill" data-preset="${p}">${p}</button>`,
-              )
+              .map((p) => `<button type="button" class="lab-preset-btn wood-pill" data-preset="${p}">${p}</button>`)
               .join('')}
-            <button type="button" id="lab-rand-btn" class="lab-preset-btn wood-pill">Randomize</button>
           </div>
-
-          <div class="lab-toolbar">
-            <label>Saved Axie <select id="lab-saved-select"></select></label>
-            <label>Name <input id="lab-name-input" type="text" maxlength="28" /></label>
-            <div class="lab-crud-btns">
-              <button type="button" id="lab-save-btn" class="glossy-btn is-play lan-sm-btn">Save / Rename</button>
-              <button type="button" id="lab-clone-btn" class="wood-pill">Clone</button>
-              <button type="button" id="lab-delete-btn" class="wood-pill">Delete</button>
-            </div>
+          <div class="lab-io-row">
+            <button type="button" id="lab-export-btn" class="wood-pill">${GameIcon('download', 14)} Export JSON</button>
+            <button type="button" id="lab-import-btn" class="wood-pill">${GameIcon('upload', 14)} Import JSON</button>
           </div>
-
-          <div class="lab-mobile-tabs">
-            <button type="button" class="wood-pill is-active" data-labtab="body">Body &amp; Class</button>
-            <button type="button" class="wood-pill" data-labtab="parts">6 Parts</button>
-            <button type="button" class="wood-pill" data-labtab="gear">Runes &amp; Charms</button>
-            <button type="button" class="wood-pill" data-labtab="cards">6 Cards</button>
-          </div>
-        </div>
-
-        <div class="lab-controls-col">
-          <div class="lab-panel-group is-active" data-panel="body">
-            <div class="lab-section">
-              <h4>Class (9 Classes incl. Mech / Dawn / Dusk)</h4>
-              <div id="lab-class-grid" class="lab-class-grid"></div>
-            </div>
-
-            <div class="lab-section">
-              <h4>Body (12 Bodies)</h4>
-              <div id="lab-body-pills" class="lab-body-pills"></div>
-            </div>
-
-            <div class="lab-section">
-              <h4>Color Palette</h4>
-              <div id="lab-color-row" class="lab-color-row"></div>
-            </div>
-          </div>
-
-          <div class="lab-panel-group" data-panel="parts">
-            <div class="lab-section lab-parts-grid">
-              ${SLOT_LABELS.map(({ key, label }) => {
-                const capSlot = (key.charAt(0).toUpperCase() + key.slice(1)) as PartSlot
-                return `
-                <div class="lab-part-field">
-                  <div class="lab-part-head">
-                    <span class="lab-part-label">${label}</span>
-                    <button type="button" id="lab-stage-btn-${key}" class="wood-pill stage-toggle-btn" data-slot="${capSlot}">S1</button>
-                  </div>
-                  <button type="button" id="lab-part-btn-${key}" class="part-picker-btn" data-slot="${key}"></button>
-                </div>
-              `
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="lab-panel-group" data-panel="gear">
-            <div class="lab-section">
-              <div class="lab-pp-head">
-                <h4>1 Rune &amp; Per-Card Charms</h4>
-                <span id="lab-pp-meter" class="wood-plaque">PP: 0 / 15</span>
-              </div>
-              <label>
-                Equipped Rune (Max 1 · Class-Matched)
-                <select id="lab-rune-select"></select>
-              </label>
-            </div>
-
-            <div class="lab-section">
-              <h4>Export / Import Roster JSON</h4>
-              <div class="lab-io-row">
-                <button type="button" id="lab-export-btn" class="wood-pill">Export JSON</button>
-                <button type="button" id="lab-import-btn" class="wood-pill">Import JSON</button>
-              </div>
-              <textarea id="lab-io-text" rows="2" placeholder="Paste roster JSON here to import, or click Export JSON…"></textarea>
-            </div>
-          </div>
-
-          <div class="lab-panel-group" data-panel="cards">
-            <div class="lab-deck-section">
-              <div class="lab-pp-head">
-                <h3 id="lab-deck-title">6-Card Origins Deck (Tap any card to equip Charm)</h3>
-                <div class="ruleset-toggle">
-                  <button type="button" class="wood-pill is-active" data-labdeckmode="origins">Origins (6)</button>
-                  <button type="button" class="wood-pill" data-labdeckmode="classic">Classic (4)</button>
-                </div>
-              </div>
-              <div id="lab-deck-preview" class="lab-deck-preview"></div>
-            </div>
-          </div>
+          <textarea id="lab-io-text" rows="3" placeholder="Paste roster JSON here to import, or click Export JSON…"></textarea>
         </div>
       </div>
 
@@ -255,12 +274,11 @@ export class LabView {
   }
 
   private bindElements() {
-    this.savedSelect = this.q('#lab-saved-select')
     this.nameInput = this.q('#lab-name-input')
     this.classGrid = this.q('#lab-class-grid')
     this.bodyPills = this.q('#lab-body-pills')
     this.colorRow = this.q('#lab-color-row')
-    this.runeSelect = this.q('#lab-rune-select')
+    this.runeGridEl = this.q('#lab-rune-grid')
     this.ppMeterEl = this.q('#lab-pp-meter')
     this.deckPreview = this.q('#lab-deck-preview')
     this.statusEl = this.q('#lab-status')
@@ -272,11 +290,38 @@ export class LabView {
     this.q('#lab-charm-close').addEventListener('click', () => {
       this.charmModal.classList.add('hidden')
     })
+    this.q('#lab-rename-open-btn').addEventListener('click', () => {
+      this.nameInput.value = this.current.name
+      this.q('#lab-rename-modal').classList.remove('hidden')
+    })
+    this.q('#lab-rename-close').addEventListener('click', () => {
+      this.q('#lab-rename-modal').classList.add('hidden')
+    })
+    this.q('#lab-rename-confirm').addEventListener('click', () => {
+      this.current.name = this.nameInput.value.trim() || 'Custom Axie'
+      this.renderSavedList()
+      this.q('#lab-rename-modal').classList.add('hidden')
+    })
+    this.q('#lab-tools-open-btn').addEventListener('click', () => {
+      this.q('#lab-tools-modal').classList.remove('hidden')
+    })
+    this.q('#lab-tools-close').addEventListener('click', () => {
+      this.q('#lab-tools-modal').classList.add('hidden')
+    })
 
-    // Portrait mobile 4-tab switcher
+    const stepAxie = (delta: -1 | 1) => {
+      const items = this.store.list()
+      if (items.length <= 1) return
+      const curIdx = Math.max(0, items.findIndex((r) => r.id === this.current.id))
+      const next = items[(curIdx + delta + items.length) % items.length]
+      if (next) this.loadRecord(next)
+    }
+    this.q('#lab-prev-axie').addEventListener('click', () => stepAxie(-1))
+    this.q('#lab-next-axie').addEventListener('click', () => stepAxie(1))
+
     this.root.querySelectorAll<HTMLButtonElement>('[data-labtab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.activeMobileTab = btn.dataset.labtab as 'body' | 'parts' | 'gear' | 'cards'
+        this.activeMobileTab = btn.dataset.labtab as 'class' | 'body' | 'parts' | 'gear' | 'cards'
         this.root.querySelectorAll('[data-labtab]').forEach((b) =>
           b.classList.toggle('is-active', b === btn),
         )
@@ -329,16 +374,7 @@ export class LabView {
 
     this.nameInput.addEventListener('input', () => {
       this.current.name = this.nameInput.value.trim() || 'Custom Axie'
-    })
-
-    this.runeSelect.addEventListener('change', () => {
-      this.current.runeId = this.runeSelect.value || null
-      this.renderDeckPreview()
-    })
-
-    this.savedSelect.addEventListener('change', () => {
-      const rec = this.store.get(this.savedSelect.value)
-      if (rec) this.loadRecord(rec)
+      this.renderSavedList()
     })
 
     this.q('#lab-save-btn').addEventListener('click', () => {
@@ -472,11 +508,7 @@ export class LabView {
   }
 
   private renderSavedList() {
-    const items = this.store.list()
-    this.savedSelect.innerHTML = items
-      .map((r) => `<option value="${r.id}">${r.name} (${r.axieClass})</option>`)
-      .join('')
-    this.savedSelect.value = this.current.id
+    this.q('#lab-name-badge').textContent = `${this.current.name} · ${this.current.axieClass}`
   }
 
   private renderClassButtons() {
@@ -511,19 +543,27 @@ export class LabView {
     const eligible = RUNES_CATALOG.filter(
       (r) => r.cls === 'Neutral' || r.cls === this.current.axieClass,
     )
-    this.runeSelect.innerHTML = [
-      '<option value="">None</option>',
+    if (!eligible.some((r) => r.id === this.current.runeId)) {
+      this.current.runeId = null
+    }
+    this.runeGridEl.innerHTML = [
+      `<button type="button" class="lab-rune-tile${!this.current.runeId ? ' is-on' : ''}" data-rune-id=""><strong>None</strong><small>No Rune equipped</small></button>`,
       ...eligible.map(
-        (r) =>
-          `<option value="${r.id}">[${r.cls} · ${r.rarity}${r.uniquePerTeam ? ' · Unique' : ''}] ${r.name} — ${r.desc}</option>`,
+        (r) => `
+          <button type="button" class="lab-rune-tile is-${r.rarity.toLowerCase()}${this.current.runeId === r.id ? ' is-on' : ''}" data-rune-id="${r.id}">
+            <strong>${r.name}</strong>
+            <small>${r.cls} · ${r.rarity}</small>
+          </button>
+        `,
       ),
     ].join('')
-    if (eligible.some((r) => r.id === this.current.runeId)) {
-      this.runeSelect.value = this.current.runeId!
-    } else {
-      this.current.runeId = null
-      this.runeSelect.value = ''
-    }
+    this.runeGridEl.querySelectorAll<HTMLButtonElement>('.lab-rune-tile').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.current.runeId = btn.dataset.runeId || null
+        this.renderRuneOptions()
+        this.renderDeckPreview()
+      })
+    })
   }
 
   private renderColorSwatches() {
@@ -575,7 +615,7 @@ export class LabView {
       stBtn.textContent = isS2 ? '★ Stage 2' : 'Stage 1'
       stBtn.classList.toggle('is-stage2-btn', isS2)
     }
-    this.runeSelect.value = this.current.runeId ?? ''
+    this.renderRuneOptions()
   }
 
   private getUsedPP(): number {
@@ -674,6 +714,7 @@ export class LabView {
       this.deckPreviewMode,
       this.current.morphs,
       this.current.awakened,
+      this.current.starterAxieId,
     )
     const stage1Baseline = isClassic
       ? []
@@ -685,6 +726,7 @@ export class LabView {
           'origins',
           this.current.morphs,
           false,
+          this.current.starterAxieId,
         )
     const { totalPP } = calculateAxiePP({ axieClass: this.current.axieClass, combo: this.current.combo })
     const usedPP = this.getUsedPP()

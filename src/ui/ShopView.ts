@@ -2,6 +2,7 @@ import { AXIE_CLASSES, type RosterStore } from '../engine'
 import { SHOP_REFRESH_COST, type GachaStore, type ProgressionStore, type ShopStore } from '../meta'
 import { DARK_FLAME_SHOP_COST } from '../systems'
 import { getBodyDisplayName, getPartDisplayName, renderAxiePreviewDataUrl } from '../renderer'
+import { GameIcon, escapeHtml } from './gamePrimitives'
 
 export class ShopView {
   private previewToken = 0
@@ -24,56 +25,49 @@ export class ShopView {
     const items = this.shop.state.items
 
     this.root.innerHTML = `
-      <div class="shop-layout">
-        <div class="shop-header">
-          <div>
-            <h2>Daily Rotating Axie Shop</h2>
-            <p>Refreshes daily (${this.shop.state.dateKey}). Guaranteed: 3 Hybrids, 1 Pure-Type, 1 Mystic/Collectible (Mixed).</p>
+      <div class="shop-bazaar-shell">
+        <header class="shop-bazaar-head">
+          <div class="shop-bazaar-title">
+            <strong>Daily Axie Bazaar</strong>
+            <small>Daily Rotation (${this.shop.state.dateKey}) · Swipe pedestals</small>
           </div>
           <div class="shop-wallet-bar">
-            <span class="res-pill">🌙 ${shardsLabel}</span>
-            <span class="res-pill is-dark-flame-pill">🔥 ${darkFlames} Dark Flame${darkFlames === 1 ? '' : 's'}</span>
-            <button type="button" id="shop-refresh-btn" class="wood-pill">
-              🔄 Refresh (${sandbox ? 'Free' : `${SHOP_REFRESH_COST} 🌙`})
+            <span class="g-badge">${GameIcon('moonshard', 14)}<span>${shardsLabel}</span></span>
+            <span class="g-badge">${GameIcon('flame', 14)}<span>${darkFlames}</span></span>
+            <button type="button" id="shop-buy-darkflame-btn" class="g-btn g-btn-danger g-btn-sm">
+              ${GameIcon('flame', 13)}<span>${sandbox ? 'Free' : `${DARK_FLAME_SHOP_COST}`}</span>
+            </button>
+            <button type="button" id="shop-refresh-btn" class="g-btn g-btn-wood g-btn-sm">
+              ${GameIcon('dice', 13)}<span>${sandbox ? 'Free' : `${SHOP_REFRESH_COST}`}</span>
             </button>
           </div>
-        </div>
+        </header>
 
-        <div class="shop-consumable-bar">
-          <div class="shop-consumable-info">
-            <span class="shop-consumable-icon">🔥</span>
-            <div>
-              <strong>Dark Flame <small class="nm-badge-inline">Wings of Nightmare</small></strong>
-              <p>Devolve a Stage 2 part back to Stage 1 to re-roll Nightmare / Shiny Nightmare. Devolving Nightmare parts has a 15% chance (5-pity) to awaken the Nightmare Body! Also awarded at Tower F50, F75, &amp; F100.</p>
-            </div>
-          </div>
-          <button type="button" id="shop-buy-darkflame-btn" class="glossy-btn is-play shop-df-btn">
-            Buy 🔥 Dark Flame · ${sandbox ? 'Free (1337)' : `${DARK_FLAME_SHOP_COST} 🌙`}
-          </button>
-        </div>
-
-        <div class="shop-grid">
+        <div class="shop-bazaar-stage">
           ${items
             .map((item) => {
               const color = AXIE_CLASSES[item.record.axieClass]?.color ?? '#f59e0b'
-              const priceText = sandbox ? 'Free (1337)' : `${item.price} 🌙`
+              const priceText = sandbox ? 'Free' : `${item.price}`
               return `
-                <div class="shop-card${item.sold ? ' is-sold' : ''}" style="border-top:4px solid ${color}">
-                  <div class="shop-card-top">
-                    <span class="wood-pill">${item.label}</span>
+                <article class="shop-pedestal-card${item.sold ? ' is-sold' : ''}" style="--cls-accent:${color}">
+                  <div class="shop-ped-top">
+                    <span class="g-badge">${item.label}</span>
                     <strong>${item.record.axieClass}</strong>
                   </div>
-                  <div class="axie-preview-box">
-                    <img class="axie-preview-img" data-shop-preview="${item.slotIndex}" alt="${item.record.name}" />
+                  <div class="shop-ped-visual">
+                    <div class="shop-ped-glow"></div>
+                    <img class="axie-preview-img" data-shop-preview="${item.slotIndex}" alt="${escapeHtml(item.record.name)}" />
+                    ${item.sold ? '<span class="shop-sold-stamp">SOLD</span>' : ''}
                   </div>
-                  <h3>${item.record.name}</h3>
-                  <small>Body: ${getBodyDisplayName(item.record.combo.body)}</small>
-                  <small>${getPartDisplayName('eyes', item.record.combo.eyes)} · ${getPartDisplayName('ears', item.record.combo.ears)} · ${getPartDisplayName('horn', item.record.combo.horn)}</small>
-                  <small>${getPartDisplayName('mouth', item.record.combo.mouth)} · ${getPartDisplayName('back', item.record.combo.back)} · ${getPartDisplayName('tail', item.record.combo.tail)}</small>
-                  <button type="button" class="glossy-btn is-play shop-buy-btn" data-slot="${item.slotIndex}" ${item.sold ? 'disabled' : ''}>
-                    ${item.sold ? 'Sold' : `Buy · ${priceText}`}
+                  <div class="shop-ped-info">
+                    <h3>${escapeHtml(item.record.name)}</h3>
+                    <small>${getBodyDisplayName(item.record.combo.body)}</small>
+                    <small>${getPartDisplayName('horn', item.record.combo.horn)} · ${getPartDisplayName('back', item.record.combo.back)} · ${getPartDisplayName('tail', item.record.combo.tail)}</small>
+                  </div>
+                  <button type="button" class="g-btn g-btn-gold shop-buy-btn" data-slot="${item.slotIndex}" ${item.sold ? 'disabled' : ''}>
+                    ${item.sold ? 'Sold' : `${GameIcon('moonshard', 14)}<span>Buy · ${priceText}</span>`}
                   </button>
-                </div>
+                </article>
               `
             })
             .join('')}

@@ -1,4 +1,6 @@
 import './style.css'
+import './ui/gameShell.css'
+import { GameIcon } from './ui/gamePrimitives'
 import { preloadGameAssets } from './loader/AssetLoader'
 import {
   DARK_FLAME_TOWER_FLOORS,
@@ -38,7 +40,12 @@ import {
   type NetMessage,
   type TransportAdapter,
 } from './net'
-import { ArenaStage, BattleBannerRenderer, BgmPlayer } from './renderer'
+import {
+  ArenaStage,
+  BattleBannerRenderer,
+  BgmPlayer,
+  getStageFileForTowerFloor,
+} from './renderer'
 import {
   AdventureView,
   BattleView,
@@ -86,9 +93,9 @@ appRoot.innerHTML = `
   <div id="screen-battle" class="screen-layer hidden"></div>
   <div id="screen-subview" class="subview-overlay hidden">
     <div class="subview-topbar">
-      <button id="subview-back-btn" type="button" class="wood-pill">← Back to Lobby</button>
+      <button id="subview-back-btn" type="button" class="g-btn g-btn-wood g-btn-sm">${GameIcon('back', 15)}<span>Lobby</span></button>
       <h2 id="subview-title">Creature Lab</h2>
-      <button id="subview-save-btn" type="button" class="wood-pill save-btn-pill" title="Save all Axies &amp; Progress">💾 Save</button>
+      <button id="subview-save-btn" type="button" class="g-btn g-btn-gold g-btn-sm save-btn-pill" title="Save all Axies &amp; Progress">${GameIcon('save', 15)}<span>Save</span></button>
     </div>
     <div id="subview-lab" class="subview-scroll hidden"></div>
     <div id="subview-teams" class="subview-scroll hidden"></div>
@@ -136,10 +143,10 @@ function saveAllProgress(showToast = false): { ok: boolean; message: string } {
 
 subviewSaveBtn.addEventListener('click', () => {
   saveAllProgress(true)
-  subviewSaveBtn.textContent = '✓ Saved!'
+  subviewSaveBtn.innerHTML = `${GameIcon('check', 15)}<span>Saved!</span>`
   subviewSaveBtn.classList.add('is-saved-flash')
   setTimeout(() => {
-    subviewSaveBtn.textContent = '💾 Save'
+    subviewSaveBtn.innerHTML = `${GameIcon('save', 15)}<span>Save</span>`
     subviewSaveBtn.classList.remove('is-saved-flash')
   }, 1800)
 })
@@ -149,6 +156,7 @@ const lobbyView = new LobbyView(lobbyScreen, rosterStore, gachaStore, rankedStor
 lobbyView.isSandbox = () => progressionStore.isSandbox()
 const battleView = new BattleView(battleScreen, () => stage, () => engine)
 stage = new ArenaStage(battleView.els.pixiHost, battleView.els.overlayCanvas)
+battleView.setArenaBackground('stages/stage_01.webp')
 const bannerRenderer = new BattleBannerRenderer(battleView.els.resultBannerHost)
 const lanModal = new LanModal(appRoot)
 const profileModal = new ProfileModal(appRoot, profileStore)
@@ -827,7 +835,7 @@ lobbyView.onPlay = async (arenaFile, ruleset) => {
   }
 }
 
-lobbyView.onStartRanked = async (floor, arenaFile, ruleset) => {
+lobbyView.onStartRanked = async (floor, _arenaFile, ruleset) => {
   busy = true
   disconnectLan()
   gameMode = 'solo-ai'
@@ -842,7 +850,7 @@ lobbyView.onStartRanked = async (floor, arenaFile, ruleset) => {
   bannerRenderer.clear()
   handoffPending = false
   battleView.showHandoff(null)
-  if (arenaFile) battleView.setArenaBackground(arenaFile)
+  battleView.setArenaBackground(getStageFileForTowerFloor(floor))
   bgm.playIfEnabled(floor % 10 === 0 ? 'boss.wav' : 'pvp.wav')
   const pTeams = rosterStore.buildBattleTeams()
   const enemyTeam = buildRankedFloorEnemyTeam(floor)
@@ -948,7 +956,7 @@ lobbyView.onBoss = async () => {
     },
   ]
   engine.setCustomTeams({ playerTeam: pTeams.playerTeam, enemyTeam: bossTeam })
-  battleView.setArenaBackground('events/halloween24/halloween24_bg.png')
+  battleView.setArenaBackground('stages/stage_10.webp')
   if (bgm.enabled) bgm.play('boss.wav')
   showScreen('battle')
   refreshUi()

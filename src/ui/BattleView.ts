@@ -16,9 +16,9 @@ import {
   type StatusEffect,
   type TeamSide,
 } from '../engine'
-import type { ArenaStage } from '../renderer'
-import { ARENA_BACKGROUNDS } from './stageHud'
+import { STAGE_BACKGROUNDS, type ArenaStage } from '../renderer'
 import { TargetingArrow } from './targetingArrow'
+import { GameIcon } from './gamePrimitives'
 
 export type BattleViewElements = {
   pixiHost: HTMLElement
@@ -173,16 +173,29 @@ export class BattleView {
     return `
       <div class="battle-screen">
         <div class="bv-arena-viewport">
-          <img id="bv-arena-bg" class="arena-bg" src="${assetUrl('/backgrounds/class/bg-aquatic.jpg')}" alt="Arena" />
+          <img id="bv-arena-bg" class="arena-bg" src="${assetUrl('/backgrounds/stages/stage_01.webp')}" alt="Arena" />
           <div id="bv-pixi-host" class="arena-layer"></div>
           <canvas id="bv-vfx-overlay" class="arena-layer arena-overlay"></canvas>
+
+          <div class="bv-topbar" role="toolbar" aria-label="Battle Controls">
+            <div class="bv-top-left">
+              <button id="bv-lobby-btn" type="button" class="bv-hud-icon-btn is-pill" title="Exit to Lobby" aria-label="Exit to Lobby">${GameIcon('back', 15)}<span>Lobby</span></button>
+              <span id="bv-turn-pill" class="bv-turn-badge">T1 · P1</span>
+            </div>
+            <div class="bv-top-right">
+              <button id="bv-arena-btn" type="button" class="bv-hud-icon-btn" title="Cycle Stage" aria-label="Cycle Stage">${GameIcon('map', 15)}</button>
+              <button id="bv-bgm-btn" type="button" class="bv-hud-icon-btn" title="Toggle BGM" aria-label="Toggle BGM">${GameIcon('music', 15)}</button>
+              <button id="bv-mute-btn" type="button" class="bv-hud-icon-btn is-active" title="Toggle SFX" aria-label="Toggle SFX">${GameIcon('volume', 15)}</button>
+              <button id="bv-log-toggle" type="button" class="bv-hud-icon-btn" title="Combat Log" aria-label="Combat Log">${GameIcon('scroll', 15)}</button>
+            </div>
+          </div>
 
           <div id="bv-bloodmoon-banner" class="bloodmoon-banner hidden">
             BLOODMOON CURSE ACTIVE
           </div>
 
           <div id="bv-burst-banner" class="bv-burst-banner hidden">
-            ⚡ ENERGY BURST LVL 1!
+            ${GameIcon('bolt', 16)} ENERGY BURST LVL 1!
           </div>
         </div>
 
@@ -191,25 +204,16 @@ export class BattleView {
         <aside id="bv-log-drawer" class="bv-log-drawer hidden">
           <div class="pile-modal-head">
             <strong>Combat Log</strong>
-            <button id="bv-log-close" type="button" class="wood-pill">×</button>
+            <button id="bv-log-close" type="button" class="wood-pill">${GameIcon('close', 14)}</button>
           </div>
           <div id="bv-log-box" class="log-box"></div>
         </aside>
 
         <section class="bv-bottom-panel">
-          <div class="bv-utility-strip" role="toolbar" aria-label="Battle Controls">
-            <button id="bv-lobby-btn" type="button" class="wood-pill bv-util-btn">← Lobby</button>
-            <span id="bv-turn-pill" class="wood-plaque bv-util-turn">T1 · P1</span>
-            <button id="bv-arena-btn" type="button" class="wood-pill bv-util-btn">Arena</button>
-            <button id="bv-bgm-btn" type="button" class="wood-pill bv-util-btn">BGM</button>
-            <button id="bv-mute-btn" type="button" class="wood-pill bv-util-btn is-active">SFX</button>
-            <button id="bv-log-toggle" type="button" class="wood-pill bv-util-btn">Log</button>
-          </div>
-
           <footer class="bv-bottom-hud">
           <div class="bv-left-cluster">
             <div class="bv-orb-wrap">
-              <div id="bv-keep-dropzone" class="bv-keep-dropzone hidden">🔒 DROP TO KEEP</div>
+              <div id="bv-keep-dropzone" class="bv-keep-dropzone hidden">${GameIcon('lock', 13)} DROP TO KEEP</div>
               <div id="bv-burst-lvl" class="bv-burst-lvl">Burst Lv.0</div>
               <div class="bv-orb-ring-box" title="Energy &amp; Energy Fragments">
                 <svg id="bv-burst-pips" class="bv-frag-ring-svg" viewBox="0 0 84 84" aria-hidden="true">
@@ -314,19 +318,19 @@ export class BattleView {
     this.els.handoffReadyBtn.addEventListener('click', () => this.onHandoffReady?.())
 
     this.els.arenaCycleBtn.addEventListener('click', () => {
-      this.arenaIdx = (this.arenaIdx + 1) % ARENA_BACKGROUNDS.length
-      this.setArenaBackground(ARENA_BACKGROUNDS[this.arenaIdx].file)
+      this.arenaIdx = (this.arenaIdx + 1) % STAGE_BACKGROUNDS.length
+      this.setArenaBackground(STAGE_BACKGROUNDS[this.arenaIdx].file)
     })
 
     this.els.bgmToggleBtn.addEventListener('click', () => {
       const on = this.onToggleBgm?.() ?? false
-      this.els.bgmToggleBtn.textContent = on ? 'BGM✓' : 'BGM'
+      this.els.bgmToggleBtn.innerHTML = GameIcon('music', 15)
       this.els.bgmToggleBtn.classList.toggle('is-active', on)
     })
 
     this.els.muteBtn.addEventListener('click', () => {
       const muted = this.onToggleMute?.() ?? false
-      this.els.muteBtn.textContent = muted ? 'Mute' : 'SFX'
+      this.els.muteBtn.innerHTML = GameIcon(muted ? 'mute' : 'volume', 15)
       this.els.muteBtn.classList.toggle('is-active', !muted)
     })
 
@@ -430,6 +434,12 @@ export class BattleView {
 
   setArenaBackground(file: string) {
     this.els.bgImg.src = assetUrl(`/backgrounds/${file}`)
+    const stageIdx = STAGE_BACKGROUNDS.findIndex((s) => s.file === file)
+    if (stageIdx >= 0) {
+      this.arenaIdx = stageIdx
+      this.els.arenaCycleBtn.textContent = `Stage ${stageIdx + 1}`
+    }
+    this.stageRef()?.setStageFromBgFile(file)
   }
 
   showHandoff(nextSide: TeamSide | null) {
@@ -834,6 +844,7 @@ export class BattleView {
       'origins',
       unit.morphs,
       unit.awakened,
+      unit.starterAxieId,
     )
     for (const c of fallbackCards) {
       if (!liveCardBySlot.has(c.partSlot)) {
@@ -863,16 +874,16 @@ export class BattleView {
       const charmDef = charmId ? getCharmById(charmId) : undefined
       const statChips: string[] = []
       if (cardDef) {
-        statChips.push(`<span class="inspector-stat-chip is-cost">⚡${cardDef.cost}</span>`)
-        if (cardDef.damage > 0) statChips.push(`<span class="inspector-stat-chip is-atk">⚔️${cardDef.damage}</span>`)
-        if (cardDef.shield > 0) statChips.push(`<span class="inspector-stat-chip is-shd">🛡️${cardDef.shield}</span>`)
-        if (cardDef.heal > 0) statChips.push(`<span class="inspector-stat-chip is-heal">💚${cardDef.heal}</span>`)
+        statChips.push(`<span class="inspector-stat-chip is-cost">${GameIcon('bolt', 11)}${cardDef.cost}</span>`)
+        if (cardDef.damage > 0) statChips.push(`<span class="inspector-stat-chip is-atk">${GameIcon('sword', 11)}${cardDef.damage}</span>`)
+        if (cardDef.shield > 0) statChips.push(`<span class="inspector-stat-chip is-shd">${GameIcon('shield', 11)}${cardDef.shield}</span>`)
+        if (cardDef.heal > 0) statChips.push(`<span class="inspector-stat-chip is-heal">${GameIcon('heart', 11)}${cardDef.heal}</span>`)
       }
       const charmHtml = charmDef
         ? `
           <div class="inspector-charm-pill">
             <div class="inspector-charm-head">
-              <span class="inspector-charm-name">✨ ${charmDef.name}</span>
+              <span class="inspector-charm-name">${GameIcon('sparkles', 12)} ${charmDef.name}</span>
               <span class="inspector-pp-pill">${charmDef.ppCost} PP</span>
             </div>
             <div class="inspector-charm-desc">${charmDef.desc}</div>
@@ -914,9 +925,9 @@ export class BattleView {
           <div class="inspector-vitals-row">
             <div class="inspector-hp-track">
               <div class="inspector-hp-fill" style="width:${hpPct}%"></div>
-              <span class="inspector-hp-label">❤️ ${unit.hp} / ${unit.maxHp}</span>
+              <span class="inspector-hp-label">${GameIcon('heart', 12)} ${unit.hp} / ${unit.maxHp}</span>
             </div>
-            <span class="inspector-shield-pill">🛡️ ${unit.shield}</span>
+            <span class="inspector-shield-pill">${GameIcon('shield', 12)} ${unit.shield}</span>
           </div>
         </div>
       </div>
@@ -962,7 +973,7 @@ export class BattleView {
       this.burstBannerEl.classList.add('hidden')
       return
     }
-    this.burstBannerEl.textContent = `⚡ ENERGY BURST LV.${level}! +1⚡/turn${drewCard || level % 2 === 0 ? ' · +1 Draw/turn' : ''}`
+    this.burstBannerEl.innerHTML = `${GameIcon('bolt', 16)} ENERGY BURST LV.${level}! +1 Energy/turn${drewCard || level % 2 === 0 ? ' · +1 Draw/turn' : ''}`
     this.burstBannerEl.classList.remove('hidden')
     this.burstBannerEl.classList.remove('is-pop')
     void this.burstBannerEl.offsetWidth
@@ -1026,7 +1037,7 @@ export class BattleView {
     this.els.turnPill.title = `${isClassic ? 'Classic' : 'Origins'} · Turn ${s.turn} · ${shortPhase}`
 
     this.els.bloodmoonBanner.classList.toggle('hidden', isClassic || !s.bloodmoon.active)
-    this.els.bloodmoonBanner.textContent = `BLOODMOON CURSE (Turn ${s.turn}) · -${s.bloodmoon.damagePerTurn} HP`
+    this.els.bloodmoonBanner.textContent = `BLOODMOON CURSE (Turn ${s.turn}) · -${s.bloodmoon.damagePerTurn}% Max HP`
 
     this.els.drawBtn.querySelector('span')!.textContent = String(deck.drawPile.length)
     this.els.discardBtn.querySelector('span')!.textContent = String(deck.discardPile.length)
@@ -1059,17 +1070,17 @@ export class BattleView {
     const stats: string[] = []
     if (card.def.damage > 0) {
       stats.push(
-        hitInfo.hits > 1 ? `⚔️${hitInfo.perHitDamage}×${hitInfo.hits}` : `⚔️${card.def.damage}`,
+        hitInfo.hits > 1 ? `${GameIcon('sword', 11)}${hitInfo.perHitDamage}×${hitInfo.hits}` : `${GameIcon('sword', 11)}${card.def.damage}`,
       )
     }
-    if (card.def.shield > 0) stats.push(`🛡️${card.def.shield}`)
-    if (card.def.heal > 0) stats.push(`💚${card.def.heal}`)
+    if (card.def.shield > 0) stats.push(`${GameIcon('shield', 11)}${card.def.shield}`)
+    if (card.def.heal > 0) stats.push(`${GameIcon('heart', 11)}${card.def.heal}`)
     const tagsHtml = card.def.tags.map((t) => `<span class="card-tag">${t}</span>`).join('')
     const hasInitialEffect =
       card.def.tags.includes('Initial') || /\bInitial:/i.test(card.def.description)
     const initialBadgeHtml =
       isInitialWindow && hasInitialEffect
-        ? '<span class="initial-glow-badge">⚡ INITIAL</span>'
+        ? `<span class="initial-glow-badge">${GameIcon('bolt', 11)} INITIAL</span>`
         : ''
     const liveDesc = hitInfo.isLittleOwl
       ? `Ambush. Deal ${hitInfo.hits} hits (${hitInfo.hits}/7). +1 Hit per play.`
@@ -1080,10 +1091,10 @@ export class BattleView {
     return `
       <div class="card-head">
         <span class="card-cost">${card.def.cost}</span>
-        ${card.def.stage === 2 ? '<span class="stage2-badge">STAGE 2 ★</span>' : `<span class="card-slot">${card.def.partSlot}</span>`}
+        ${card.def.stage === 2 ? `<span class="stage2-badge">STAGE 2 ${GameIcon('star', 10)}</span>` : `<span class="card-slot">${card.def.partSlot}</span>`}
         <span class="card-class">${card.def.axieClass}</span>
       </div>
-      ${card.kept ? '<span class="kept-lock-badge">🔒 KEPT</span>' : ''}
+      ${card.kept ? `<span class="kept-lock-badge">${GameIcon('lock', 10)} KEPT</span>` : ''}
       ${initialBadgeHtml}
       <div class="card-art-wrap">
         <img class="card-art" src="${assetUrl(card.def.artUrl)}" alt="${card.def.name}" draggable="false" />
@@ -1160,7 +1171,7 @@ export class BattleView {
         keepBtn.title = keepable
           ? `Keep card through End Turn (${keepCost} Energy Fragment${keepCost > 1 ? 's' : ''})`
           : `Need ${keepCost} Energy Fragment${keepCost > 1 ? 's' : ''} to Keep`
-        keepBtn.textContent = `🔒 ${keepCost}`
+        keepBtn.innerHTML = `${GameIcon('lock', 10)} <span>${keepCost}</span>`
         keepBtn.addEventListener('pointerdown', (ev) => {
           ev.stopPropagation()
         })

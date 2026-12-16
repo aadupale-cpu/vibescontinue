@@ -24,6 +24,9 @@ import {
   type RosterStore,
   type TeamSide,
 } from '../engine'
+import { assetUrl } from '../loader/AssetLoader'
+import { renderAxiePreviewDataUrl } from '../renderer'
+import { GameIcon, escapeHtml } from './gamePrimitives'
 import {
   META_MORPH_COST,
   applyClassMorph,
@@ -60,24 +63,19 @@ import { PARTS_BY_SLOT, getBodyDisplayName, getPartDisplayName, type MixerSlot }
 import { openPartPickerSheet, renderPartButtonInner } from './partPickerSheet'
 import { renderGeneScannerHtml } from './geneScannerPanel'
 
-const POS_LABELS: Record<GridPosIndex, string> = {
-  0: 'Top-Front',
-  1: 'Mid-Front',
-  2: 'Bot-Front',
-  3: 'Top-Back',
-  4: 'Mid-Back',
-  5: 'Bot-Back',
-}
-
 export class TeamsView {
   private selectedSlot: { side: TeamSide; slot: 0 | 1 | 2 } | null = null
   private selectedPad: { side: TeamSide; pos: GridPosIndex } | null = null
+  private activeSide: TeamSide = 'player'
+  private bottomTab: 'roster' | 'presets' = 'roster'
   private presetTab: PresetCategory = 's19-meta'
   private previewRuleset: BattleRuleset = 'origins'
   private randomMode: 'pure' | 'chaos' = 'pure'
   private morphTargetId: string | null = null
   private evoTargetId: string | null = null
   private evoModalTab: 'evo' | 'genes' = 'evo'
+  private previewCache = new Map<string, string>()
+  private previewToken = 0
 
   onLaunchBattle?: () => void
   onEditInLab?: (axieId: string) => void
@@ -112,191 +110,160 @@ export class TeamsView {
         return sum + computeOriginsAxieHp(rec).battleTotalHp
       }, 0)
 
-    const renderTeamColumn = (
-      side: TeamSide,
-      title: string,
-      ids: [string, string, string],
-      team: typeof playerTeam,
-      val: typeof p1Val,
-    ) => {
-      const positions = this.store.getTeamPositions(side)
-      const padOrder: GridPosIndex[] =
-        side === 'player' ? [3, 0, 4, 1, 5, 2] : [0, 3, 1, 4, 2, 5]
-      return `
-      <div class="team-col-card">
-        <div class="team-col-head">
-          <h3>${title}</h3>
-          <span class="wood-plaque">HP: ${calcTeamHp(ids)}</span>
-        </div>
+    const activeIds = this.activeSide === 'player' ? p1Ids : p2Ids
+    const activeTeam = this.activeSide === 'player' ? playerTeam : enemyTeam
+    const activeVal = this.activeSide === 'player' ? p1Val : p2Val
+    const activeSet = new Set(activeIds.filter(Boolean))
 
-        <div class="team-val-banner ${this.previewRuleset === 'classic' || val.valid ? 'is-ok' : 'is-err'}">
-          ${
-            this.previewRuleset === 'classic'
-              ? '✓ Classic Mode: 4 cards/Axie (Horn/Mouth/Back/Tail) · No Runes/Charms'
-              : val.valid
-                ? '✓ Origins Mode: 6 cards/Axie (Runes, Charms & PP valid)'
-                : `⚠ ${val.errors.join(' | ')}`
-          }
-        </div>
+    this.root.innerHTML = `
+      <div class="teams-shell">
+        <section class="teams-arena-zone">
+          <img class="teams-arena-bg" src="${assetUrl('/backgrounds/stages/stage_01.webp')}" alt="" />
+          <div class="teams-arena-top">
+            <div class="teams-side-pills">
+              <button type="button" class="wood-pill${this.activeSide === 'player' ? ' is-active' : ''}" data-teams-side="player">P1 Squad</button>
+              <button type="button" class="wood-pill${this.activeSide === 'enemy' ? ' is-active' : ''}" data-teams-side="enemy">P2 / AI</button>
+            </div>
+            <div class="teams-side-pills">
+              <button type="button" class="wood-pill${this.previewRuleset === 'origins' ? ' is-active' : ''}" data-teams-mode="origins">Origins</button>
+              <button type="button" class="wood-pill${this.previewRuleset === 'classic' ? ' is-active' : ''}" data-teams-mode="classic">Classic</button>
+            </div>
+            <span class="g-badge">${GameIcon('heart', 13)}<span>${calcTeamHp(activeIds)}</span></span>
+            <button id="teams-launch-btn" type="button" class="g-btn g-btn-primary g-btn-sm">${GameIcon('sword', 14)}<span>FIGHT!</span></button>
+          </div>
 
-        <div class="formation-6-wrap">
-          <div class="formation-6-label">${side === 'player' ? 'Back Col  |  Front Col' : 'Front Col  |  Back Col'} (Tap/Drag 6-Grid)</div>
-          <div class="formation-6-grid">
-            ${padOrder
-              .map((pos) => {
-                const slotIdx = positions.findIndex((p, idx) => p === pos && !!ids[idx])
-                const axieId = slotIdx >= 0 ? ids[slotIdx] : ''
-                const rec = axieId ? this.store.get(axieId) : undefined
-                const isPadPicked = this.selectedPad?.side === side && this.selectedPad?.pos === pos
+          <div class="teams-val-strip ${this.previewRuleset === 'classic' || activeVal.valid ? 'is-ok' : 'is-err'}">
+            ${
+              this.previewRuleset === 'classic'
+                ? 'Classic: 4 cards/Axie · No Runes/Charms'
+                : activeVal.valid
+                  ? 'Origins Squad Ready · Tap pedestal to select/swap'
+                  : activeVal.errors.join(' | ')
+            }
+          </div>
+
+          <div class="teams-pedestal-stage">
+            ${([2, 1, 0] as const)
+              .map((slot) => {
+                const slotLabel = slot === 0 ? 'Front' : slot === 1 ? 'Mid' : 'Back'
+                const selectedId = activeIds[slot]
+                const rec = selectedId ? this.store.get(selectedId) : undefined
+                const unit = activeTeam.find((u) => u.slot === slot)
+                const rune = rec?.runeId ? getRuneById(rec.runeId) : undefined
+                const pp = unit ? activeVal.ppByAxie[unit.id] : { used: 0, max: 15 }
+                const isPicked = this.selectedSlot?.side === this.activeSide && this.selectedSlot?.slot === slot
+                const cachedUrl = rec ? this.previewCache.get(rec.id) : undefined
                 return `
-                  <div class="formation-pad${rec ? ' is-occupied' : ''}${isPadPicked ? ' is-picked' : ''}"
-                    data-side="${side}" data-pos="${pos}" data-slot="${slotIdx >= 0 ? slotIdx : ''}"
-                    draggable="${rec ? 'true' : 'false'}">
-                    <small>${POS_LABELS[pos]}</small>
-                    <strong>${rec ? rec.name : 'Empty'}</strong>
+                  <div class="team-pedestal teams-stage-pedestal${isPicked ? ' is-picked' : ''}" data-side="${this.activeSide}" data-slot="${slot}" draggable="true">
+                    <div class="teams-ped-head">
+                      <strong>${slotLabel}</strong>
+                      <span class="g-badge">${pp.used}/${pp.max} PP</span>
+                    </div>
+                    <div class="teams-ped-sprite">
+                      ${
+                        rec
+                          ? `<img class="teams-ped-img${cachedUrl ? ' is-loaded' : ''}" data-axie-preview="${rec.id}" ${cachedUrl ? `src="${cachedUrl}"` : ''} alt="${escapeHtml(rec.name)}" />`
+                          : `<span class="teams-ped-empty">Tap Roster to Assign</span>`
+                      }
+                    </div>
+                    <div class="teams-ped-foot">
+                      <strong>${rec ? escapeHtml(rec.name) : 'Empty'}</strong>
+                      <small>${rec ? `${rec.axieClass}${rune ? ` · ${rune.name}` : ''}` : 'Slot'}</small>
+                      <div class="pedestal-order-btns">
+                        ${slot > 0 ? `<button type="button" class="wood-pill slot-swap-btn" data-side="${this.activeSide}" data-slot="${slot}" data-dir="-1">◀</button>` : ''}
+                        ${slot < 2 ? `<button type="button" class="wood-pill slot-swap-btn" data-side="${this.activeSide}" data-slot="${slot}" data-dir="1">▶</button>` : ''}
+                      </div>
+                    </div>
                   </div>
                 `
               })
               .join('')}
           </div>
-        </div>
+        </section>
 
-        <div class="team-pedestals">
-          ${(['Front', 'Mid', 'Back'] as const)
-            .map((slotLabel, idx) => {
-              const slot = idx as 0 | 1 | 2
-              const selectedId = ids[slot]
-              const rec = selectedId ? this.store.get(selectedId) : undefined
-              const unit = team.find((u) => u.slot === slot)
-              const rune = rec?.runeId ? getRuneById(rec.runeId) : undefined
-              const pp = unit ? val.ppByAxie[unit.id] : { used: 0, max: 15 }
-              const isPicked = this.selectedSlot?.side === side && this.selectedSlot?.slot === slot
-
-              return `
-              <div class="team-pedestal${isPicked ? ' is-picked' : ''}" data-side="${side}" data-slot="${slot}" draggable="true">
-                <div class="pedestal-head">
-                  <strong>${slotLabel}</strong>
-                  <div class="pedestal-order-btns">
-                    ${slot > 0 ? `<button type="button" class="wood-pill slot-swap-btn" data-side="${side}" data-slot="${slot}" data-dir="-1" title="Move Forward">◀</button>` : ''}
-                    ${slot < 2 ? `<button type="button" class="wood-pill slot-swap-btn" data-side="${side}" data-slot="${slot}" data-dir="1" title="Move Back">▶</button>` : ''}
-                    <span class="wood-pill">${pp.used}/${pp.max} PP</span>
-                  </div>
-                </div>
-                <select class="team-slot-select" data-side="${side}" data-slot="${slot}">
-                  <option value="" ${!selectedId ? 'selected' : ''}>— Empty (Buy in Shop / Altar) —</option>
-                  ${records
-                    .map(
-                      (r) =>
-                        `<option value="${r.id}" ${r.id === selectedId ? 'selected' : ''}>${r.name} (${r.axieClass})</option>`,
-                    )
-                    .join('')}
-                </select>
-                <div class="team-slot-meta">
-                  <span>${
-                    rec
-                      ? this.previewRuleset === 'classic'
-                        ? `HP ${AXIE_CLASSES[rec.axieClass]?.baseHp ?? 310} · ${getBodyDisplayName(rec.combo.body)}`
-                        : (() => {
-                            const h = computeOriginsAxieHp(rec)
-                            return `❤️ ${h.battleTotalHp} HP${h.stage2Count > 0 ? ` (★${h.stage2Count}/6)` : ''} · ${getBodyDisplayName(rec.combo.body)}`
-                          })()
-                      : 'Empty Slot'
-                  }</span>
-                  <span>Rune: ${rune ? `${rune.name}${rune.uniquePerTeam ? ' (Unique)' : ''}` : 'None'}</span>
-                </div>
-              </div>
-            `
-            })
-            .join('')}
-        </div>
-      </div>
-    `
-    }
-
-    this.root.innerHTML = `
-      <div class="teams-layout">
-        <div class="teams-header">
-          <div>
-            <h2>Teams &amp; Pedestal Builder</h2>
-            <p>Drag/drop pedestals or 6-Grid pads to position Front/Back Axies.</p>
-          </div>
-          <div class="ruleset-toggle">
-            <button type="button" class="wood-pill${this.previewRuleset === 'origins' ? ' is-active' : ''}" data-teams-mode="origins">Origins (6 Cards)</button>
-            <button type="button" class="wood-pill${this.previewRuleset === 'classic' ? ' is-active' : ''}" data-teams-mode="classic">Classic (4 Cards)</button>
-            <button id="teams-launch-btn" type="button" class="glossy-btn is-play">Launch Battle Arena</button>
-          </div>
-        </div>
-
-        <div class="teams-grid">
-          ${renderTeamColumn('player', 'Player 1 Squad', p1Ids, playerTeam, p1Val)}
-          ${renderTeamColumn('enemy', 'Player 2 / AI Squad', p2Ids, enemyTeam, p2Val)}
-        </div>
-
-        <div class="preset-panel">
-          <div class="preset-panel-head">
-            <div class="preset-tabs">
-              <button type="button" class="wood-pill${this.presetTab === 's19-meta' ? ' is-active' : ''}" data-preset-tab="s19-meta">S19 Elite 4 Meta (6)</button>
-              <button type="button" class="wood-pill${this.presetTab === 'pure-archetype' ? ' is-active' : ''}" data-preset-tab="pure-archetype">Pure-Type Archetypes (8)</button>
+        <section class="teams-tray-zone">
+          <div class="teams-tray-head">
+            <div class="teams-side-pills">
+              <button type="button" class="wood-pill${this.bottomTab === 'roster' ? ' is-active' : ''}" data-teams-tab="roster">My Roster (${records.length})</button>
+              <button type="button" class="wood-pill${this.bottomTab === 'presets' ? ' is-active' : ''}" data-teams-tab="presets">Meta Presets</button>
             </div>
             <div class="random-team-controls">
-              <button type="button" id="rand-mode-toggle" class="wood-pill" title="Toggle Pure vs Chaos Randomizer">
-                Mode: ${this.randomMode === 'pure' ? 'Pure Class' : 'Chaos Mix'}
-              </button>
-              <button type="button" id="rand-team-p1" class="glossy-btn">🎲 Randomize P1</button>
-              <button type="button" id="rand-team-p2" class="wood-pill">🎲 Randomize P2</button>
+              <button type="button" id="rand-mode-toggle" class="wood-pill">${this.randomMode === 'pure' ? 'Pure' : 'Chaos'}</button>
+              <button type="button" id="rand-team-p1" class="g-btn g-btn-gold g-btn-sm">${GameIcon('dice', 14)}<span>Rand P1</span></button>
+              <button type="button" id="rand-team-p2" class="g-btn g-btn-wood g-btn-sm">${GameIcon('dice', 14)}<span>P2</span></button>
             </div>
           </div>
-          <div class="preset-grid">
-            ${TEAM_PRESETS.filter((p) => p.category === this.presetTab)
-              .map(
-                (p) => `
-              <div class="preset-card">
-                <strong>${p.name}</strong>
-                <small>${p.desc}</small>
-                <div class="preset-actions">
-                  <button type="button" class="wood-pill preset-load-btn" data-preset-id="${p.id}" data-side="player">Load P1</button>
-                  <button type="button" class="wood-pill preset-load-btn" data-preset-id="${p.id}" data-side="enemy">Load P2</button>
-                </div>
-              </div>
-            `,
-              )
-              .join('')}
-          </div>
-        </div>
 
-        <div class="roster-section">
-          <h3>Saved Axie Roster (${records.length}) — Tap to Assign or Edit</h3>
-          <div class="roster-grid">
-            ${records
-              .map((r) => {
-                const pet = this.sanctuary?.ensurePet(r.id)
-                const evCount = countEvolvedParts(r.partStages)
-                const readyClaim = pet ? isEvolutionReadyToClaim(pet.evolvingPart) : false
-                return `
-              <div class="roster-card" data-roster-id="${r.id}" draggable="true" style="border-top:3px solid ${AXIE_CLASSES[r.axieClass]?.color ?? '#f59e0b'}">
-                <div class="roster-card-head">
-                  <strong>${r.name}</strong>
-                  <span>${r.axieClass}${pet ? ` · Bond Lv ${pet.bondLevel}` : ''}</span>
+          <div class="teams-tray-scroll">
+            ${
+              this.bottomTab === 'roster'
+                ? `
+                <div class="roster-grid">
+                  ${records
+                    .map((r) => {
+                      const pet = this.sanctuary?.ensurePet(r.id)
+                      const evCount = countEvolvedParts(r.partStages)
+                      const readyClaim = pet ? isEvolutionReadyToClaim(pet.evolvingPart) : false
+                      const inSquad = activeSet.has(r.id)
+                      const cachedUrl = this.previewCache.get(r.id)
+                      return `
+                        <div class="roster-card${inSquad ? ' is-in-squad' : ''}" data-roster-id="${r.id}" draggable="true" style="border-top:3px solid ${AXIE_CLASSES[r.axieClass]?.color ?? '#f59e0b'}">
+                          <div class="roster-card-head">
+                            <strong>${escapeHtml(r.name)}</strong>
+                            <span>${r.axieClass}${inSquad ? ' · IN SQUAD' : ''}</span>
+                          </div>
+                          <div class="roster-mini-row">
+                            <img class="roster-mini-img${cachedUrl ? ' is-loaded' : ''}" data-axie-preview="${r.id}" ${cachedUrl ? `src="${cachedUrl}"` : ''} alt="" />
+                            <div class="roster-mini-meta">
+                              <small>${getBodyDisplayName(r.combo.body)} · ★ ${evCount}/6</small>
+                              <small>${getPartDisplayName('horn', r.combo.horn)} · ${getPartDisplayName('back', r.combo.back)}</small>
+                            </div>
+                          </div>
+                          <div class="roster-card-actions">
+                            <button type="button" class="g-btn g-btn-primary g-btn-sm roster-assign-btn" data-id="${r.id}">Assign</button>
+                            <button type="button" class="wood-pill roster-edit-btn" data-id="${r.id}">Lab</button>
+                            <button type="button" class="wood-pill roster-morph-btn" data-id="${r.id}">${GameIcon('butterfly', 13)}</button>
+                            ${
+                              this.sanctuary
+                                ? `<button type="button" class="${readyClaim ? 'glossy-btn is-claim-glow' : 'wood-pill'} roster-evo-btn" data-id="${r.id}">${readyClaim ? 'Claim S2' : `★ ${evCount}/6`}</button>`
+                                : ''
+                            }
+                            ${r.starterAxieId ? `<button type="button" class="wood-pill roster-awaken-btn" data-id="${r.id}">${r.awakened ? 'S1' : 'Awaken'}</button>` : ''}
+                          </div>
+                        </div>
+                      `
+                    })
+                    .join('')}
                 </div>
-                <small>Body: ${getBodyDisplayName(r.combo.body)} · ★ ${evCount}/6 Stage 2${r.morph && r.morph.battlesLeft > 0 ? ` · 🦋 Morph ${r.morph.slot} (${r.morph.battlesLeft} left)` : ''}</small>
-                <small>${getPartDisplayName('horn', r.combo.horn)} · ${getPartDisplayName('mouth', r.combo.mouth)} · ${getPartDisplayName('back', r.combo.back)}</small>
-                <div class="roster-card-actions">
-                  <button type="button" class="wood-pill roster-assign-btn" data-id="${r.id}">Assign</button>
-                  <button type="button" class="wood-pill roster-edit-btn" data-id="${r.id}">Edit in Lab</button>
-                  <button type="button" class="wood-pill roster-morph-btn" data-id="${r.id}">🦋 Morph</button>
-                  ${
-                    this.sanctuary
-                      ? `<button type="button" class="${readyClaim ? 'glossy-btn is-claim-glow' : 'wood-pill'} roster-evo-btn" data-id="${r.id}">${readyClaim ? '★ Claim S2' : `★ Evolve (${evCount}/6)`}</button>`
-                      : ''
-                  }
-                  ${r.starterAxieId ? `<button type="button" class="wood-pill roster-awaken-btn" data-id="${r.id}">${r.awakened ? '⭐ Stage 1' : '☆ Awaken'}</button>` : ''}
+              `
+                : `
+                <div class="preset-panel">
+                  <div class="preset-tabs" style="margin-bottom:8px">
+                    <button type="button" class="wood-pill${this.presetTab === 's19-meta' ? ' is-active' : ''}" data-preset-tab="s19-meta">S19 Elite 4 Meta (6)</button>
+                    <button type="button" class="wood-pill${this.presetTab === 'pure-archetype' ? ' is-active' : ''}" data-preset-tab="pure-archetype">Pure-Type Archetypes (8)</button>
+                  </div>
+                  <div class="preset-grid">
+                    ${TEAM_PRESETS.filter((p) => p.category === this.presetTab)
+                      .map(
+                        (p) => `
+                        <div class="preset-card">
+                          <strong>${p.name}</strong>
+                          <small>${p.desc}</small>
+                          <div class="preset-actions">
+                            <button type="button" class="wood-pill preset-load-btn" data-preset-id="${p.id}" data-side="player">Load P1</button>
+                            <button type="button" class="wood-pill preset-load-btn" data-preset-id="${p.id}" data-side="enemy">Load P2</button>
+                          </div>
+                        </div>
+                      `,
+                      )
+                      .join('')}
+                  </div>
                 </div>
-              </div>
-            `
-              })
-              .join('')}
+              `
+            }
           </div>
-        </div>
+        </section>
+
         <div id="teams-evo-modal" class="pile-modal ${this.evoTargetId ? '' : 'hidden'}">
           <div class="wood-modal-card">
             <div class="pile-modal-head">
@@ -309,7 +276,7 @@ export class TeamsView {
         <div id="teams-morph-modal" class="pile-modal ${this.morphTargetId ? '' : 'hidden'}">
           <div class="wood-modal-card">
             <div class="pile-modal-head">
-              <h3>🦋 10-Battle Meta Morph (${this.progression?.isSandbox() ? 'Free' : `${META_MORPH_COST} 🌙`})</h3>
+              <h3>${GameIcon('butterfly', 15)} 10-Battle Meta Morph (${this.progression?.isSandbox() ? 'Free' : `${META_MORPH_COST}`})</h3>
               <button type="button" id="morph-close-btn" class="wood-pill">Close</button>
             </div>
             <div id="morph-modal-body"></div>
@@ -317,6 +284,33 @@ export class TeamsView {
         </div>
       </div>
     `
+
+    this.root.querySelectorAll<HTMLButtonElement>('[data-teams-side]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.activeSide = btn.dataset.teamsSide === 'enemy' ? 'enemy' : 'player'
+        this.selectedSlot = null
+        this.render()
+      })
+    })
+    this.root.querySelectorAll<HTMLButtonElement>('[data-teams-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.bottomTab = btn.dataset.teamsTab === 'presets' ? 'presets' : 'roster'
+        this.render()
+      })
+    })
+
+    const tok = ++this.previewToken
+    for (const r of records) {
+      if (this.previewCache.has(r.id)) continue
+      void renderAxiePreviewDataUrl(r).then((url) => {
+        if (!url || tok !== this.previewToken) return
+        this.previewCache.set(r.id, url)
+        this.root.querySelectorAll<HTMLImageElement>(`img[data-axie-preview="${r.id}"]`).forEach((img) => {
+          img.src = url
+          img.classList.add('is-loaded')
+        })
+      })
+    }
 
     this.root.querySelectorAll<HTMLSelectElement>('.team-slot-select').forEach((sel) => {
       sel.addEventListener('change', () => {
@@ -462,7 +456,7 @@ export class TeamsView {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id
         if (!id) return
-        const target = this.selectedSlot ?? { side: 'player' as TeamSide, slot: 0 as const }
+        const target = this.selectedSlot ?? { side: this.activeSide, slot: 0 as const }
         this.store.setTeamSlot(target.side, target.slot, id)
         this.selectedSlot = null
         this.render()
@@ -624,7 +618,7 @@ export class TeamsView {
     const ALL_CLASSES: AxieClass[] = ['Aquatic', 'Beast', 'Bird', 'Bug', 'Plant', 'Reptile', 'Mech', 'Dawn', 'Dusk']
 
     const hpInfo = computeOriginsAxieHp(rec)
-    const s1Cards = buildCardsForCombo(rec.axieClass, rec.combo, rec.morph, undefined, 'origins', rec.morphs, false)
+    const s1Cards = buildCardsForCombo(rec.axieClass, rec.combo, rec.morph, undefined, 'origins', rec.morphs, false, rec.starterAxieId)
     const s2Cards = buildCardsForCombo(
       rec.axieClass,
       rec.combo,
@@ -633,6 +627,7 @@ export class TeamsView {
       'origins',
       rec.morphs,
       false,
+      rec.starterAxieId,
     )
     const fmtDiff = (slotIdx: number, isS2: boolean) => {
       const c1 = s1Cards[slotIdx]

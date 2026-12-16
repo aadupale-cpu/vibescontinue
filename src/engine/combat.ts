@@ -325,6 +325,7 @@ export class BattleEngine {
             secrets: [],
             powers: [],
             littleOwlBonusHits: 0,
+            bleedTriggeredThisTurn: false,
           })),
           enemyTeam: this.customTeams.enemyTeam.map((u) => ({
             ...u,
@@ -332,6 +333,7 @@ export class BattleEngine {
             secrets: [],
             powers: [],
             littleOwlBonusHits: 0,
+            bleedTriggeredThisTurn: false,
           })),
         }
       : createStarterTeams()
@@ -411,7 +413,7 @@ export class BattleEngine {
         turn: 1,
         startsAtTurn: BLOODMOON_START_TURN,
         active: false,
-        damagePerTurn: 15,
+        damagePerTurn: 5,
       },
       playerTeam,
       enemyTeam,
@@ -1248,16 +1250,53 @@ export class BattleEngine {
     const bubbleBombUnitIds: string[] = []
     const reverseHealSplash: Array<{ unitId: string; damage: number; ko: boolean }> = []
 
-    // Bleed triggers 15 pure HP damage whenever the afflicted unit plays a card (negated 1:1 by Silence Whisper!)
+    // Bleed triggers 12 pure HP damage whenever the afflicted unit plays a card (negated 1:1 by Silence Whisper!)
     if (getStatusStacks(attacker, 'bleed') > 0 && getStatusStacks(attacker, 'silence_whisper') > 0) {
       decayStatus(attacker, 'silence_whisper', 1)
       extraNotes.push(`${attacker.name}'s Silence Whisper negated Bleed!`)
     } else {
       const bleedDmg = triggerBleedOnCardPlay(attacker)
-      if (bleedDmg > 0 && attacker.hp === 0) {
-        this.handleUnitDeathHooks(attacker, extraNotes)
+      if (bleedDmg > 0) {
+        if (this.state.ruleset === 'origins') {
+          processSpikeOnDamage(attacker, bleedDmg, enemiesAlive)
+          for (const foe of enemiesAlive) {
+            if (foe.hp === 0) this.handleUnitDeathHooks(foe, extraNotes)
+          }
+        }
+        if (attacker.hp === 0) {
+          this.handleUnitDeathHooks(attacker, extraNotes)
+        }
       }
       this.checkBattleEnd()
+    }
+
+    // Fear: whenever this Axie plays a Card, shuffle 1 Confused into Draw Pile, then -1 Fear (also -20% Attack DMG)
+    const hadFearOnPlay = getStatusStacks(attacker, 'fear') > 0
+    if (hadFearOnPlay && attacker.hp > 0) {
+      decayStatus(attacker, 'fear', 1)
+      deck.drawPile.push({
+        uid: this.nextUid('curse'),
+        def: CONFUSED_CURSE_CARD,
+        ownerAxieId: attacker.id,
+      })
+      deck.drawPile = shuffle(deck.drawPile, this.rng)
+      extraNotes.push(`${attacker.name}'s Fear shuffled Confused into Draw Pile (-1 Fear)`)
+    }
+
+    // Hex: whenever this Axie plays a non-Attack Card, shuffle 1 Confused into Draw Pile
+    if (
+      this.state.ruleset === 'origins' &&
+      card.def.damage === 0 &&
+      attacker.hp > 0 &&
+      getStatusStacks(attacker, 'hex') > 0
+    ) {
+      deck.drawPile.push({
+        uid: this.nextUid('curse'),
+        def: CONFUSED_CURSE_CARD,
+        ownerAxieId: attacker.id,
+      })
+      deck.drawPile = shuffle(deck.drawPile, this.rng)
+      extraNotes.push(`${attacker.name}'s Hex shuffled Confused into Draw Pile!`)
     }
 
     const requestedSummonSlot =
@@ -1445,14 +1484,8 @@ export class BattleEngine {
       rawDamage = Math.round(rawDamage * getFuryDamageMultiplier(attacker))
       rawDamage = Math.round(rawDamage * runeCtx.damageMult * charmCtx.damageMult)
       if (getStatusStacks(attacker, 'weak') > 0) rawDamage = Math.round(rawDamage * 0.8)
-      if (getStatusStacks(attacker, 'fear') > 0) {
+      if (hadFearOnPlay) {
         rawDamage = Math.round(rawDamage * 0.8)
-        decayStatus(attacker, 'fear', 1)
-        deck.discardPile.push({
-          uid: this.nextUid('curse'),
-          def: CONFUSED_CURSE_CARD,
-          ownerAxieId: attacker.id,
-        })
       }
     }
 
@@ -1660,7 +1693,6 @@ export class BattleEngine {
         let incoming = Math.round(effectiveRaw * hitDamageReduction)
         if (getStatusStacks(target, 'vulnerable') > 0) {
           incoming = Math.round(incoming * 1.2)
-          decayStatus(target, 'vulnerable', 1)
         }
         if (this.state.ruleset === 'origins' && getStatusStacks(target, 'bubble') > 0) {
           incoming = Math.max(0, incoming - getBubbleIncomingReduction(target))
@@ -1806,6 +1838,9 @@ export class BattleEngine {
           decayStatus(attacker, 'shield_boost', 1)
         }
         if (getStatusStacks(attacker, 'fragile') > 0) gain = Math.round(gain * 0.6)
+        if (this.state.ruleset === 'origins' && getStatusStacks(attacker, 'weak') > 0) {
+          gain = Math.round(gain * 0.8)
+        }
         attacker.shield += gain
         const selfOut = outcomeMap.get(attacker.id)
         if (selfOut) selfOut.shieldGained += gain
@@ -1931,6 +1966,9 @@ export class BattleEngine {
           if (getStatusStacks(target, 'fragile') > 0) {
             gain = Math.round(gain * 0.6)
           }
+          if (this.state.ruleset === 'origins' && getStatusStacks(attacker, 'weak') > 0) {
+            gain = Math.round(gain * 0.8)
+          }
           target.shield += gain
           shieldGained = gain
           effectiveShieldOnTarget = gain
@@ -1952,6 +1990,9 @@ export class BattleEngine {
             damageDealt += rev.pureDamageDealt
             pureDamageDealt += rev.pureDamageDealt
             reverseHealSplash.push(...rev.splashHits)
+            if (rev.pureDamageDealt > 0 && this.state.ruleset === 'origins') {
+              processSpikeOnDamage(target, rev.pureDamageDealt, alliesAlive)
+            }
             extraNotes.push(`Reverse Healed ${target.name} for ${rev.pureDamageDealt} Pure DMG`)
             if (isSilenceWhisper && isInitial) {
               const liveOpp = this.getTeam(enemySide).filter((u) => u.hp > 0)
@@ -3083,12 +3124,16 @@ export class BattleEngine {
     let bloodmoonDamage = 0
     if (this.state.ruleset === 'origins' && this.state.turn >= this.state.bloodmoon.startsAtTurn && side === 'enemy') {
       this.state.bloodmoon.active = true
-      bloodmoonDamage = 15 + (this.state.turn - this.state.bloodmoon.startsAtTurn) * 10
-      this.state.bloodmoon.damagePerTurn = bloodmoonDamage
+      const bloodmoonPct = Math.min(100, 5 + (this.state.turn - this.state.bloodmoon.startsAtTurn) * 5)
+      this.state.bloodmoon.damagePerTurn = bloodmoonPct
       for (const u of [...this.state.playerTeam, ...this.state.enemyTeam]) {
-        if (u.hp > 0) u.hp = Math.max(0, u.hp - bloodmoonDamage)
+        if (u.hp > 0) {
+          const dmg = Math.max(1, Math.round((u.maxHp * bloodmoonPct) / 100))
+          u.hp = Math.max(0, u.hp - dmg)
+          bloodmoonDamage = Math.max(bloodmoonDamage, dmg)
+        }
       }
-      logs.push(`Bloodmoon deals ${bloodmoonDamage} HP damage to all Axies!`)
+      logs.push(`Bloodmoon deals ${bloodmoonPct}% Max HP damage to all Axies!`)
       this.checkBattleEnd()
       if (this.state.winner) {
         return {
