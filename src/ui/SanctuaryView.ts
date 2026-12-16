@@ -77,6 +77,8 @@ import {
 } from '../systems'
 import { createAxieSpineFromCombo, createStarterDisplay, IDLE, playAnim } from '../renderer'
 import { TamagotchiArcade } from './TamagotchiMinigames'
+import { CareerGoalsStore } from '../meta/careerGoals'
+import { CareerGoalsModal } from './CareerGoalsModal'
 import { renderGeneScannerHtml } from './geneScannerPanel'
 import {
   SanctuaryDecorLayer,
@@ -130,6 +132,8 @@ export class SanctuaryView {
   private eggPhase = 0
   private hatchPreviewApp: Application | null = null
   private equipTab: 'evo' | 'genes' = 'evo'
+  private careerGoals = new CareerGoalsStore()
+  private careerGoalsModal!: CareerGoalsModal
 
   destroy() {
     if (this.hudTimerId !== null) {
@@ -156,6 +160,15 @@ export class SanctuaryView {
     private rankedStore?: RankedTowerStore,
   ) {
     this.root.innerHTML = this.template()
+    this.careerGoalsModal = new CareerGoalsModal(this.q('#sanc-goals-modal'), this.careerGoals, {
+      onRewardShards: (shards, label) => {
+        this.gacha.addShards(shards)
+        this.onBalanceChanged?.()
+        this.updateHud()
+        this.showToast(`Goal Complete: ${label} (+${shards} 🌙)!`)
+      },
+      onToast: (m) => this.showToast(m),
+    })
     this.host = this.q('#sanc-pixi-host')
     this.app = new Application({
       resizeTo: this.host,
@@ -211,6 +224,7 @@ export class SanctuaryView {
             <select id="sanc-main-select" class="wood-pill" title="Select Main Sanctuary Axie"></select>
             <button type="button" id="sanc-slots-btn" class="wood-pill">Biomes (2/9)</button>
             <button type="button" id="sanc-missions-btn" class="wood-pill">Missions</button>
+            <button type="button" id="sanc-goals-btn" class="wood-pill wood-pill-gold">🎯 Goals</button>
           </div>
         </div>
 
@@ -308,6 +322,8 @@ export class SanctuaryView {
             <div id="sanc-missions-list" class="codex-list"></div>
           </div>
         </div>
+
+        <div id="sanc-goals-modal" class="pile-modal hidden"></div>
 
         <div id="sanc-equip-modal" class="pile-modal hidden">
           <div class="wood-modal-card">
@@ -456,6 +472,10 @@ export class SanctuaryView {
     })
     this.q('#sanc-missions-close').addEventListener('click', () => {
       this.q('#sanc-missions-modal').classList.add('hidden')
+    })
+
+    this.q('#sanc-goals-btn').addEventListener('click', () => {
+      this.careerGoalsModal.open()
     })
 
     this.q('#sanc-equip-btn').addEventListener('click', () => {

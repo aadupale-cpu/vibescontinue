@@ -1220,6 +1220,14 @@ syncOrientationState()
 window.addEventListener('resize', scheduleViewportResync)
 window.addEventListener('orientationchange', scheduleViewportResync)
 window.visualViewport?.addEventListener('resize', scheduleViewportResync)
+window.addEventListener(
+  'error',
+  (e) => {
+    const t = e.target
+    if (t instanceof HTMLImageElement) t.classList.add('img-missing-fallback')
+  },
+  true,
+)
 
 async function boot() {
   await preloadGameAssets(appRoot!)

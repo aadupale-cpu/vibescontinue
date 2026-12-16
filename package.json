@@ -13,11 +13,14 @@
   },
   "dependencies": {
     "@axieinfinity/mixer": "1.4.9",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "buffer": "^6.0.3",
     "pixi-spine": "4.0.3",
     "pixi.js": "7.2.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "esbuild": "npm:esbuild-wasm@^0.25.12",
     "rollup": "npm:@rollup/wasm-node@^4.34.0",
     "typescript": "~5.9.2",

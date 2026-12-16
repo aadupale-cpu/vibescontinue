@@ -33,6 +33,11 @@ function normalizeToAssetUrl(path: string): string {
   if (clean.startsWith('/axie-atlas/')) {
     return `/assets/axie-mixer/atlas-single/${clean.slice('/axie-atlas/'.length)}`
   }
+  if (clean.startsWith('/pve-ui/')) return `/assets/pve/ui/${clean.slice('/pve-ui/'.length)}`
+  if (clean.startsWith('/pve-cards/')) return `/assets/pve/cards/${clean.slice('/pve-cards/'.length)}`
+  if (clean.startsWith('/pve-intents/')) return `/assets/pve/intents/${clean.slice('/pve-intents/'.length)}`
+  if (clean.startsWith('/pve-portraits/')) return `/assets/pve/portraits/${clean.slice('/pve-portraits/'.length)}`
+  if (clean.startsWith('/chimeras/')) return `/assets/pve/chimeras/${clean.slice('/chimeras/'.length)}`
   const prefixes = [
     '/vfx/',
     '/sfx/',

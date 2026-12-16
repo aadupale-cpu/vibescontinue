@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Axie Origins</string>
+    <string name="title_activity_main">Axie Origins</string>
+    <string name="package_name">com.vibeathon.origins</string>
+    <string name="custom_url_scheme">com.vibeathon.origins</string>
+</resources>

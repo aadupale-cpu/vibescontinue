@@ -798,7 +798,7 @@ export class BattleView {
     const runeClassIcon =
       runeDef && runeDef.cls !== 'Neutral'
         ? assetUrl(`/assets/axie-class-icon/${runeDef.cls.toLowerCase()}.png`)
-        : assetUrl('/assets/status-icons/buff_cleanse.png')
+        : assetUrl('/assets/status-icons/buff_cleanser.png')
     const runeHtml = unit.rune
       ? `
         <div class="inspector-rune-box is-${runeRarity}">
